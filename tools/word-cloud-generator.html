@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Word Cloud Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate a visual word cloud from any text input instantly. Perfect for content analysis and creative presentations. Free online tool for writers and designers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .cloud-display {
+            width: 100%;
+            height: 400px;
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .cloud-word { transition: all 0.2s; cursor: pointer; margin: 0.5rem; }
+        .cloud-word:hover { transform: scale(1.2); color: var(--primary) !important; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Word Cloud Generator</h1>
+                            <p>Visualize the most frequent words in your text with a dynamic cloud.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Paste your article or notes here..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Generate Word Cloud</button>
+                        </div>
+                        <div class="cloud-display" id="cloud"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').onclick = () => {
+            const val = document.getElementById('input').value;
+            const cloud = document.getElementById('cloud');
+            cloud.innerHTML = '';
+
+            const words = val.toLowerCase().match(/\b\w+\b/g);
+            if (!words) return;
+
+            const freq = {};
+            words.forEach(w => {
+                if (w.length > 3) freq[w] = (freq[w] || 0) + 1;
+            });
+
+            const sorted = Object.keys(freq).sort((a,b) => freq[b] - freq[a]).slice(0, 50);
+            
+            sorted.forEach(w => {
+                const span = document.createElement('span');
+                span.className = 'cloud-word';
+                span.textContent = w;
+                const size = Math.min(Math.max(freq[w] * 5, 12), 48);
+                span.style.fontSize = `${size}px`;
+                span.style.color = `hsl(${Math.random() * 360}, 70%, 50%)`;
+                cloud.appendChild(span);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Text Extractor - Raw Content Recovery | ToolBox Pro</title>
+    <meta name="description" content="Extract raw text from PDF documents instantly. Professional PDF utility for text recovery and data mining. Free, fast, and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Text Extractor</h1>
+                            <p>Recover the raw text content from any PDF file. Ideal for copying text from locked documents or converting PDFs for detailed analysis.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Extracted Text Content</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy Text</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="height: 400px; font-family: sans-serif; font-size: 0.95rem; background: var(--bg-main);"></textarea>
+                            </div>
+                        </div>
+
+                        <div id="loader" style="display: none; text-align: center; margin-top: 1rem; color: var(--primary);">
+                            <i class="fas fa-spinner fa-spin"></i> Processing PDF...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const input = document.getElementById('pdfInput');
+        const output = document.getElementById('outputText');
+        const loader = document.getElementById('loader');
+
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            loader.style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                try {
+                    const typedarray = new Uint8Array(ev.target.result);
+                    const pdf = await pdfjsLib.getDocument(typedarray).promise;
+                    let fullText = "";
+
+                    for (let i = 1; i <= pdf.numPages; i++) {
+                        const page = await pdf.getPage(i);
+                        const content = await page.getTextContent();
+                        const pageText = content.items.map(item => item.str).join(' ');
+                        fullText += `--- Page ${i} ---\n${pageText}\n\n`;
+                    }
+
+                    output.value = fullText;
+                    document.getElementById('results').style.display = 'block';
+                } catch (err) {
+                    alert("Error extracting text: " + err.message);
+                } finally {
+                    loader.style.display = 'none';
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        };
+
+        document.getElementById('copyBtn').onclick = () => {
+            navigator.clipboard.writeText(output.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy Text', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Shuffler - Creative Writing Tool | ToolBox Pro</title>
+    <meta name="description" content="Randomize word order in your sentences instantly. Creative tool for writing, brainstorming, and linguistic puzzles. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Word Shuffler</h1>
+                            <p>Randomly randomize the order of words in your text for brainstorming, creative writing, or word games.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="The quick brown fox jumps over the lazy dog"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="shuffleBtn" class="btn btn-primary" style="width: 100%;">Shuffle Words</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Shuffled Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('shuffleBtn').onclick = () => {
+            const input = document.getElementById('inputText').value;
+            if (!input.trim()) return;
+
+            let words = input.trim().split(/\s+/);
+            
+            // Fisher-Yates Shuffle
+            for (let i = words.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [words[i], words[j]] = [words[j], words[i]];
+            }
+
+            document.getElementById('outputText').value = words.join(' ');
+            document.getElementById('results').style.display = 'block';
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

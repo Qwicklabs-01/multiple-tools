@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Tag Generator - SEO Optimization Tool | ToolBox Pro</title>
+    <meta name="description" content="Generate perfect SEO meta tags for your website. Title tags, descriptions, OG tags, and more. Improve your search engine rankings easily.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Meta Tag Generator</h1>
+                            <p>Generate Google-friendly meta tags to boost your SEO rankings.</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="site-title">Site Title</label>
+                            <input type="text" id="site-title" class="tool-input" placeholder="e.g. My Awesome Website">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="site-desc">Site Description</label>
+                            <textarea id="site-desc" class="tool-textarea" style="min-height: 100px;" placeholder="Describe your website in 160 characters..."></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="site-keys">Keywords (Comma separated)</label>
+                            <input type="text" id="site-keys" class="tool-input" placeholder="seo, tools, productivity">
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary">Generate Tags</button>
+                        </div>
+
+                        <div class="output-group">
+                            <label>Generated Meta Tags:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="tags-output"><!-- Tags will appear here --></code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>Why are Meta Tags Important for SEO?</h2>
+                        <p>Meta tags provide search engines like Google with information about your website. While some tags (like keywords) have less weight today, the <strong>Title Tag</strong> and <strong>Meta Description</strong> are crucial as they appear in search results. A well-crafted description can significantly improve your click-through rate (CTR).</p>
+                        
+                        <h2>Social Media Optimization</h2>
+                        <p>Our tool also generates Open Graph (OG) tags used by Facebook and Twitter. These tags ensure that when your link is shared on social platforms, it looks professional with a proper title, description, and image.</p>
+                    </div>
+                </div>
+
+                <div class="tool-sidebar">
+                    <div class="ad-placeholder">AdSense Unit</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').addEventListener('click', () => {
+            const title = document.getElementById('site-title').value;
+            const desc = document.getElementById('site-desc').value;
+            const keys = document.getElementById('site-keys').value;
+
+            let tags = `<!-- Primary Meta Tags -->\n`;
+            tags += `<title>${title}</title>\n`;
+            tags += `<meta name="title" content="${title}">\n`;
+            tags += `<meta name="description" content="${desc}">\n`;
+            tags += `<meta name="keywords" content="${keys}">\n\n`;
+            
+            tags += `<!-- Open Graph / Facebook -->\n`;
+            tags += `<meta property="og:type" content="website">\n`;
+            tags += `<meta property="og:title" content="${title}">\n`;
+            tags += `<meta property="og:description" content="${desc}">\n\n`;
+            
+            tags += `<!-- Twitter -->\n`;
+            tags += `<meta property="twitter:card" content="summary_large_image">\n`;
+            tags += `<meta property="twitter:title" content="${title}">\n`;
+            tags += `<meta property="twitter:description" content="${desc}">`;
+
+            document.getElementById('tags-output').textContent = tags;
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(document.getElementById('tags-output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

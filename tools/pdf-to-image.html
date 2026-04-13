@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Image Converter - High-Res Export | ToolBox Pro</title>
+    <meta name="description" content="Convert your PDF pages into high-quality PNG or JPEG images instantly. Professional tool for document presentation and asset recovery. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        .page-item {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            text-align: center;
+        }
+        .page-item canvas { width: 100%; border-radius: 4px; box-shadow: var(--shadow-sm); display: block; margin-bottom: 10px; }
+        .page-item .btn-sm { font-size: 0.75rem; padding: 5px 10px; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF to Image Converter</h1>
+                            <p>Transform individual PDF pages into clean, high-resolution PNG images. Perfect for using PDF content in slides, websites, or social media posts.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div id="loader" style="display: none; text-align: center; margin-top: 1rem; color: var(--primary);">
+                            <i class="fas fa-spinner fa-spin"></i> Rendering PDF Pages...
+                        </div>
+
+                        <div id="pageGrid" class="page-grid">
+                            <!-- Rendered Pages -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const input = document.getElementById('pdfInput');
+        const grid = document.getElementById('pageGrid');
+        const loader = document.getElementById('loader');
+
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            grid.innerHTML = '';
+            loader.style.display = 'block';
+
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                const typedarray = new Uint8Array(ev.target.result);
+                const pdf = await pdfjsLib.getDocument(typedarray).promise;
+
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const viewport = page.getViewport({ scale: 1.5 });
+                    
+                    const item = document.createElement('div');
+                    item.className = 'page-item';
+                    
+                    const canvas = document.createElement('canvas');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    const ctx = canvas.getContext('2d');
+                    
+                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                    
+                    item.appendChild(canvas);
+                    const btn = document.createElement('button');
+                    btn.className = 'btn btn-secondary btn-sm';
+                    btn.innerHTML = `<i class="fas fa-download"></i> Save Page ${i}`;
+                    btn.onclick = () => {
+                        const link = document.createElement('a');
+                        link.download = `page-${i}.png`;
+                        link.href = canvas.toDataURL('image/png');
+                        link.click();
+                    };
+                    item.appendChild(btn);
+                    grid.appendChild(item);
+                }
+                loader.style.display = 'none';
+            };
+            reader.readAsArrayBuffer(file);
+        };
+    </script>
+</body>
+</html>

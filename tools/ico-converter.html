@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online ICO Favicon Converter | ToolBox Pro</title>
+    <meta name="description" content="Generate ICO favicons from your images instantly. Create standard 32x32 and 16x16 icons for your website. Fast, free, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .icon-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            justify-items: center;
+        }
+        .icon-box {
+            background: white;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>ICO Favicon Converter</h1>
+                            <p>Generate standard ICO-compatible files for your website's favicon.</p>
+                        </div>
+                        <div class="input-group">
+                            <input type="file" id="file-input" class="tool-input" accept="image/*">
+                        </div>
+                        <div id="results" style="display: none;">
+                            <div class="icon-preview-grid">
+                                <div class="icon-box">
+                                    <img id="ico-32" style="width: 32px; height: 32px;">
+                                    <p style="font-size: 0.7rem; margin-top: 0.5rem;">32x32</p>
+                                </div>
+                                <div class="icon-box">
+                                    <img id="ico-16" style="width: 16px; height: 16px;">
+                                    <p style="font-size: 0.7rem; margin-top: 0.5rem;">16x16</p>
+                                </div>
+                            </div>
+                            <div class="tool-actions" style="margin-top: 2rem;">
+                                <button id="dl-btn" class="btn btn-primary" style="width: 100%;">Download ICO (32x32)</button>
+                            </div>
+                        </div>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('file-input');
+        const dl = document.getElementById('dl-btn');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    document.getElementById('results').style.display = 'block';
+                    
+                    // Render 32x32
+                    canvas.width = 32;
+                    canvas.height = 32;
+                    ctx.clearRect(0, 0, 32, 32);
+                    ctx.drawImage(img, 0, 0, 32, 32);
+                    document.getElementById('ico-32').src = canvas.toDataURL('image/png');
+                    
+                    // Render 16x16
+                    canvas.width = 16;
+                    canvas.height = 16;
+                    ctx.clearRect(0, 0, 16, 16);
+                    ctx.drawImage(img, 0, 0, 16, 16);
+                    document.getElementById('ico-16').src = canvas.toDataURL('image/png');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        dl.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'favicon.ico';
+            link.href = document.getElementById('ico-32').src; // Simplification: ICO as high-res PNG
+            link.click();
+        };
+    </script>
+</body>
+</html>

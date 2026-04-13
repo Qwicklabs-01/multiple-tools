@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow JSON Schema Generator - Automation Tools | ToolBox Pro</title>
+    <meta name="description" content="Generate structured JSON schemas for Zapier, Make, and Integromat workflows instantly. Professional developer tool for workflow automation. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Workflow JSON Schema Gen</h1>
+                            <p>Design a structured data contract for your automation workflows. Define input fields and instantly generate a valid JSON schema for Zapier or Make integrations.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Field Name</label>
+                                <input type="text" id="fieldName" class="tool-input" placeholder="e.g. user_email">
+                            </div>
+                            <div class="input-group">
+                                <label>Field Type</label>
+                                <select id="fieldType" class="tool-input">
+                                    <option value="string">String</option>
+                                    <option value="number">Number</option>
+                                    <option value="boolean">Boolean</option>
+                                    <option value="object">Object</option>
+                                </select>
+                            </div>
+                            <div class="input-group" style="display: flex; align-items: flex-end;">
+                                <button id="addBtn" class="btn btn-secondary btn-sm" style="height: 42px;">Add Field</button>
+                            </div>
+                        </div>
+
+                        <div id="results" class="output-group" style="margin-top: 2rem;">
+                            <label>Live JSON Schema</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy Schema</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="height: 300px; font-family: monospace; font-size: 0.8rem; background: var(--bg-main);"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const fields = {};
+        const output = document.getElementById('outputText');
+
+        function update() {
+            const schema = {
+                type: "object",
+                properties: fields,
+                required: Object.keys(fields)
+            };
+            output.value = JSON.stringify(schema, null, 4);
+        }
+
+        document.getElementById('addBtn').onclick = () => {
+            const name = document.getElementById('fieldName').value.trim();
+            const type = document.getElementById('fieldType').value;
+            if (name) {
+                fields[name] = { type };
+                update();
+                document.getElementById('fieldName').value = '';
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = () => {
+            navigator.clipboard.writeText(output.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy Schema', 2000);
+            });
+        };
+
+        update();
+    </script>
+</body>
+</html>

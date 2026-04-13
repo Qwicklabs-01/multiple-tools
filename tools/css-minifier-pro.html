@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CSS Minifier & Compressor | ToolBox Pro</title>
+    <meta name="description" content="Minify your CSS code to the smallest possible size instantly. Professional grade CSS compressor for web developers and high-performance apps. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>CSS Minifier (Pro)</h1>
+                            <p>Remove whitespace, comments, and redundant characters from your CSS to optimize for speed and bandwidth.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Raw CSS Input</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder=".header {&#10;  color: #fff;&#10;  margin: 10px;&#10;}"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="minifyBtn" class="btn btn-primary" style="width: 100%;">Minify CSS</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Minified Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('minifyBtn').onclick = () => {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) return;
+            
+            // CSS Minifier Logic
+            let minified = input
+                .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
+                .replace(/\s+/g, ' ')             // Consolidate whitespace
+                .replace(/\s*([{}:;,])\s*/g, '$1') // Remove spaces around delimiters
+                .replace(/;}/g, '}')               // Remove trailing semicolon
+                .trim();
+                
+            document.getElementById('outputText').value = minified;
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

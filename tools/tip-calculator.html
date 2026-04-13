@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip & Split Bill Calculator - Hospitality Tool | ToolBox Pro</title>
+    <meta name="description" content="Quickly calculate tips and split bills among friends. Professional tool for dining, groups, and travel. Free online tip calculator with custom percentages.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Tip & Split Bill Calc</h1>
+                            <p>Calculate tips and divide the total bill among any number of people instantly.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Bill Amount ($)</label>
+                                <input type="number" id="bill" class="tool-input" value="50">
+                            </div>
+                            <div class="input-group">
+                                <label>Tip Percentage (%)</label>
+                                <input type="number" id="tipPer" class="tool-input" value="15">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Number of People</label>
+                            <input type="number" id="people" class="tool-input" value="1" min="1">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Split</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Total Tip:</span>
+                                    <span id="totalTip" style="font-weight: 700; color: var(--primary);"></span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                    <span>Grand Total:</span>
+                                    <span id="grandTotal" style="font-weight: 700;"></span>
+                                </div>
+                                <div style="border-top: 1px dashed var(--border); padding-top: 1rem;">
+                                    <p style="color: var(--text-muted); font-size: 0.9rem;">Per Person Pays</p>
+                                    <h2 id="perPerson" style="font-size: 2.5rem; color: var(--accent); font-weight: 800;">$0.00</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const b = parseFloat(document.getElementById('bill').value);
+            const tp = parseFloat(document.getElementById('tipPer').value);
+            const p = parseInt(document.getElementById('people').value);
+
+            if (b > 0 && p > 0) {
+                const tip = b * (tp / 100);
+                const grand = b + tip;
+                const split = grand / p;
+
+                document.getElementById('totalTip').textContent = '$' + tip.toFixed(2);
+                document.getElementById('grandTotal').textContent = '$' + grand.toFixed(2);
+                document.getElementById('perPerson').textContent = '$' + split.toFixed(2);
+                
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

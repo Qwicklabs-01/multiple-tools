@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI (Return on Investment) Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate your investment returns instantly with our professional ROI calculator. Track gains, percentage growth, and annualized ROI easily. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>ROI Calculator</h1>
+                            <p>Determine the efficiency of an investment or compare the efficiencies of several different investments.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Initial Investment ($)</label>
+                                <input type="number" id="init" class="tool-input" value="1000">
+                            </div>
+                            <div class="input-group">
+                                <label>Amount Returned ($)</label>
+                                <input type="number" id="ret" class="tool-input" value="1250">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Investment Period (Years - Optional for annualized)</label>
+                            <input type="number" id="years" class="tool-input" value="1" min="0.1" step="0.1">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate ROI</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div>
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">Total ROI</p>
+                                    <h2 id="totalRoi" style="font-size: 2rem; color: var(--primary); font-weight: 800;">0%</h2>
+                                </div>
+                                <div>
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">Annualized ROI</p>
+                                    <h2 id="annRoi" style="font-size: 2rem; color: var(--accent); font-weight: 800;">0%</h2>
+                                </div>
+                                <div style="grid-column: span 2; border-top: 1px dashed var(--border); padding-top: 1rem;">
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">Total Profit</p>
+                                    <h2 id="profit" style="font-size: 1.8rem; font-weight: 700;">$0.00</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const initial = parseFloat(document.getElementById('init').value);
+            const returned = parseFloat(document.getElementById('ret').value);
+            const y = parseFloat(document.getElementById('years').value);
+
+            if (initial > 0) {
+                const profit = returned - initial;
+                const roi = (profit / initial) * 100;
+                
+                // Annualized ROI: ((Amount Returned / Initial Investment)^(1/Years) - 1) * 100
+                const annRoi = (Math.pow(returned / initial, 1 / y) - 1) * 100;
+
+                document.getElementById('totalRoi').textContent = roi.toFixed(2) + '%';
+                document.getElementById('annRoi').textContent = annRoi.toFixed(2) + '%';
+                document.getElementById('profit').textContent = '$' + profit.toLocaleString(undefined, {minimumFractionDigits: 2});
+                
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

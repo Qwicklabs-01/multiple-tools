@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAML to JSON Converter Pro - Developer Tools | ToolBox Pro</title>
+    <meta name="description" content="Translate YAML configuration strings into standardized JSON objects instantly. Professional tool for cloud orchestration and CI/CD pipelines. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>YAML to JSON Pro</h1>
+                            <p>Translate indentation-based YAML strings into valid JSON objects for application logic, API payloads, and debugging.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>YAML Input</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="server:&#10;  port: 80&#10;  env: prod"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to JSON</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>JSON Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        // Minimalist YAML-to-JSON parser for zero-dependency architecture
+        function yamlToJson(yaml) {
+            const lines = yaml.split(/\r?\n/);
+            const result = {};
+            const stack = [{ indent: -1, obj: result }];
+
+            lines.forEach(line => {
+                if (!line.trim() || line.startsWith('#')) return;
+
+                const indent = line.search(/\S/);
+                const [key, ...valParts] = line.trim().split(':');
+                const val = valParts.join(':').trim();
+
+                const item = { key: key.trim(), val: val };
+
+                while (stack.length > 1 && stack[stack.length - 1].indent >= indent) {
+                    stack.pop();
+                }
+
+                const currentObj = stack[stack.length - 1].obj;
+
+                if (item.val === "") {
+                    currentObj[item.key] = {};
+                    stack.push({ indent: indent, obj: currentObj[item.key] });
+                } else {
+                    let parsedVal = item.val;
+                    if (!isNaN(parsedVal) && parsedVal !== "") parsedVal = Number(parsedVal);
+                    if (parsedVal === "true") parsedVal = true;
+                    if (parsedVal === "false") parsedVal = false;
+                    currentObj[item.key] = parsedVal;
+                }
+            });
+
+            return result;
+        }
+
+        document.getElementById('convertBtn').onclick = () => {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) return;
+            try {
+                const res = yamlToJson(input);
+                document.getElementById('outputText').value = JSON.stringify(res, null, 2);
+            } catch (e) {
+                alert("Error: Could not parse YAML. Ensure valid indentation.");
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

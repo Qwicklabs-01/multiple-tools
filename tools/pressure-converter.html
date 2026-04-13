@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pressure Converter - Professional Engineering Tools | ToolBox Pro</title>
+    <meta name="description" content="Convert between Pascal, PSI, Bar, and Atmospheres instantly. Professional engineering tool for precise pressure unit conversion. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Pressure Converter</h1>
+                            <p>Translate pressure values across multiple industrial and scientific units including PSI, Bar, and Pascal.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Value</label>
+                                <input type="number" id="v" class="tool-input" value="1">
+                            </div>
+                            <div class="input-group">
+                                <label>From Unit</label>
+                                <select id="f" class="tool-input">
+                                    <option value="pa">Pascal (Pa)</option>
+                                    <option value="bar" selected>Bar</option>
+                                    <option value="psi">PSI (lb/sq in)</option>
+                                    <option value="atm">Atmosphere (atm)</option>
+                                    <option value="torr">Torr (mmHg)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert Pressure</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tbody id="resBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const units = {
+            pa: 1,
+            bar: 100000,
+            psi: 6894.76,
+            atm: 101325,
+            torr: 133.322
+        };
+
+        const unitLabels = {
+            pa: "Pascal (Pa)",
+            bar: "Bar",
+            psi: "Pounds per Sq Inch (PSI)",
+            atm: "Atmosphere (atm)",
+            torr: "Torr (mmHg)"
+        };
+
+        document.getElementById('convertBtn').onclick = () => {
+            const val = parseFloat(document.getElementById('v').value);
+            const from = document.getElementById('f').value;
+            const body = document.getElementById('resBody');
+            body.innerHTML = '';
+
+            if (!isNaN(val)) {
+                const base = val * units[from];
+                for (const u in units) {
+                    const res = base / units[u];
+                    body.innerHTML += `
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 12px; font-weight: 600;">${unitLabels[u]}</td>
+                            <td style="padding: 12px; text-align: right;">${res.toLocaleString(undefined, {maximumFractionDigits: 6})}</td>
+                        </tr>
+                    `;
+                }
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

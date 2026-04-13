@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Temperature Adjuster - Balanced Editing | ToolBox Pro</title>
+    <meta name="description" content="Adjust the color temperature of your photos instantly. Professional tool for correcting white balance and adding warm or cool tones. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 250px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+        #resCanvas { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Color Temp Adjuster</h1>
+                            <p>Correct the white balance of your digital photos or apply stylistic warming and cooling filters for a professional, cinematic look.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Temperature (Cool to Warm)</label>
+                                <input type="range" id="temp" min="-100" max="100" value="0" class="tool-input">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; margin-top: 5px;">
+                                    <span>Cool (Blues)</span>
+                                    <span>Neutral</span>
+                                    <span>Warm (Oranges)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Adjusted Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const tempInput = document.getElementById('temp');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let currentImg = null;
+
+        function render() {
+            if (!currentImg) return;
+            canvas.width = currentImg.width;
+            canvas.height = currentImg.height;
+            ctx.drawImage(currentImg, 0, 0);
+
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+            const shift = parseInt(tempInput.value);
+
+            for (let i = 0; i < data.length; i += 4) {
+                // Warming: Increase Red/Yellow(Red+Green), decrease Blue
+                // Cooling: Increase Blue, decrease Red/Yellow
+                if (shift > 0) { // Warm
+                    data[i] += shift;     // Red
+                    data[i+1] += shift/2; // Green (makes yellow with red)
+                    data[i+2] -= shift;   // Blue
+                } else { // Cool
+                    data[i] += shift;     // Red (neg)
+                    data[i+1] += shift/2; // Green (neg)
+                    data[i+2] -= shift;   // Blue (pos)
+                }
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+            downloadBtn.disabled = false;
+        }
+
+        input.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentImg = new Image();
+                currentImg.onload = render;
+                currentImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        tempInput.oninput = render;
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'color-adjusted.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

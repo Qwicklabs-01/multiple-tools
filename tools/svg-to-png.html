@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG to PNG Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert your SVG vector images to PNG format instantly. Perfect for high-quality rasterization. Fast, free, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .drop-zone {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.2s;
+        }
+        .drop-zone:hover { border-color: var(--primary); background: hsla(var(--primary-hsl), 0.05); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>SVG to PNG Converter</h1>
+                            <p>Easily convert your SVG vector files to high-quality PNG images.</p>
+                        </div>
+                        <div class="drop-zone" id="drop-zone">
+                            <i class="fas fa-file-image" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <p>Click or Drag & Drop SVG here</p>
+                            <input type="file" id="file-input" accept=".svg" style="display: none;">
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Target Width (px)</label>
+                                <input type="number" id="target-width" class="tool-input" value="1024">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="conv-btn" class="btn btn-primary" style="width: 100%;" disabled>Convert and Download PNG</button>
+                        </div>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const drop = document.getElementById('drop-zone');
+        const input = document.getElementById('file-input');
+        const btn = document.getElementById('conv-btn');
+        const wInput = document.getElementById('target-width');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let currentSvg = null;
+
+        drop.addEventListener('click', () => input.click());
+        input.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    currentSvg = img;
+                    btn.disabled = false;
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        btn.addEventListener('click', () => {
+            if (!currentSvg) return;
+            const ratio = currentSvg.width / currentSvg.height;
+            canvas.width = parseInt(wInput.value) || 1024;
+            canvas.height = canvas.width / ratio;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(currentSvg, 0, 0, canvas.width, canvas.height);
+            
+            const link = document.createElement('a');
+            link.download = 'converted-image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentence Sorter - Writing & Logic Tools | ToolBox Pro</title>
+    <meta name="description" content="Organize your sentences alphabetically or by length instantly. Professional tool for writers, editors, and linguistic analysis. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Sentence Sorter</h1>
+                            <p>Organize blocks of text by separating sentences and sorting them based on your preferred criteria for better flow and analysis.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="inputText" class="tool-textarea" style="height: 150px;" placeholder="I love coding. Antigravity is amazing! Productivity is key."></textarea>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Sort By</label>
+                                <select id="sortMethod" class="tool-input">
+                                    <option value="alpha">Alphabetical (A-Z)</option>
+                                    <option value="length">Length (Shortest First)</option>
+                                    <option value="reverse">Reverse Current Order</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="sortBtn" class="btn btn-primary" style="width: 100%;">Sort Sentences</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Sorted Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('sortBtn').onclick = () => {
+            const input = document.getElementById('inputText').value;
+            if (!input.trim()) return;
+
+            const method = document.getElementById('sortMethod').value;
+            let sentences = input.split(/[.!?]\s+/).map(s => s.trim()).filter(s => s.length > 0);
+
+            if (method === 'alpha') sentences.sort((a, b) => a.localeCompare(b));
+            if (method === 'length') sentences.sort((a, b) => a.length - b.length);
+            if (method === 'reverse') sentences.reverse();
+
+            document.getElementById('outputText').value = sentences.join('. ') + '.';
+            document.getElementById('results').style.display = 'block';
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

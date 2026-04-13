@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap.xml Generator - SEO Tool | ToolBox Pro</title>
+    <meta name="description" content="Generate professional sitemap.xml files for your website instantly. Essential tool for SEO and search engine indexing. Free, fast, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Sitemap.xml Generator</h1>
+                            <p>Generate a standardized sitemap template for your website to help search engines crawl your content more effectively.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Base Website URL</label>
+                            <input type="text" id="baseUrl" class="tool-input" placeholder="https://example.com" value="https://example.com">
+                        </div>
+                        <div class="input-group">
+                            <label>List of Relative Page Paths (One per line)</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="/home&#10;/about&#10;/contact"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate Sitemap</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>XML Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace; min-height: 250px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('genBtn').onclick = () => {
+            const base = document.getElementById('baseUrl').value.trim().replace(/\/$/, '');
+            const paths = document.getElementById('inputText').value.trim().split('\n').filter(p => p.trim());
+            
+            const date = new Date().toISOString().split('T')[0];
+            let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+            
+            paths.forEach(p => {
+                const path = p.trim().startsWith('/') ? p.trim() : '/' + p.trim();
+                xml += `   <url>\n      <loc>${base}${path}</loc>\n      <lastmod>${date}</lastmod>\n      <priority>0.80</priority>\n   </url>\n`;
+            });
+
+            xml += '</urlset>';
+            document.getElementById('outputText').value = xml;
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

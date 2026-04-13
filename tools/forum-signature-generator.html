@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Signature Generator - BBCode & Markdown | ToolBox Pro</title>
+    <meta name="description" content="Generate professional forum signatures with BBCode, HTML, and Markdown support instantly. Design community profile footers easily. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Forum Signature Gen</h1>
+                            <p>Generate perfectly formatted signature blocks for forums (vBulletin, XenForo), GitHub, and communities.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Username / Title</label>
+                                <input type="text" id="user" class="tool-input" value="AlexMorgan">
+                            </div>
+                            <div class="input-group">
+                                <label>Theme Color (HEX)</label>
+                                <input type="text" id="color" class="tool-input" value="#3b82f6">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Description / Links</label>
+                            <input type="text" id="desc" class="tool-input" value="Senior Developer | Open Source Enthusiast">
+                        </div>
+                        
+                        <div class="tool-actions" style="margin-top: 1.5rem;">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate Formats</button>
+                        </div>
+
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <div class="input-group">
+                                <label>BBCode (For Forums)</label>
+                                <div class="output-container">
+                                    <textarea id="bbcode" class="tool-textarea" readonly style="height: 60px; font-family: monospace;"></textarea>
+                                </div>
+                            </div>
+                            <div class="input-group" style="margin-top: 1rem;">
+                                <label>Markdown (For GitHub/Reddit)</label>
+                                <div class="output-container">
+                                    <textarea id="markdown" class="tool-textarea" readonly style="height: 60px; font-family: monospace;"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('genBtn').onclick = () => {
+            const user = document.getElementById('user').value;
+            const color = document.getElementById('color').value;
+            const desc = document.getElementById('desc').value;
+
+            const bb = `[b][color=${color}]${user}[/color][/b]\n[i]${desc}[/i]\n[url=https://toolboxpro.com]Sent via ToolBox Pro[/url]`;
+            const md = `**[${user}](https://toolboxpro.com)**  \n*${desc}*`;
+
+            document.getElementById('bbcode').value = bb;
+            document.getElementById('markdown').value = md;
+            document.getElementById('results').style.display = 'block';
+        };
+    </script>
+</body>
+</html>

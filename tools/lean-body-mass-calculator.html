@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lean Body Mass (LBM) Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate your Lean Body Mass (LBM) accurately based on your height, weight, and gender. Professional fitness tool for body composition tracking.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>LBM Calculator</h1>
+                            <p>Calculate your estimated Lean Body Mass (LBM) excluding body fat weight, essential for tracking bodybuilding and fitness progress.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Gender</label>
+                                <select id="gender" class="tool-input">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Height (cm)</label>
+                                <input type="number" id="hCm" class="tool-input" value="175">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Total Weight (kg)</label>
+                            <input type="number" id="wKg" class="tool-input" value="75">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate LBM</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md); border: 2px solid var(--primary);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Estimated Lean Body Mass</p>
+                                <h2 id="finalLBM" style="font-size: 3rem; color: var(--primary); font-weight: 800;">0.0 kg</h2>
+                                <p style="color: var(--text-muted); margin-top: 0.5rem;">Fat Mass: <span id="rFat">0.0</span> kg</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const gender = document.getElementById('gender').value;
+            const h = parseFloat(document.getElementById('hCm').value);
+            const w = parseFloat(document.getElementById('wKg').value);
+
+            if (h > 0 && w > 0) {
+                let lbm;
+                if (gender === 'male') {
+                    // James Formula: 1.10 * weight - 128 * (weight / height)^2
+                    lbm = (1.10 * w) - 128 * Math.pow(w / h, 2);
+                } else {
+                    // James Formula Females: 1.07 * weight - 148 * (weight / height)^2
+                    lbm = (1.07 * w) - 148 * Math.pow(w / h, 2);
+                }
+
+                document.getElementById('finalLBM').textContent = lbm.toFixed(1) + ' kg';
+                document.getElementById('rFat').textContent = (w - lbm).toFixed(1);
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

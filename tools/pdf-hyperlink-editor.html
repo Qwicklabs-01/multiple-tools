@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Hyperlink Editor - Clickable Document Links | ToolBox Pro</title>
+    <meta name="description" content="Add and edit clickable hyperlinks in your PDF documents instantly. Professional tool for linking to websites and internal references. Free and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .pdf-editor { width: 100%; height: 500px; background: #f1f5f9; border-radius: var(--radius-md); overflow: auto; margin-top: 2rem; display: flex; justify-content: center; position: relative; }
+        #pdfCanvas { max-width: 100%; box-shadow: var(--shadow-lg); background: white; cursor: crosshair; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Hyperlink Editor</h1>
+                            <p>Make your documents interactive. Click anywhere on the PDF to create a clickable hotspot and link it to any website or external resource. Professional, fast, and secure.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Upload PDF Document</label>
+                                <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                            </div>
+                            <div class="input-group">
+                                <label>Target URL</label>
+                                <input type="url" id="targetUrl" class="tool-input" placeholder="https://example.com">
+                            </div>
+                        </div>
+
+                        <div class="pdf-editor">
+                            <canvas id="pdfCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="saveBtn" class="btn btn-primary" style="width: 100%;" disabled>Inject Links & Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const canvas = document.getElementById('pdfCanvas');
+        const ctx = canvas.getContext('2d');
+        const input = document.getElementById('pdfInput');
+        const urlInput = document.getElementById('targetUrl');
+        const saveBtn = document.getElementById('saveBtn');
+        
+        let pdfBytes = null;
+        let links = []; // {x, y, url}
+
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    const pdf = await pdfjsLib.getDocument(pdfBytes).promise;
+                    const page = await pdf.getPage(1);
+                    const viewport = page.getViewport({scale: 1.5});
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    await page.render({canvasContext: ctx, viewport}).promise;
+                    saveBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        canvas.onclick = (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+            
+            if (urlInput.value) {
+                ctx.strokeStyle = '#22c55e';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, y, 100, 20);
+                links.push({x, y, url: urlInput.value});
+            }
+        };
+
+        saveBtn.onclick = async () => {
+            saveBtn.textContent = 'Injecting Hyperlinks...';
+            const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+            const page = pdfDoc.getPages()[0];
+            const { height, width } = page.getSize();
+            const scale = width / canvas.width;
+
+            links.forEach(l => {
+                const linkAnnot = pdfDoc.context.obj({
+                    Type: 'Annot',
+                    Subtype: 'Link',
+                    Rect: [
+                        l.x * scale, 
+                        height - ((l.y + 20) * scale), 
+                        (l.x + 100) * scale, 
+                        height - (l.y * scale)
+                    ],
+                    A: {
+                        Type: 'Action',
+                        S: 'URI',
+                        URI: PDFLib.PDFString.encode(l.url),
+                    },
+                });
+                page.node.set(PDFLib.PDFName.of('Annots'), pdfDoc.context.obj([linkAnnot]));
+            });
+
+            const result = await pdfDoc.save();
+            const blob = new Blob([result], { type: 'application/pdf' });
+            const link = document.createElement('a');
+            link.download = "linked_document.pdf";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            saveBtn.textContent = 'Inject Links & Download PDF';
+        };
+    </script>
+</body>
+</html>

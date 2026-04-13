@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEX to String Converter - Developer Tool | ToolBox Pro</title>
+    <meta name="description" content="Convert HEX format back to plain text strings instantly. Fast, free, and secure online data conversion.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>HEX to String</h1>
+                            <p>Translate hexadecimal character codes back into readable plain text strings.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>HEX Input (Space or comma separated)</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="48 65 6C 6C 6F..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to String</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Text Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('convertBtn').onclick = function() {
+            const hex = document.getElementById('inputText').value.replace(/[\s,]/g, '');
+            let str = '';
+            for (let i = 0; i < hex.length; i += 2) {
+                str += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
+            }
+            document.getElementById('outputText').value = str;
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

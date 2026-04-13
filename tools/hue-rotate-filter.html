@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hue Rotate Filter - Online Image Tool | ToolBox Pro</title>
+    <meta name="description" content="Rotate the hue of your images online instantly. Unique color shifting for photos and graphics.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Hue Rotate Filter</h1>
+                            <p>Shift the entire color spectrum of your image for creative and psychedelic effects.</p>
+                        </div>
+                        <div class="input-group">
+                            <input type="file" id="fileInput" class="tool-input" accept="image/*">
+                        </div>
+                        <div class="resize-controls" style="margin-top: 1rem;">
+                            <div class="input-group">
+                                <label>Hue Rotation (<span id="hueVal">0</span>°)</label>
+                                <input type="range" id="hueRange" min="0" max="360" value="0" class="tool-input">
+                            </div>
+                        </div>
+                        <div class="preview-area" style="text-align: center; margin-top: 2rem;">
+                            <canvas id="imageCanvas" style="max-width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md); display: none;"></canvas>
+                        </div>
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%; display: none;">Download Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const hueRange = document.getElementById('hueRange');
+        const hueVal = document.getElementById('hueVal');
+        const canvas = document.getElementById('imageCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let originalImg = null;
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        originalImg = img;
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        canvas.style.display = 'block';
+                        downloadBtn.style.display = 'block';
+                        applyFilter();
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        hueRange.addEventListener('input', () => {
+            hueVal.textContent = hueRange.value;
+            applyFilter();
+        });
+
+        function applyFilter() {
+            if (!originalImg) return;
+            ctx.filter = `hue-rotate(${hueRange.value}deg)`;
+            ctx.drawImage(originalImg, 0, 0);
+        }
+
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'hue-rotated.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    </script>
+</body>
+</html>

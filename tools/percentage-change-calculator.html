@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Change Calculator - Math & Finance | ToolBox Pro</title>
+    <meta name="description" content="Calculate percentage increases and decreases instantly. Professional math tool for finance, sales, and statistics. Free online percentage calculator.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Percentage Change Calc</h1>
+                            <p>Calculate the percentage increase or decrease between two values. Essential for sales and statistics.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Initial Value</label>
+                                <input type="number" id="v1" class="tool-input" value="100">
+                            </div>
+                            <div class="input-group">
+                                <label>New Value</label>
+                                <input type="number" id="v2" class="tool-input" value="125">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Change</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md); border: 2px solid var(--accent);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Percentage Change</p>
+                                <h2 id="finalTotal" style="font-size: 3rem; color: var(--accent); font-weight: 800;">+25%</h2>
+                                <p id="status" style="margin-top: 0.5rem; font-weight: 600;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const v1 = parseFloat(document.getElementById('v1').value);
+            const v2 = parseFloat(document.getElementById('v2').value);
+
+            if (v1 !== 0) {
+                const diff = v2 - v1;
+                const change = (diff / Math.abs(v1)) * 100;
+                
+                const display = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+                document.getElementById('finalTotal').textContent = display;
+                document.getElementById('status').textContent = change >= 0 ? 'Increase' : 'Decrease';
+                document.getElementById('status').style.color = change >= 0 ? '#10b981' : '#ef4444';
+                
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

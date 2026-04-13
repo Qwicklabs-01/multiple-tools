@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Generator - Placeholder Text | ToolBox Pro</title>
+    <meta name="description" content="Generate high-quality Lorem Ipsum placeholder text for your design or development projects. Custom length, paragraphs, and words.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Lorem Ipsum Generator</h1>
+                            <p>Quickly generate placeholder text for your website or design mockups.</p>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label for="num-paragraphs">Number of Paragraphs</label>
+                                <input type="number" id="num-paragraphs" class="tool-input" value="3" min="1" max="50">
+                            </div>
+                            <div class="input-group">
+                                <label for="start-lorem">Start with 'Lorem ipsum...'</label>
+                                <select id="start-lorem" class="tool-input">
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="gen-lorem" class="btn btn-primary">Generate Text</button>
+                        </div>
+
+                        <div class="output-group">
+                            <div class="output-container" style="min-height: 200px;">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <div id="lorem-output" style="color: #e2e8f0; line-height: 1.8;">
+                                    <!-- Results -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>What is Lorem Ipsum?</h2>
+                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. It has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+                        
+                        <h2>Why do we use it?</h2>
+                        <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.</p>
+                    </div>
+                </div>
+
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const loremText = [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+            "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.",
+            "Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam. Maecenas fermentum consequat mi. Donec fermentum. Pellentesque malesuada nulla a mi.",
+            "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc.",
+            "Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum."
+        ];
+
+        function generate() {
+            const count = parseInt(document.getElementById('num-paragraphs').value);
+            const startWith = document.getElementById('start-lorem').value === 'yes';
+            let output = '';
+
+            for (let i = 0; i < count; i++) {
+                let paragraph = loremText[i % loremText.length];
+                if (i === 0 && !startWith) {
+                    paragraph = paragraph.replace('Lorem ipsum dolor sit amet, ', '');
+                    paragraph = paragraph.charAt(0).toUpperCase() + paragraph.slice(1);
+                }
+                output += `<p style="margin-bottom: 1.5rem;">${paragraph}</p>`;
+            }
+            document.getElementById('lorem-output').innerHTML = output;
+        }
+
+        document.getElementById('gen-lorem').addEventListener('click', generate);
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            const text = document.getElementById('lorem-output').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+
+        generate(); // Run on load
+    </script>
+</body>
+</html>

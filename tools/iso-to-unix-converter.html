@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO 8601 to Unix Timestamp Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert ISO 8601 date strings into Unix timestamps instantly. Professional developer tool for time synchronization and data parsing. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>ISO to Unix Converter</h1>
+                            <p>Translate standardized ISO 8601 date strings back into raw Unix timestamps (Seconds and Milliseconds).</p>
+                        </div>
+                        <div class="input-group">
+                            <label>ISO Date Input</label>
+                            <input type="text" id="isoIn" class="tool-input" placeholder="e.g. 2024-10-24T12:00:00Z">
+                            <div style="margin-top: 0.5rem;">
+                                <button class="btn btn-secondary" id="nowBtn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Now (ISO)</button>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to Unix Timestamp</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--primary); text-align: center;">
+                                <p style="color: var(--text-muted); font-size: 0.8rem;">Unix Timestamp (Seconds)</p>
+                                <h2 id="finalSec" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">0</h2>
+                                <p style="color: var(--text-muted); font-size: 0.8rem;">Unix Timestamp (Milliseconds)</p>
+                                <p id="finalMs" style="font-weight: 700; color: var(--accent);">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('isoIn');
+        
+        document.getElementById('nowBtn').onclick = () => {
+            input.value = new Date().toISOString();
+        };
+
+        document.getElementById('convertBtn').onclick = () => {
+            const val = input.value.trim();
+            if (val) {
+                const date = new Date(val);
+                if (!isNaN(date.getTime())) {
+                    document.getElementById('finalSec').textContent = Math.floor(date.getTime() / 1000);
+                    document.getElementById('finalMs').textContent = date.getTime();
+                    document.getElementById('results').style.display = 'block';
+                } else {
+                    alert("Invalid ISO Date format.");
+                }
+            }
+        };
+    </script>
+</body>
+</html>

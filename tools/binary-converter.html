@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary to Text Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert binary code (0s and 1s) to plain text and vice versa. Free online tool for developers and curious minds. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Binary Converter</h1>
+                            <p>Translate binary code into readable text and back again.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input (Text or Binary)</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Enter text or 01001000..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="to-bin" class="btn btn-primary">Text to Binary</button>
+                            <button id="to-text" class="btn btn-primary">Binary to Text</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+
+        document.getElementById('to-bin').addEventListener('click', () => {
+            const text = input.value;
+            output.textContent = text.split('').map(char => char.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
+        });
+
+        document.getElementById('to-text').addEventListener('click', () => {
+            const bin = input.value.replace(/\s/g, '');
+            let text = '';
+            for (let i = 0; i < bin.length; i += 8) {
+                text += String.fromCharCode(parseInt(bin.substr(i, 8), 2));
+            }
+            output.textContent = text;
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

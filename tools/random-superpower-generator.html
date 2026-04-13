@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Superpower Generator - Fun Interactive Tool | ToolBox Pro</title>
+    <meta name="description" content="Generate random, unique, and creative superpowers instantly! Perfect for writers, gamers, and roleplaying. Find your next ability with our free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .power-card {
+            background: var(--bg-main);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.4s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .power-title { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem; }
+        .power-desc { font-size: 1.2rem; color: var(--text-muted); line-height: 1.6; }
+        .power-card::before {
+            content: "\f0e7";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 8rem;
+            opacity: 0.05;
+            transform: rotate(15deg);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Superpower Generator</h1>
+                            <p>Discover your unique hidden ability! Perfect for origin stories, creative thinking, or just for fun.</p>
+                        </div>
+                        
+                        <div id="powerDisplay" class="power-card">
+                            <div id="pTitle" class="power-title">Chrono-Stasis</div>
+                            <div id="pDesc" class="power-desc">Assigns the ability to pause time for exactly 5 seconds, but you can only do it while holding your breath.</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate New Power</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const powers = [
+            { t: "Technokinesis", d: "The ability to manipulate electronic devices with your mind, but only within a 10-foot radius." },
+            { t: "Aetheric Flight", d: "You can fly at supersonic speeds, but only as long as you are humming a tune." },
+            { t: "Density Shifting", d: "You can become as hard as diamond or as light as a cloud at will." },
+            { t: "Memory Theft", d: "You can read a person's last 24 hours of memory by touching their forehead." },
+            { t: "Molecular Regeneration", d: "Instantly heal from any injury, but you feel the full pain of the healing process." },
+            { t: "Shadow Mimicry", d: "The ability to transform into 2D shadows and move along surfaces unseen." },
+            { t: "Elemental Whisper", d: "You can talk to fire, water, and wind to ask for small favors." },
+            { t: "Quantum Phasing", d: "Walk through solid walls, but clothes and objects you carry won't pass through." },
+            { t: "Bioluminescent Aura", d: "Emit a blinding light from your skin that can also heal minor burns of others." },
+            { t: "Gravitational Pulse", d: "Create a localized gravity field that makes everything in the room weightless." },
+            { t: "Glitch Reality", d: "Briefly 'lag' objects in real life, making them teleport 3 feet to the left." },
+            { t: "Animal Empathy", d: "Understand what animals are feeling, and they will protect you if you are in danger." }
+        ];
+
+        const genBtn = document.getElementById('genBtn');
+        const pTitle = document.getElementById('pTitle');
+        const pDesc = document.getElementById('pDesc');
+
+        function generatePower() {
+            const index = Math.floor(Math.random() * powers.length);
+            pTitle.textContent = powers[index].t;
+            pDesc.textContent = powers[index].d;
+        }
+
+        genBtn.onclick = generatePower;
+        generatePower(); // Init
+    </script>
+</body>
+</html>

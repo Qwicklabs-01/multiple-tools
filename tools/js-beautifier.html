@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Beautifier - Format JS Online | ToolBox Pro</title>
+    <meta name="description" content="Clean up and format your messy JavaScript code. Improve readability with our free online JS beautifier. Fast and efficient code formatting.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>JavaScript Beautifier</h1>
+                            <p>Format your JS code with proper indentation and spacing.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input JavaScript</label>
+                            <textarea id="js-input" class="tool-textarea" placeholder="function hello(){console.log('world');}"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="format-btn" class="btn btn-primary">Beautify JS</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Beautified JS Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="js-output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('format-btn').addEventListener('click', () => {
+            let js = document.getElementById('js-input').value;
+            // Simple beautifier logic: add space after braces and semicolons
+            let formatted = js
+                .replace(/\{/g, ' {\n  ')
+                .replace(/\}/g, '\n}')
+                .replace(/;/g, ';\n  ')
+                .replace(/\n\s+\n/g, '\n'); 
+            
+            document.getElementById('js-output').textContent = formatted;
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(document.getElementById('js-output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

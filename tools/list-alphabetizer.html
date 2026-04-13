@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced List Alphabetizer & Sorter | ToolBox Pro</title>
+    <meta name="description" content="Sort any list alphabetically or in reverse instantly. Clean up your data and organize your notes with our fast and free online list sorter.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>List Alphabetizer</h1>
+                            <p>Organize your lists by sorting them alphabetically or numerically in one click.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input List (One item per line)</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Orange&#10;Apple&#10;Banana&#10;Cherry"></textarea>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Sort Order</label>
+                                <select id="order" class="tool-input">
+                                    <option value="asc">A to Z</option>
+                                    <option value="desc">Z to A</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Sort List</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Sorted Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <textarea id="output" class="tool-textarea" readonly style="background: var(--bg-main); border: none;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').onclick = () => {
+            const val = document.getElementById('input').value;
+            const order = document.getElementById('order').value;
+            
+            let items = val.split('\n').filter(i => i.trim().length > 0);
+            items.sort();
+            if (order === 'desc') items.reverse();
+
+            document.getElementById('output').value = items.join('\n');
+        };
+
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(document.getElementById('output').value).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

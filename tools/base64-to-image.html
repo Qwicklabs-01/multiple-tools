@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 to Image Online Decoder | ToolBox Pro</title>
+    <meta name="description" content="Decode base64 strings into images instantly. Preview and download your reconstructed images safely in your browser. Fast and free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Base64 to Image</h1>
+                            <p>Paste a Base64 string to decode and preview the image instantly.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Base64 String</label>
+                            <textarea id="input" class="tool-textarea" placeholder="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg=="></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="dec-btn" class="btn btn-primary" style="width: 100%;">Decode to Image</button>
+                        </div>
+                        <div id="results" style="display: none; margin-top: 2rem; text-align: center; background: white; padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                            <img id="img-out" src="" alt="Decoded Image" style="max-width: 100%; border-radius: var(--radius-sm);">
+                            <div style="margin-top: 1rem;">
+                                <button id="dl-btn" class="btn">Download Image</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const btn = document.getElementById('dec-btn');
+        const img = document.getElementById('img-out');
+        const dl = document.getElementById('dl-btn');
+
+        btn.onclick = () => {
+            const str = input.value.trim();
+            if (str) {
+                img.src = str;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+
+        dl.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'decoded-image.png';
+            link.href = img.src;
+            link.click();
+        };
+    </script>
+</body>
+</html>

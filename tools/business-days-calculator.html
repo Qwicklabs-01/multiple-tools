@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Days Calculator - Workday Tools | ToolBox Pro</title>
+    <meta name="description" content="Calculate the number of business days (Mon-Fri) between two dates. Essential tool for project management and HR. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Business Days Calc</h1>
+                            <p>Calculate total working days (excluding weekends) between any two dates. Essential for business planning.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Start Date</label>
+                                <input type="date" id="d1" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>End Date</label>
+                                <input type="date" id="d2" class="tool-input">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Workdays</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md); border: 2px solid var(--accent);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Total Working Days</p>
+                                <h2 id="finalWork" style="font-size: 3.5rem; color: var(--accent); font-weight: 800;">0</h2>
+                                <p id="totalInfo" style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const today = new Date();
+        const nextWeek = new Date(today);
+        nextWeek.setDate(nextWeek.getDate() + 14);
+        document.getElementById('d1').valueAsDate = today;
+        document.getElementById('d2').valueAsDate = nextWeek;
+
+        document.getElementById('calcBtn').onclick = function() {
+            let d1 = new Date(document.getElementById('d1').value);
+            let d2 = new Date(document.getElementById('d2').value);
+
+            if (d1 > d2) [d1, d2] = [d2, d1];
+
+            let count = 0;
+            let totalDays = 0;
+            let cur = new Date(d1);
+            
+            while (cur <= d2) {
+                const day = cur.getDay();
+                if (day !== 0 && day !== 6) count++;
+                totalDays++;
+                cur.setDate(cur.getDate() + 1);
+            }
+
+            document.getElementById('finalWork').textContent = count;
+            document.getElementById('totalInfo').innerHTML = `Out of <b>${totalDays}</b> total days, including weekends.`;
+            document.getElementById('results').style.display = 'block';
+        };
+    </script>
+</body>
+</html>

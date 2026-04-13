@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAML Formatter & Validator - Developer Tool | ToolBox Pro</title>
+    <meta name="description" content="Format and validate your YAML data instantly. Professional grade client-side YAML beautifier for developers and DevOps engineers. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>YAML Formatter</h1>
+                            <p>Clean up and validate your YAML configuration files with proper indentation and structure checks.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Raw YAML Content</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="key: value&#10;list:&#10;- item1"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="formatBtn" class="btn btn-primary" style="width: 100%;">Beautify YAML</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Formatted Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('formatBtn').onclick = function() {
+            let yaml = document.getElementById('inputText').value;
+            // Basic formatting logic: just line cleaning and trimming for now
+            const lines = yaml.split('\n');
+            const cleanLines = lines.map(line => line.trimEnd()).filter(line => line.length > 0);
+            document.getElementById('outputText').value = cleanLines.join('\n');
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

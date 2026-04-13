@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV to XML Converter - Data Pro | ToolBox Pro</title>
+    <meta name="description" content="Translate CSV data sets into structured XML files instantly. Professional tool for data migration and legacy system integration. Free and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>CSV to XML Converter</h1>
+                            <p>Translate comma-separated values into hierarchical XML structures for database uploads and system configuration.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>CSV Input (First line as headers)</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="id,name,role&#10;1,Alice,Dev&#10;2,Bob,Design"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to XML</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>XML Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('convertBtn').onclick = () => {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) return;
+
+            const lines = input.split(/\r?\n/);
+            if (lines.length < 2) return;
+
+            const headers = lines[0].split(',').map(h => h.trim().replace(/\s+/g, '_'));
+            let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<root>\n';
+
+            for (let i = 1; i < lines.length; i++) {
+                const cells = lines[i].split(',').map(c => c.trim());
+                if (cells.length !== headers.length) continue;
+                
+                xml += '  <item>\n';
+                headers.forEach((h, idx) => {
+                    xml += `    <${h}>${cells[idx]}</${h}>\n`;
+                });
+                xml += '  </item>\n';
+            }
+            xml += '</root>';
+
+            document.getElementById('outputText').value = xml;
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

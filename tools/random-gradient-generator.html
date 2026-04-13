@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Random Gradient Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate beautiful random CSS gradients instantly. Perfect for backgrounds, buttons, and modern UI designs. Fast, free, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .gradient-preview {
+            width: 100%;
+            height: 300px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        .btn-random { background: var(--accent); color: white; width: 100%; }
+        .btn-random:hover { background: #6366f1; transform: rotate(1deg); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Gradient Generator</h1>
+                            <p>Generate stunning, modern gradients for your website with one click.</p>
+                        </div>
+                        <div class="gradient-preview" id="preview"></div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-random">Generate Random Gradient</button>
+                        </div>
+                        <div class="output-group">
+                            <label>CSS Code:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="css-out">background: linear-gradient(to right, #6366f1, #a855f7);</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const preview = document.getElementById('preview');
+        const out = document.getElementById('css-out');
+        const btn = document.getElementById('gen-btn');
+
+        function generate() {
+            const c1 = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+            const c2 = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+            const ang = Math.floor(Math.random() * 360);
+            
+            const grad = `linear-gradient(${ang}deg, ${c1}, ${c2})`;
+            preview.style.background = grad;
+            out.textContent = `background: ${grad};`;
+        }
+
+        btn.onclick = generate;
+        generate();
+
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(out.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiled Logo Watermarker - Visual Protection | ToolBox Pro</title>
+    <meta name="description" content="Tiling your brand logo across images for maximum security and aesthetic branding. Professional watermarking tool with grid controls. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 250px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+        #resCanvas { max-width: 100%; height: auto; }
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Tiled Logo Watermarker</h1>
+                            <p>Apply your brand logo in a repeated pattern across your visual assets to prevent unauthorized usage and maintain branding.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Background Image</label>
+                                <input type="file" id="bgInput" class="tool-input" accept="image/*">
+                            </div>
+                            <div class="input-group">
+                                <label>Logo Image</label>
+                                <input type="file" id="logoInput" class="tool-input" accept="image/*">
+                            </div>
+                        </div>
+
+                        <div class="controls-grid">
+                            <div class="input-group">
+                                <label>Logo Size (%)</label>
+                                <input type="range" id="logoScale" min="5" max="50" value="10" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Spacing</label>
+                                <input type="range" id="spacing" min="1" max="100" value="50" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Opacity (%)</label>
+                                <input type="range" id="opacity" min="5" max="100" value="30" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Watermarked Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const bgInput = document.getElementById('bgInput');
+        const logoInput = document.getElementById('logoInput');
+        const logoScale = document.getElementById('logoScale');
+        const spacingInput = document.getElementById('spacing');
+        const opacityInput = document.getElementById('opacity');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let bgImg = null;
+        let logoImg = null;
+
+        function render() {
+            if (!bgImg) return;
+            canvas.width = bgImg.width;
+            canvas.height = bgImg.height;
+            ctx.drawImage(bgImg, 0, 0);
+
+            if (logoImg) {
+                const lw = bgImg.width * (logoScale.value / 100);
+                const lh = (logoImg.height / logoImg.width) * lw;
+                const spX = lw * (1 + (spacingInput.value / 50));
+                const spY = lh * (1 + (spacingInput.value / 50));
+
+                ctx.globalAlpha = opacityInput.value / 100;
+                for (let y = 0; y < canvas.height; y += spY) {
+                    for (let x = 0; x < canvas.width; x += spX) {
+                        ctx.drawImage(logoImg, x, y, lw, lh);
+                    }
+                }
+                ctx.globalAlpha = 1.0;
+            }
+            downloadBtn.disabled = false;
+        }
+
+        bgInput.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                bgImg = new Image();
+                bgImg.onload = render;
+                bgImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        logoInput.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                logoImg = new Image();
+                logoImg.onload = render;
+                logoImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        [logoScale, spacingInput, opacityInput].forEach(i => i.oninput = render);
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'tiled-logo-watermark.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

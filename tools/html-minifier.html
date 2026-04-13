@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Minifier - Compress HTML Online | ToolBox Pro</title>
+    <meta name="description" content="Compress and minify your HTML code for faster website loading. Remove unnecessary spaces, comments, and line breaks.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>HTML Minifier</h1>
+                            <p>Shrink your HTML files to improve page speed and SEO.</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Input HTML</label>
+                            <textarea id="html-input" class="tool-textarea" placeholder="<html>   <body>  <h1> Hello </h1> </body> </html>"></textarea>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="min-btn" class="btn btn-primary">Minify HTML</button>
+                            <button id="clear-btn" class="btn">Clear</button>
+                        </div>
+
+                        <div class="output-group">
+                            <label>Minified HTML:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="html-output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>Why Minify HTML?</h2>
+                        <p>Minification removes unnecessary whitespace, comments, and line breaks from your source code. While this makes the code harder for humans to read, it significantly reduces the file size, allowing browsers to download and parse your pages faster. Faster sites lead to better user experience and higher search rankings.</p>
+                        <h2>Real-time Compression</h2>
+                        <p>Our tool uses a custom regex-based minifier that processes your code instantly in the browser. It's safe, fast, and ensures that your actual content remains untouched while stripping away the bloat.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('html-input');
+        const output = document.getElementById('html-output');
+
+        document.getElementById('min-btn').addEventListener('click', () => {
+            let html = input.value;
+            // Basic minification logic (remove comments, then whitespaces between tags)
+            html = html.replace(/<!--[\s\S]*?-->/g, ''); // Comments
+            html = html.replace(/\s+/g, ' '); // Collapse all whitespace
+            html = html.replace(/>\s+</g, '><'); // Remove whitespace between tags
+            html = html.trim();
+            
+            output.textContent = html;
+        });
+
+        document.getElementById('clear-btn').addEventListener('click', () => {
+            input.value = '';
+            output.textContent = '// Result will appear here...';
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

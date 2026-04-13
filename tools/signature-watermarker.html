@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signature Watermarker - Protect Your Work | ToolBox Pro</title>
+    <meta name="description" content="Add a custom signature watermark to your images instantly. Professional tool for photographers and creators to protect their work. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-area {
+            width: 100%;
+            min-height: 200px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.5rem;
+            overflow: hidden;
+        }
+        #resCanvas { max-width: 100%; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Signature Watermarker</h1>
+                            <p>Upload your artwork or photo and overlay it with a custom text-based signature watermark to protect your intellectual property.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Signature Text</label>
+                                <input type="text" id="watermark" class="tool-input" value="© Alex Morgan">
+                            </div>
+                            <div class="input-group">
+                                <label>Opacity (%)</label>
+                                <input type="range" id="opacity" class="tool-input" min="5" max="100" value="40">
+                            </div>
+                        </div>
+                        
+                        <div class="preview-area">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Watermarked Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const watermark = document.getElementById('watermark');
+        const opacity = document.getElementById('opacity');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let currentImg = null;
+
+        function render() {
+            if (!currentImg) return;
+            canvas.width = currentImg.width;
+            canvas.height = currentImg.height;
+            ctx.drawImage(currentImg, 0, 0);
+
+            const fontSize = Math.floor(canvas.width / 20);
+            ctx.font = `${fontSize}px sans-serif`;
+            ctx.fillStyle = `rgba(255, 255, 255, ${opacity.value/100})`;
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'bottom';
+            
+            // Add slight shadow for visibility
+            ctx.shadowColor = `rgba(0, 0, 0, ${opacity.value/200})`;
+            ctx.shadowBlur = 4;
+            
+            ctx.fillText(watermark.value, canvas.width - 20, canvas.height - 20);
+            downloadBtn.disabled = false;
+        }
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    currentImg = new Image();
+                    currentImg.onload = render;
+                    currentImg.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        watermark.oninput = render;
+        opacity.oninput = render;
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'watermarked-image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

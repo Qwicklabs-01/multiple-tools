@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robots.txt Generator | ToolBox Pro</title>
+    <meta name="description" content="Create a custom Robots.txt file for your website. Control how search engines crawl and index your content. Free and easy SEO tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Robots.txt Generator</h1>
+                            <p>Guide search engine bots on how to crawl your site effectively.</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Default Search Engine Behavior (All Robots)</label>
+                            <select id="default-allow" class="tool-input">
+                                <option value="allow">Allowed (Default)</option>
+                                <option value="disallow">Disallowed (Hide whole site)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Sitemap URL (Optional)</label>
+                            <input type="text" id="sitemap" class="tool-input" placeholder="https://example.com/sitemap.xml">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Disallowed Directories (One per line)</label>
+                            <textarea id="disallow-dirs" class="tool-textarea" style="min-height: 100px;" placeholder="/admin/&#10;/private/&#10;/tmp/"></textarea>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary">Generate Robots.txt</button>
+                        </div>
+
+                        <div class="output-group">
+                            <label>Final Content:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="robots-output">User-agent: *&#10;Disallow:</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>What is a Robots.txt File?</h2>
+                        <p>A robots.txt file tells search engine crawlers which pieces of your site they can access. This is used mainly to avoid overloading your site with requests; it is not a mechanism for keeping a web page out of Google.</p>
+                        <h2>SEO Best Practices</h2>
+                        <p>You should use robots.txt to prevent crawling of backend pages like your login area, search results pages, or temporary folders. Always include a link to your XML sitemap at the bottom of the file to help bots find your content faster.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').addEventListener('click', () => {
+            const isAllow = document.getElementById('default-allow').value === 'allow';
+            const sitemap = document.getElementById('sitemap').value;
+            const dirs = document.getElementById('disallow-dirs').value.split('\n').filter(d => d.trim() !== '');
+
+            let content = `User-agent: *\n`;
+            if (!isAllow) {
+                content += `Disallow: /\n`;
+            } else {
+                dirs.forEach(dir => {
+                    content += `Disallow: ${dir.trim()}\n`;
+                });
+            }
+
+            if (sitemap) {
+                content += `\nSitemap: ${sitemap}\n`;
+            }
+
+            document.getElementById('robots-output').textContent = content;
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(document.getElementById('robots-output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

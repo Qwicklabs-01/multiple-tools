@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Crontab Generator - Developer Tool | ToolBox Pro</title>
+    <meta name="description" content="Generate valid crontab schedules visually. Easy to use UI for scheduling cron jobs on Linux servers. Free online developer tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .cron-builder {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Crontab Generator</h1>
+                            <p>Build cron schedules visually without memorizing the crontab syntax.</p>
+                        </div>
+                        <div class="cron-builder">
+                            <div class="input-group">
+                                <label>Minute</label>
+                                <select id="min" class="tool-input">
+                                    <option value="*">Every (*)</option>
+                                    <option value="0">0</option>
+                                    <option value="15">15</option>
+                                    <option value="30">30</option>
+                                    <option value="45">45</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Hour</label>
+                                <select id="hour" class="tool-input">
+                                    <option value="*">Every (*)</option>
+                                    <option value="0">Midnight</option>
+                                    <option value="12">Noon</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Day</label>
+                                <select id="day" class="tool-input">
+                                    <option value="*">Every (*)</option>
+                                    <option value="1">1st</option>
+                                    <option value="15">15th</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Month</label>
+                                <select id="month" class="tool-input">
+                                    <option value="*">Every (*)</option>
+                                    <option value="1">Jan</option>
+                                    <option value="6">Jun</option>
+                                    <option value="12">Dec</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Weekday</label>
+                                <select id="dow" class="tool-input">
+                                    <option value="*">Every (*)</option>
+                                    <option value="1-5">Mon-Fri</option>
+                                    <option value="0,6">Weekend</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate Crontab String</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Crontab Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <code id="outputText" class="output-box" style="display: block; white-space: pre-wrap; min-height: 80px; text-align: center; font-size: 2rem;"></code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('genBtn').onclick = function() {
+            const min = document.getElementById('min').value;
+            const hour = document.getElementById('hour').value;
+            const day = document.getElementById('day').value;
+            const month = document.getElementById('month').value;
+            const dow = document.getElementById('dow').value;
+
+            const res = `${min} ${hour} ${day} ${month} ${dow}`;
+            document.getElementById('outputText').textContent = res;
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.textContent) return;
+            navigator.clipboard.writeText(out.textContent).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

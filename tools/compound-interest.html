@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Interest Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate your future wealth with our compound interest calculator. Visualize growth over time and see the power of compounding. Free financial tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Compound Interest Calculator</h1>
+                            <p>Estimate your investment growth with monthly or yearly compounding.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Principal Amount ($)</label>
+                                <input type="number" id="principal" class="tool-input" value="1000">
+                            </div>
+                            <div class="input-group">
+                                <label>Annual Interest Rate (%)</label>
+                                <input type="number" id="rate" class="tool-input" value="8">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Time Period (Years)</label>
+                                <input type="number" id="years" class="tool-input" value="10">
+                            </div>
+                            <div class="input-group">
+                                <label>Compound Frequency</label>
+                                <select id="freq" class="tool-input">
+                                    <option value="1">Annually</option>
+                                    <option value="12" selected>Monthly</option>
+                                    <option value="365">Daily</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calc-btn" class="btn btn-primary" style="width: 100%;">Calculate Future Value</button>
+                        </div>
+                        <div id="result-box" style="display: none; margin-top: 2rem; border-top: 1px dashed var(--border); padding-top: 2rem;">
+                            <div style="text-align: center;">
+                                <h2 id="future-val" style="color: var(--primary);"></h2>
+                                <label>Future Balance</label>
+                                <p id="interest-earned" style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calc-btn').addEventListener('click', () => {
+            const p = parseFloat(document.getElementById('principal').value);
+            const r = parseFloat(document.getElementById('rate').value) / 100;
+            const t = parseFloat(document.getElementById('years').value);
+            const n = parseInt(document.getElementById('freq').value);
+
+            if (p > 0 && r > 0 && t > 0) {
+                const amount = p * Math.pow((1 + (r / n)), (n * t));
+                const interest = amount - p;
+
+                document.getElementById('future-val').textContent = '$' + amount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                document.getElementById('interest-earned').textContent = `Total Interest: $${interest.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                document.getElementById('result-box').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

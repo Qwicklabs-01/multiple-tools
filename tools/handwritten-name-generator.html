@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Name Generator - Elegant Designs | ToolBox Pro</title>
+    <meta name="description" content="Generate beautiful handwritten name designs instantly. Professional font preview tool for signatures and branding. Free and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Pacifico&family=Satisfy&family=Alex+Brush&display=swap" rel="stylesheet">
+    <style>
+        .font-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        .font-card {
+            background: var(--bg-main);
+            padding: 2.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .font-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .preview-text { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Handwritten Name Gen</h1>
+                            <p>Enter your name to see it styled in various elegant script and handwritten fonts. Perfect for signature inspiration and branding.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Enter Your Name</label>
+                            <input type="text" id="nameInput" class="tool-input" value="Your Name" placeholder="Alex Morgan">
+                        </div>
+
+                        <div id="results" class="font-preview-grid">
+                            <div class="font-card">
+                                <div class="preview-text" style="font-family: 'Dancing Script', cursive;">Your Name</div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Dancing Script</p>
+                            </div>
+                            <div class="font-card">
+                                <div class="preview-text" style="font-family: 'Great Vibes', cursive;">Your Name</div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Great Vibes</p>
+                            </div>
+                            <div class="font-card">
+                                <div class="preview-text" style="font-family: 'Pacifico', cursive;">Your Name</div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Pacifico</p>
+                            </div>
+                            <div class="font-card">
+                                <div class="preview-text" style="font-family: 'Satisfy', cursive;">Your Name</div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Satisfy</p>
+                            </div>
+                            <div class="font-card">
+                                <div class="preview-text" style="font-family: 'Alex Brush', cursive;">Your Name</div>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Alex Brush</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('nameInput');
+        const previews = document.querySelectorAll('.preview-text');
+
+        input.oninput = () => {
+            const val = input.value || "Your Name";
+            previews.forEach(p => p.textContent = val);
+        };
+    </script>
+</body>
+</html>

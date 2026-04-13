@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Random Picker - Fair Decision Maker | ToolBox Pro</title>
+    <meta name="description" content="Let the fair random picker decide for you with a fun, animated shuffle effect. Perfect for choosing winners, names, or tasks instantly. Free and unbiased.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .picker-display {
+            padding: 4rem;
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            border: 2px dashed var(--border);
+            text-align: center;
+            margin-bottom: 2rem;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #pick-res {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            transition: transform 0.1s;
+        }
+        .animating { animation: bounce 0.1s infinite; }
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Animated Random Picker</h1>
+                            <p>Enter names or options and watch the tool pick one fairly.</p>
+                        </div>
+                        <div class="picker-display">
+                            <h2 id="pick-res">??</h2>
+                        </div>
+                        <div class="input-group">
+                            <label>Choices (one per line)</label>
+                            <textarea id="choices" class="tool-textarea" placeholder="Option A&#10;Option B&#10;Option C"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="pick-btn" class="btn btn-primary btn-lg" style="width: 100%;">Shuffle and Pick</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const btn = document.getElementById('pick-btn');
+        const res = document.getElementById('pick-res');
+        const input = document.getElementById('choices');
+
+        btn.onclick = () => {
+            const list = input.value.split('\n').filter(l => l.trim() !== '');
+            if (list.length < 2) return alert('Enter at least 2 choices');
+
+            btn.disabled = true;
+            res.classList.add('animating');
+            
+            let count = 0;
+            const interval = setInterval(() => {
+                res.textContent = list[Math.floor(Math.random() * list.length)];
+                count++;
+                if (count > 20) {
+                    clearInterval(interval);
+                    res.classList.remove('animating');
+                    res.style.color = 'var(--accent)';
+                    btn.disabled = false;
+                }
+            }, 50);
+        };
+    </script>
+</body>
+</html>

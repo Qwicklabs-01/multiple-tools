@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspect Ratio Cropper - Professional Image Sizing | ToolBox Pro</title>
+    <meta name="description" content="Crop images into perfect aspect ratios like 1:1, 4:3, and 16:9 instantly. Professional tool for social media and web designers. Free and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .cropper-container-box {
+            width: 100%;
+            height: 400px;
+            background: #f1f5f9;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        #cropImg { max-width: 100%; display: block; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Aspect Ratio Cropper</h1>
+                            <p>Select a predefined aspect ratio or set a custom one to crop your images perfectly for web and social media standards.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="controls-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin-top: 1rem;">
+                            <button class="btn btn-secondary ratio-btn" data-ratio="1">1:1</button>
+                            <button class="btn btn-secondary ratio-btn" data-ratio="1.3333333333333333">4:3</button>
+                            <button class="btn btn-secondary ratio-btn" data-ratio="1.7777777777777777">16:9</button>
+                            <button class="btn btn-secondary ratio-btn" data-ratio="0.6666666666666666">2:3</button>
+                            <button class="btn btn-secondary ratio-btn" data-ratio="NaN">Free</button>
+                        </div>
+
+                        <div class="cropper-container-box">
+                            <img id="cropImg">
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="cropBtn" class="btn btn-primary" style="width: 100%;" disabled>Crop & Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const img = document.getElementById('cropImg');
+        const cropBtn = document.getElementById('cropBtn');
+        let cropper = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    img.src = ev.target.result;
+                    if (cropper) cropper.destroy();
+                    cropper = new Cropper(img, {
+                        viewMode: 1,
+                        background: false
+                    });
+                    cropBtn.disabled = false;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        document.querySelectorAll('.ratio-btn').forEach(btn => {
+            btn.onclick = () => {
+                const ratio = parseFloat(btn.dataset.ratio);
+                if (cropper) cropper.setAspectRatio(ratio);
+            };
+        });
+
+        cropBtn.onclick = () => {
+            const canvas = cropper.getCroppedCanvas();
+            const link = document.createElement('a');
+            link.download = 'cropped-image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

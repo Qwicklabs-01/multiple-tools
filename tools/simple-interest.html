@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Interest Calculator Online | ToolBox Pro</title>
+    <meta name="description" content="Calculate simple interest on loans and investments. Easy-to-use tool for quick financial calculations. Free online arithmetic tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Simple Interest Calculator</h1>
+                            <p>Calculate the interest amount based on principal, rate, and time.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Principal ($)</label>
+                                <input type="number" id="p" class="tool-input" value="5000">
+                            </div>
+                            <div class="input-group">
+                                <label>Interest Rate (%)</label>
+                                <input type="number" id="r" class="tool-input" value="5">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Time Period (Years)</label>
+                                <input type="number" id="t" class="tool-input" value="3">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calc-btn" class="btn btn-primary" style="width: 100%;">Calculate Interest</button>
+                        </div>
+                        <div id="result-box" style="display: none; margin-top: 2rem; text-align: center; background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <h2 id="int-val" style="font-size: 2.5rem; color: var(--primary);">$750.00</h2>
+                            <p>Total Interest Earned</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calc-btn').onclick = () => {
+            const P = parseFloat(document.getElementById('p').value);
+            const R = parseFloat(document.getElementById('r').value);
+            const T = parseFloat(document.getElementById('t').value);
+
+            if (P > 0 && R > 0 && T > 0) {
+                const interest = (P * R * T) / 100;
+                document.getElementById('int-val').textContent = '$' + interest.toFixed(2);
+                document.getElementById('result-box').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

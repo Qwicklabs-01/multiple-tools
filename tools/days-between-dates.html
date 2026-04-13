@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Days Between Dates Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate the exact number of days, weeks, and months between two dates instantly. Professional grade date duration tool. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Days Between Dates</h1>
+                            <p>Calculate the exact duration between two calendar days. Perfect for project planning and milestone tracking.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Start Date</label>
+                                <input type="date" id="d1" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>End Date</label>
+                                <input type="date" id="d2" class="tool-input">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Duration</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2.5rem; border-radius: var(--radius-md); border: 2px solid var(--primary);">
+                                <h2 id="finalDays" style="font-size: 3.5rem; color: var(--primary); font-weight: 800;">0</h2>
+                                <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: 0.5rem;">Total Days</p>
+                                <div style="display: flex; justify-content: space-around; margin-top: 1.5rem; border-top: 1px dashed var(--border); padding-top: 1.5rem;">
+                                    <div>
+                                        <span id="rWeeks" style="font-weight: 700; color: var(--accent);">0</span>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted);">Weeks</p>
+                                    </div>
+                                    <div>
+                                        <span id="rMonths" style="font-weight: 700; color: var(--accent);">0</span>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted);">Months</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        // Set default dates
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('d1').valueAsDate = today;
+        document.getElementById('d2').valueAsDate = tomorrow;
+
+        document.getElementById('calcBtn').onclick = function() {
+            const d1 = new Date(document.getElementById('d1').value);
+            const d2 = new Date(document.getElementById('d2').value);
+
+            const diffTime = Math.abs(d2 - d1);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('finalDays').textContent = diffDays.toLocaleString();
+            document.getElementById('rWeeks').textContent = (diffDays / 7).toFixed(1);
+            document.getElementById('rMonths').textContent = (diffDays / 30.44).toFixed(1);
+            
+            document.getElementById('results').style.display = 'block';
+        };
+    </script>
+</body>
+</html>

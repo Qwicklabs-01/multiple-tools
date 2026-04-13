@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Header & Footer Editor - Professional Content | ToolBox Pro</title>
+    <meta name="description" content="Add custom headers and footers to your PDF documents instantly. Perfect for corporate branding, confidentiality notices, and document labeling. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Header & Footer Editor</h1>
+                            <p>Apply uniform branding or essential notices across every page of your PDF. Add company names, legal disclaimers, or project titles to the margins of your documents.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Header Text (Left)</label>
+                                <input type="text" id="headerText" class="tool-input" placeholder="e.g. Confidential">
+                            </div>
+                            <div class="input-group">
+                                <label>Footer Text (Right)</label>
+                                <input type="text" id="footerText" class="tool-input" placeholder="e.g. © 2026 ToolBox Pro">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="applyBtn" class="btn btn-primary" style="width: 100%;" disabled>Apply Labels & Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const hIn = document.getElementById('headerText');
+        const fIn = document.getElementById('footerText');
+        const applyBtn = document.getElementById('applyBtn');
+        let pdfBytes = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    applyBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        applyBtn.onclick = async () => {
+            if (!pdfBytes) return;
+            applyBtn.textContent = 'Processing PDF...';
+            applyBtn.disabled = true;
+
+            try {
+                const pdf = await PDFLib.PDFDocument.load(pdfBytes);
+                const pages = pdf.getPages();
+                const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+                const fontSize = 9;
+
+                pages.forEach(page => {
+                    const { width, height } = page.getSize();
+                    
+                    if (hIn.value) {
+                        page.drawText(hIn.value, {
+                            x: 40, y: height - 40,
+                            size: fontSize, font, color: PDFLib.rgb(0.5, 0.5, 0.5)
+                        });
+                    }
+                    
+                    if (fIn.value) {
+                        const tw = font.widthOfTextAtSize(fIn.value, fontSize);
+                        page.drawText(fIn.value, {
+                            x: width - tw - 40, y: 30,
+                            size: fontSize, font, color: PDFLib.rgb(0.5, 0.5, 0.5)
+                        });
+                    }
+                });
+
+                const result = await pdf.save();
+                const blob = new Blob([result], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.download = "labeled_document.pdf";
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                alert("Error: " + err.message);
+            } finally {
+                applyBtn.textContent = 'Apply Labels & Download PDF';
+                applyBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

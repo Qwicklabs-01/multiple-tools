@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Path Optimizer - Scalable Graphics Tools | ToolBox Pro</title>
+    <meta name="description" content="Optimize and simplify your SVG path data instantly. Professional tool for web performance and clean vector graphics. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>SVG Path Optimizer</h1>
+                            <p>Clean up raw SVG path data by rounding coordinate decimals and removing redundant whitespace for better web performance.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>SVG Path Data (d="..." content)</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="M 10.023 20.345 L 50.111 60.999..."></textarea>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Decimal Precision</label>
+                                <input type="number" id="precision" class="tool-input" value="2" min="0" max="5">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="optBtn" class="btn btn-primary" style="width: 100%;">Optimize Path</button>
+                        </div>
+                        
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Optimized SVG Path</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace; height: 100px;"></textarea>
+                            </div>
+                            <p id="stats" style="margin-top: 0.8rem; font-size: 0.9rem; color: var(--text-muted); text-align: center;"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('optBtn').onclick = () => {
+            const input = document.getElementById('inputText').value.trim();
+            const prec = parseInt(document.getElementById('precision').value);
+
+            if (input) {
+                const originalSize = input.length;
+                // Round numbers and clean whitespace
+                const optimized = input
+                    .replace(/([0-9]+\.[0-9]+)/g, (match) => {
+                        return parseFloat(match).toFixed(prec);
+                    })
+                    .replace(/\s+/g, ' ')
+                    .replace(/([A-Za-z]) /g, '$1')
+                    .replace(/ ([A-Za-z])/g, '$1')
+                    .trim();
+
+                const newSize = optimized.length;
+                const savings = ((originalSize - newSize) / originalSize * 100).toFixed(1);
+
+                document.getElementById('outputText').value = optimized;
+                document.getElementById('stats').textContent = `Size reduced from ${originalSize} to ${newSize} chars (${savings}% savings).`;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

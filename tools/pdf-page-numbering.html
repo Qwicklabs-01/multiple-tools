@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Page Numbering - Professional Pagination | ToolBox Pro</title>
+    <meta name="description" content="Add professional page numbers to your PDF documents instantly. Customize font, size, and position for headers and footers. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Page Numbering</h1>
+                            <p>Properly structure your multi-page documents. Automatically apply sequential numbering ("Page 1 of X") to ensure your documentation and reports are professional and organized.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Position</label>
+                                <select id="position" class="tool-input">
+                                    <option value="bottom">Bottom Center</option>
+                                    <option value="top">Top Center</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Format</label>
+                                <select id="format" class="tool-input">
+                                    <option value="simple">"1"</option>
+                                    <option value="expanded">"Page 1 of 10"</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="applyBtn" class="btn btn-primary" style="width: 100%;" disabled>Add Numbers & Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const posSelect = document.getElementById('position');
+        const formatSelect = document.getElementById('format');
+        const applyBtn = document.getElementById('applyBtn');
+        let pdfBytes = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    applyBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        applyBtn.onclick = async () => {
+            if (!pdfBytes) return;
+            applyBtn.textContent = 'Processing PDF...';
+            applyBtn.disabled = true;
+
+            try {
+                const pdf = await PDFLib.PDFDocument.load(pdfBytes);
+                const pages = pdf.getPages();
+                const total = pages.length;
+                const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+                const fontSize = 10;
+
+                pages.forEach((page, idx) => {
+                    const { width, height } = page.getSize();
+                    let text = (idx + 1).toString();
+                    if (formatSelect.value === 'expanded') {
+                        text = `Page ${idx + 1} of ${total}`;
+                    }
+                    
+                    const textWidth = font.widthOfTextAtSize(text, fontSize);
+                    const x = (width / 2) - (textWidth / 2);
+                    const y = (posSelect.value === 'bottom') ? 30 : height - 40;
+
+                    page.drawText(text, {
+                        x, y,
+                        size: fontSize,
+                        font,
+                        color: PDFLib.rgb(0.3, 0.3, 0.3)
+                    });
+                });
+
+                const result = await pdf.save();
+                const blob = new Blob([result], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.download = "numbered_document.pdf";
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                alert("Error numbering PDF: " + err.message);
+            } finally {
+                applyBtn.textContent = 'Add Numbers & Download PDF';
+                applyBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

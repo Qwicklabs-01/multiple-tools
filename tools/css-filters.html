@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual CSS Filter Generator | ToolBox Pro</title>
+    <meta name="description" content="Apply CSS filters to images visually. Preview effects like blur, sepia, grayscale, and brightness. Instantly generate ready-to-use CSS code.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .filter-preview {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+        #preview-img {
+            max-width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>CSS Filter Generator</h1>
+                            <p>Apply visual effects to your images and get the CSS code.</p>
+                        </div>
+                        <div class="filter-preview">
+                            <img src="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?w=800&auto=format&fit=crop&q=60" id="preview-img" alt="Filter Preview">
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Grayscale (%)</label>
+                                <input type="range" id="gray" min="0" max="100" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Blur (px)</label>
+                                <input type="range" id="blur" min="0" max="20" value="0">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Sepia (%)</label>
+                                <input type="range" id="sepia" min="0" max="100" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Brightness (%)</label>
+                                <input type="range" id="bright" min="0" max="200" value="100">
+                            </div>
+                        </div>
+                        <div class="output-group">
+                            <label>CSS Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="css-out">filter: none;</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const img = document.getElementById('preview-img');
+        const gray = document.getElementById('gray');
+        const blur = document.getElementById('blur');
+        const sepia = document.getElementById('sepia');
+        const bright = document.getElementById('bright');
+        const out = document.getElementById('css-out');
+
+        function update() {
+            const f = `grayscale(${gray.value}%) blur(${blur.value}px) sepia(${sepia.value}%) brightness(${bright.value}%)`;
+            img.style.filter = f;
+            out.textContent = `filter: ${f};`;
+        }
+
+        [gray, blur, sepia, bright].forEach(el => el.addEventListener('input', update));
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(out.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+        update();
+    </script>
+</body>
+</html>

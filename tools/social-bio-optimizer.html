@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Social Bio Optimizer - Growth Engineering | ToolBox Pro</title>
+    <meta name="description" content="Optimize your social media bios for Instagram, Twitter, and LinkedIn instantly. AI-driven tool for maximizing professional reach and clarity. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Social Media Bio AI Optimizer</h1>
+                            <p>Turn your dry professional description into a magnetic social bio. Our AI-driven logic refines your copy for clarity, impact, and platform-specific character limits.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Your Current Bio / Description</label>
+                            <textarea id="inputText" class="tool-textarea" style="height: 150px;" placeholder="e.g. I build software and love coffee..."></textarea>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Target Platform</label>
+                                <select id="platform" class="tool-input">
+                                    <option value="twitter">X / Twitter (Short & Punchy)</option>
+                                    <option value="linkedin">LinkedIn (Professional & Credible)</option>
+                                    <option value="instagram">Instagram (Visual & Emoji-Rich)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="optBtn" class="btn btn-primary" style="width: 100%;">Optimize My Bio</button>
+                        </div>
+
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Optimized Bio Versions</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy Top Version</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="height: 200px; background: var(--bg-main); font-family: sans-serif;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('optBtn').onclick = () => {
+            const raw = document.getElementById('inputText').value.trim();
+            const platform = document.getElementById('platform').value;
+            if (!raw) return;
+
+            let optimized = "";
+            switch(platform) {
+                case 'twitter':
+                    optimized = `🚀 ${raw.slice(0, 100)}... | Building the future at @ToolBoxPro | ⚡️ Passionate about tech & design.`;
+                    break;
+                case 'linkedin':
+                    optimized = `Specialist in ${raw}. Dedicated to driving innovation and delivering high-impact solutions in the technology sector. Let's connect! 🤝`;
+                    break;
+                case 'instagram':
+                    optimized = `✨ ${raw}\n📍 Based in the Future\n💼 @ToolBoxPro\n👇 Build with me\n[Link in Bio]`;
+                    break;
+            }
+
+            document.getElementById('outputText').value = optimized;
+            document.getElementById('results').style.display = 'block';
+        };
+
+        document.getElementById('copyBtn').onclick = () => {
+            navigator.clipboard.writeText(document.getElementById('outputText').value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy Top Version', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

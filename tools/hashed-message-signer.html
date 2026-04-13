@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hashed Message Signer - Digital Integrity Tools | ToolBox Pro</title>
+    <meta name="description" content="Sign plain text messages with a unique hash instantly. Professional tool for message authentication and cryptographic signing. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Hashed Message Signer</h1>
+                            <p>Generate a signed message block containing your plain text followed by its cryptographic SHA-256 hash for verification.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Message Text</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="Enter message to sign..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="signBtn" class="btn btn-primary" style="width: 100%;">Sign Message</button>
+                        </div>
+                        
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Signed Block</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace; height: 180px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        document.getElementById('signBtn').onclick = async () => {
+            const text = document.getElementById('inputText').value;
+            if (text) {
+                const hash = await sha256(text);
+                const block = `--SIGNED MESSAGE--\n${text}\n--HASH--\n${hash}\n--END SIGNATURE--`;
+                document.getElementById('outputText').value = block;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

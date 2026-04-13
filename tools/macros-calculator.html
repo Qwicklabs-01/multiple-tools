@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macros Calculator - Nutritonal Planning | ToolBox Pro</title>
+    <meta name="description" content="Calculate your daily protein, fat, and carb goals based on your caloric target. Professional nutrition tool for athletes and fitness enthusiasts. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Macros Calculator</h1>
+                            <p>Determine your ideal macronutrient breakdown (Protein, Carbs, Fats) based on your daily caloric target and goal.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Daily Calories</label>
+                                <input type="number" id="cal" class="tool-input" value="2000">
+                            </div>
+                            <div class="input-group">
+                                <label>Goal Type</label>
+                                <select id="goal" class="tool-input">
+                                    <option value="balanced">Balanced (40/30/30)</option>
+                                    <option value="lowcarb">Low Carb (20/40/40)</option>
+                                    <option value="highprot">High Protein (35/45/20)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Macros</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center;">
+                                <div style="background: #e0f2fe; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid #7dd3fc;">
+                                    <h3 id="rProt" style="font-size: 2rem; color: #0369a1;">0g</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Protein</p>
+                                </div>
+                                <div style="background: #fef3c7; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid #fcd34d;">
+                                    <h3 id="rCarb" style="font-size: 2rem; color: #b45309;">0g</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Carbs</p>
+                                </div>
+                                <div style="background: #fee2e2; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid #fecaca;">
+                                    <h3 id="rFat" style="font-size: 2rem; color: #b91c1c;">0g</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Fats</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = () => {
+            const cal = parseFloat(document.getElementById('cal').value);
+            const goal = document.getElementById('goal').value;
+
+            let ratios = { p: 0.3, c: 0.4, f: 0.3 }; // Default balanced
+            if (goal === 'lowcarb') ratios = { p: 0.4, c: 0.2, f: 0.4 };
+            if (goal === 'highprot') ratios = { p: 0.45, c: 0.35, f: 0.2 };
+
+            if (cal > 0) {
+                // p: 4 cal/g, c: 4 cal/g, f: 9 cal/g
+                const pGrams = (cal * ratios.p) / 4;
+                const cGrams = (cal * ratios.c) / 4;
+                const fGrams = (cal * ratios.f) / 9;
+
+                document.getElementById('rProt').textContent = Math.round(pGrams) + 'g';
+                document.getElementById('rCarb').textContent = Math.round(cGrams) + 'g';
+                document.getElementById('rFat').textContent = Math.round(fGrams) + 'g';
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

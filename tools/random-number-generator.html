@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate a random number within any range. Fast, fair, and custom range support. Perfect for games, draws, and statistical sampling.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Number Generator</h1>
+                            <p>Generate a fair random integer between two values.</p>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Min Value</label>
+                                <input type="number" id="min" class="tool-input" value="1">
+                            </div>
+                            <div class="input-group">
+                                <label>Max Value</label>
+                                <input type="number" id="max" class="tool-input" value="100">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Generate Number</button>
+                        </div>
+
+                        <div class="output-group">
+                            <div class="output-container" style="text-align: center; padding: 3rem;">
+                                <code id="number-res" style="font-size: 5rem; color: var(--primary);">42</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>Accurate Randomness</h2>
+                        <p>Our random number generator uses JavaScript's built-in Math.random() function, which produces a pseudo-random result distributed uniformly across the specified range. It is suitable for games, experiments, and general decision-making where unbiased results are required.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').addEventListener('click', () => {
+            const min = parseInt(document.getElementById('min').value);
+            const max = parseInt(document.getElementById('max').value);
+            if (!isNaN(min) && !isNaN(max) && max >= min) {
+                const res = Math.floor(Math.random() * (max - min + 1)) + min;
+                document.getElementById('number-res').textContent = res;
+            }
+        });
+    </script>
+</body>
+</html>

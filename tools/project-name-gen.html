@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Project Name Generator - Branding Studio | ToolBox Pro</title>
+    <meta name="description" content="Generate catchy and professional names for your startups and projects instantly. Smart naming tool using linguistic patterns and tech-focused suffixes. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .name-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        .name-card {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            font-weight: 800;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .name-card:hover { transform: scale(1.05); border-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Project Name Generator</h1>
+                            <p>Struggling with a naming block? Enter a keyword related to your project and we'll generate dozens of creative, modern, and brandable name ideas instantly.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Core Keyword (e.g. "Cloud", "Fast", "Logic")</label>
+                                <input type="text" id="keyword" class="tool-input" placeholder="Enter keyword...">
+                            </div>
+                        </div>
+
+                        <div id="results" class="name-grid">
+                            <!-- Generated names will appear here -->
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate Names</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('keyword');
+        const grid = document.getElementById('results');
+        const genBtn = document.getElementById('genBtn');
+
+        const suffixes = ['ly', 'ify', 'io', 'hub', 'base', 'pad', 'flow', 'grid', 'pulse', 'core', 'labs', 'node', 'wave', 'zen', 'sync'];
+        const prefixes = ['Net', 'Swift', 'Meta', 'Hyper', 'Nova', 'Omni', 'True', 'Zen', 'Cloud', 'Data', 'Pro'];
+
+        function generate() {
+            const raw = input.value.trim().toLowerCase();
+            if (!raw) return;
+
+            grid.innerHTML = '';
+            const names = new Set();
+
+            // Suffix variations
+            suffixes.forEach(s => names.add(raw + s));
+            // Prefix variations
+            prefixes.forEach(p => names.add(p + raw.charAt(0).toUpperCase() + raw.slice(1)));
+            // Modern truncations
+            if (raw.length > 3) names.add(raw.slice(0, -1) + 'r');
+
+            Array.from(names).slice(0, 20).forEach(name => {
+                const card = document.createElement('div');
+                card.className = 'name-card';
+                card.textContent = name;
+                card.onclick = () => {
+                    navigator.clipboard.writeText(name);
+                    const original = card.textContent;
+                    card.textContent = 'COPIED!';
+                    setTimeout(() => card.textContent = original, 1000);
+                };
+                grid.appendChild(card);
+            });
+        }
+
+            genBtn.onclick = generate;
+            input.onkeypress = (e) => { if (e.key === 'Enter') generate(); };
+    </script>
+</body>
+</html>

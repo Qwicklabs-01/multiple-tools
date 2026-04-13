@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online List & Text Sorter | ToolBox Pro</title>
+    <meta name="description" content="Sort your lists and text lines alphabetically or by length. Fast and free tool for organizing data and improving structure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Text & List Sorter</h1>
+                            <p>Organize your text lines or lists in alphabetical or numerical order.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input List (One per line)</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Apple&#10;Banana&#10;Cherry..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="sort-asc" class="btn btn-primary">A-Z</button>
+                            <button id="sort-desc" class="btn btn-primary">Z-A</button>
+                            <button id="sort-len" class="btn btn-primary">By Length</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Sorted Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+
+        function getLines() {
+            return input.value.split('\n').filter(line => line.trim() !== '');
+        }
+
+        document.getElementById('sort-asc').onclick = () => {
+            output.textContent = getLines().sort().join('\n');
+        };
+        document.getElementById('sort-desc').onclick = () => {
+            output.textContent = getLines().sort().reverse().join('\n');
+        };
+        document.getElementById('sort-len').onclick = () => {
+            output.textContent = getLines().sort((a,b) => a.length - b.length).join('\n');
+        };
+
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

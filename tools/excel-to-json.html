@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel to JSON Data Mapper - Developer Tools | ToolBox Pro</title>
+    <meta name="description" content="Extract data from Excel (.xlsx) files and convert them into clean JSON objects instantly. Professional tool for developers and data analysts. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Excel to JSON Data Mapper</h1>
+                            <p>Extract structured information from spreadsheet files and convert them into developer-friendly JSON format for easy ingestion into your apps and APIs.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Excel (.xlsx/xls) File</label>
+                            <input type="file" id="xlInput" class="tool-input" accept=".xlsx, .xls">
+                        </div>
+
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Structured JSON Output</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy JSON</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="height: 300px; font-family: monospace; font-size: 0.8rem; background: var(--bg-main);"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        const input = document.getElementById('xlInput');
+        const output = document.getElementById('outputText');
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const data = new Uint8Array(ev.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    
+                    const firstSheet = workbook.SheetNames[0];
+                    const jsonData = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet]);
+                    
+                    output.value = JSON.stringify(jsonData, null, 4);
+                    document.getElementById('results').style.display = 'block';
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = () => {
+            navigator.clipboard.writeText(output.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy JSON', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

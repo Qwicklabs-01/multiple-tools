@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Page Merger - Combine Documents Free | ToolBox Pro</title>
+    <meta name="description" content="Merge multiple PDF files into a single document instantly. Professional PDF tool with zero-server cost. Secure, fast, and 100% free online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .pdf-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .pdf-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-main);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+        .pdf-item i { color: #f43f5e; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Page Merger</h1>
+                            <p>Combine multiple PDF documents into a single professional file. All processing is done locally in your browser to ensure maximum privacy.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Files (Multiple)</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf" multiple>
+                        </div>
+
+                        <div id="pdfList" class="pdf-list">
+                            <!-- Selected files will appear here -->
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="mergeBtn" class="btn btn-primary" style="width: 100%;" disabled>Merge and Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const list = document.getElementById('pdfList');
+        const mergeBtn = document.getElementById('mergeBtn');
+        let pdfFiles = [];
+
+        input.onchange = (e) => {
+            pdfFiles = Array.from(e.target.files);
+            list.innerHTML = '';
+            pdfFiles.forEach((file, index) => {
+                const item = document.createElement('div');
+                item.className = 'pdf-item';
+                item.innerHTML = `
+                    <span><i class="fas fa-file-pdf"></i> ${file.name}</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">${(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                `;
+                list.appendChild(item);
+            });
+            mergeBtn.disabled = pdfFiles.length < 2;
+        };
+
+        mergeBtn.onclick = async () => {
+            mergeBtn.textContent = 'Processing...';
+            mergeBtn.disabled = true;
+
+            try {
+                const mergedPdf = await PDFLib.PDFDocument.create();
+                
+                for (const file of pdfFiles) {
+                    const reader = new FileReader();
+                    const bytes = await new Promise((resolve) => {
+                        reader.onload = (ev) => resolve(new Uint8Array(ev.target.result));
+                        reader.readAsArrayBuffer(file);
+                    });
+                    
+                    const pdf = await PDFLib.PDFDocument.load(bytes);
+                    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+                    copiedPages.forEach((page) => mergedPdf.addPage(page));
+                }
+
+                const pdfBytes = await mergedPdf.save();
+                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.download = "merged_document.pdf";
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                alert("Error merging PDFs: " + err.message);
+            } finally {
+                mergeBtn.textContent = 'Merge and Download PDF';
+                mergeBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

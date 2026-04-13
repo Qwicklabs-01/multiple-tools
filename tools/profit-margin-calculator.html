@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Margin & Markup Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate gross profit margin, markup, and total profit instantly. Perfect for small businesses and e-commerce sellers. Fast and free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Profit Margin Calculator</h1>
+                            <p>Determine your profit margins and markups based on cost and revenue.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Cost Price ($)</label>
+                                <input type="number" id="cost" class="tool-input" value="100">
+                            </div>
+                            <div class="input-group">
+                                <label>Selling Price ($)</label>
+                                <input type="number" id="revenue" class="tool-input" value="150">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calc-btn" class="btn btn-primary" style="width: 100%;">Calculate Margin</button>
+                        </div>
+                        <div id="results" style="display: none; margin-top: 2rem; background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span>Gross Profit:</span>
+                                <span id="res-profit" style="color: var(--primary); font-weight: 700;"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span>Profit Margin:</span>
+                                <span id="res-margin" style="font-weight: 700;"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; border-top: 1px dashed var(--border); padding-top: 1rem;">
+                                <span>Markup:</span>
+                                <span id="res-markup" style="color: var(--accent);"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calc-btn').onclick = () => {
+            const cost = parseFloat(document.getElementById('cost').value);
+            const revenue = parseFloat(document.getElementById('revenue').value);
+
+            if (revenue > 0) {
+                const profit = revenue - cost;
+                const margin = (profit / revenue) * 100;
+                const markup = (profit / cost) * 100;
+
+                document.getElementById('res-profit').textContent = '$' + profit.toFixed(2);
+                document.getElementById('res-margin').textContent = margin.toFixed(2) + '%';
+                document.getElementById('res-markup').textContent = markup.toFixed(2) + '%';
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

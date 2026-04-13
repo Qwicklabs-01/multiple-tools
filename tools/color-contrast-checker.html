@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WCAG Color Contrast Checker | ToolBox Pro</title>
+    <meta name="description" content="Check if your text and background colors meet WCAG accessibility standards. Real-time contrast ratio calculation for web designers and developers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .contrast-preview {
+            padding: 3rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+        .ratio-badge {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 1rem;
+        }
+        .status-pill {
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .pass { background: #dcfce7; color: #166534; }
+        .fail { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Color Contrast Checker</h1>
+                            <p>Verify that your color combinations are accessible for all users.</p>
+                        </div>
+                        <div class="contrast-preview" id="preview">
+                            <span class="ratio-badge" id="ratio">21.00</span>
+                            <p id="preview-text" style="font-size: 1.5rem;">Sample text for contrast preview.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Foreground (Text)</label>
+                                <input type="color" id="fg" class="tool-input" value="#000000" style="height: 50px;">
+                            </div>
+                            <div class="input-group">
+                                <label>Background</label>
+                                <input type="color" id="bg" class="tool-input" value="#ffffff" style="height: 50px;">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <div id="aa-status" class="status-pill pass">AA: PASS</div>
+                            <div id="aaa-status" class="status-pill pass">AAA: PASS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const fg = document.getElementById('fg');
+        const bg = document.getElementById('bg');
+        const preview = document.getElementById('preview');
+        const ratioText = document.getElementById('ratio');
+        const aa = document.getElementById('aa-status');
+        const aaa = document.getElementById('aaa-status');
+
+        function getLuminance(r, g, b) {
+            let a = [r, g, b].map(v => {
+                v /= 255;
+                return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+            });
+            return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+        }
+
+        function hexToRgb(hex) {
+            const h = hex.replace('#', '');
+            return {
+                r: parseInt(h.substr(0, 2), 16),
+                g: parseInt(h.substr(2, 2), 16),
+                b: parseInt(h.substr(4, 2), 16)
+            };
+        }
+
+        function update() {
+            const rgb1 = hexToRgb(fg.value);
+            const rgb2 = hexToRgb(bg.value);
+            const l1 = getLuminance(rgb1.r, rgb1.g, rgb1.b);
+            const l2 = getLuminance(rgb2.r, rgb2.g, rgb2.b);
+            const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+            
+            ratioText.textContent = ratio.toFixed(2);
+            preview.style.backgroundColor = bg.value;
+            preview.style.color = fg.value;
+
+            aa.className = `status-pill ${ratio >= 4.5 ? 'pass' : 'fail'}`;
+            aa.textContent = `AA: ${ratio >= 4.5 ? 'PASS' : 'FAIL'}`;
+            aaa.className = `status-pill ${ratio >= 7 ? 'pass' : 'fail'}`;
+            aaa.textContent = `AAA: ${ratio >= 7 ? 'PASS' : 'FAIL'}`;
+        }
+
+        [fg, bg].forEach(el => el.addEventListener('input', update));
+        update();
+    </script>
+</body>
+</html>

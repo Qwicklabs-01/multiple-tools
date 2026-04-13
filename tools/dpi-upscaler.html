@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPI Upscaling Lab - High-Res Enhancement | ToolBox Pro</title>
+    <meta name="description" content="Increase the resolution and DPI of your images instantly. Professional tool for upscaling assets for print and high-density displays. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 250px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+        canvas { max-width: 100%; height: auto; }
+        .res-stats { margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>DPI Upscaling Lab</h1>
+                            <p>Enhance your images for print and high-res screens. Up-sample your assets while maintaining pixel density for a sharper appearance on professional devices.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Base Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Target Scaling</label>
+                                <select id="scale" class="tool-input">
+                                    <option value="1.5">1.5x (144 DPI)</option>
+                                    <option value="2" selected>2.0x (300 DPI - Print Standard)</option>
+                                    <option value="4">4.0x (600 DPI - High Quality)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div id="stats" class="res-stats"></div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Upscaled Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const scaleSelect = document.getElementById('scale');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const stats = document.getElementById('stats');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let originalImg = null;
+
+        function render() {
+            if (!originalImg) return;
+            const factor = parseFloat(scaleSelect.value);
+            canvas.width = originalImg.width * factor;
+            canvas.height = originalImg.height * factor;
+            
+            // Apply smoothing for higher quality upscaling
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            
+            ctx.drawImage(originalImg, 0, 0, canvas.width, canvas.height);
+            
+            stats.innerHTML = `Original: ${originalImg.width}x${originalImg.height} | <strong>Upscaled: ${Math.round(canvas.width)}x${Math.round(canvas.height)}</strong>`;
+            downloadBtn.disabled = false;
+        }
+
+        input.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                originalImg = new Image();
+                originalImg.onload = render;
+                originalImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        scaleSelect.onchange = render;
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'upscaled-asset.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Tag Viewer & Analyzer - SEO Tool | ToolBox Pro</title>
+    <meta name="description" content="Extract and analyze meta tags from any raw HTML snippet instantly. Professional SEO tool for marketers and web developers. Free and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .meta-list {
+            margin-top: 2rem;
+            display: grid;
+            gap: 1rem;
+        }
+        .meta-item {
+            background: var(--bg-main);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        .meta-name { font-weight: 700; color: var(--primary); font-size: 0.9rem; margin-bottom: 0.3rem; display: block; }
+        .meta-val { font-size: 0.95rem; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Meta Tag Viewer</h1>
+                            <p>Paste raw HTML code (e.g., from View Source) to extract and analyze all SEO meta tags instantly.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Paste Raw HTML Snippet</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="<head>&#10;  <title>...</title>&#10;  <meta name='description' content='...'>&#10;</head>"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="viewBtn" class="btn btn-primary" style="width: 100%;">Extract Meta Tags</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Extracted Metadata</label>
+                            <div id="metaGrid" class="meta-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('viewBtn').onclick = () => {
+            const html = document.getElementById('inputText').value;
+            if (!html) return;
+            
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const metas = doc.querySelectorAll('meta, title');
+            const grid = document.getElementById('metaGrid');
+            grid.innerHTML = '';
+            
+            metas.forEach(tag => {
+                const item = document.createElement('div');
+                item.className = 'meta-item';
+                
+                let name = '';
+                let val = '';
+
+                if (tag.tagName.toLowerCase() === 'title') {
+                    name = 'Title Tag';
+                    val = tag.textContent;
+                } else {
+                    name = tag.getAttribute('name') || tag.getAttribute('property') || tag.getAttribute('http-equiv') || 'Charset';
+                    val = tag.getAttribute('content') || tag.getAttribute('charset');
+                }
+
+                if (name && val) {
+                    item.innerHTML = `<span class="meta-name">${name}</span><span class="meta-val">${val}</span>`;
+                    grid.appendChild(item);
+                }
+            });
+
+            document.getElementById('results').style.display = 'block';
+        };
+    </script>
+</body>
+</html>

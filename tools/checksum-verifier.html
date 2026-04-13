@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checksum Verifier - File Integrity Tool | ToolBox Pro</title>
+    <meta name="description" content="Compare two checksums or hashes instantly to verify file integrity. Professional tool for security audits and data verification. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .result-banner {
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin-top: 2rem;
+            font-weight: 700;
+            display: none;
+        }
+        .match { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+        .mismatch { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Checksum Verifier</h1>
+                            <p>Verify files and data by comparing their checksums. Compare two hashes (SHA-256, MD5, etc.) to ensure they match exactly.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Reference Checksum (Original)</label>
+                            <input type="text" id="hash1" class="tool-input" placeholder="Paste original hash...">
+                        </div>
+                        <div class="input-group">
+                            <label>File Checksum (Generated)</label>
+                            <input type="text" id="hash2" class="tool-input" placeholder="Paste file hash to verify...">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="verifyBtn" class="btn btn-primary" style="width: 100%;">Verify Integrity</button>
+                        </div>
+                        
+                        <div id="results" class="result-banner">
+                            <i id="resIcon" class="fas" style="margin-right: 10px;"></i>
+                            <span id="resText">Hashes Match!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('verifyBtn').onclick = () => {
+            const h1 = document.getElementById('hash1').value.trim().toLowerCase();
+            const h2 = document.getElementById('hash2').value.trim().toLowerCase();
+            const res = document.getElementById('results');
+            const icon = document.getElementById('resIcon');
+            const text = document.getElementById('resText');
+
+            if (h1 && h2) {
+                const match = h1 === h2;
+                res.style.display = 'block';
+                res.className = 'result-banner ' + (match ? 'match' : 'mismatch');
+                icon.className = 'fas ' + (match ? 'fa-check-circle' : 'fa-times-circle');
+                text.textContent = match ? "Checksums Match! File is intact." : "Checksum Mismatch! Verification Failed.";
+            }
+        };
+    </script>
+</body>
+</html>

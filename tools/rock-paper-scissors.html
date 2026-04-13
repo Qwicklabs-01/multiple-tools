@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - Play Online | ToolBox Pro</title>
+    <meta name="description" content="Play the classic Rock Paper Scissors game against the computer. Fun, interactive, and completely free. Test your strategy and see if you can win!">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        .game-choice {
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+        .game-choice:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: var(--shadow-sm); }
+        .game-choice i { font-size: 3rem; color: var(--primary); }
+        #res-box { padding: 2rem; border-radius: var(--radius-md); text-align: center; display: none; margin-top: 1rem; }
+        .win { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+        .lose { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+        .tie { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Rock Paper Scissors</h1>
+                            <p>Challenge the computer to a classic game of strategy and luck.</p>
+                        </div>
+                        <div class="game-grid">
+                            <div class="game-choice" onclick="play('rock')">
+                                <i class="fas fa-hand-fist"></i>
+                                <p style="margin-top: 1rem; font-weight: 700;">ROCK</p>
+                            </div>
+                            <div class="game-choice" onclick="play('paper')">
+                                <i class="fas fa-hand"></i>
+                                <p style="margin-top: 1rem; font-weight: 700;">PAPER</p>
+                            </div>
+                            <div class="game-choice" onclick="play('scissors')">
+                                <i class="fas fa-hand-scissors"></i>
+                                <p style="margin-top: 1rem; font-weight: 700;">SCISSORS</p>
+                            </div>
+                        </div>
+                        <div id="res-box">
+                            <h2 id="res-msg" style="font-size: 2rem; margin-bottom: 0.5rem;">YOU WIN!</h2>
+                            <p id="res-detail">You chose Rock, CPU chose Scissors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const box = document.getElementById('res-box');
+        const msg = document.getElementById('res-msg');
+        const detail = document.getElementById('res-detail');
+
+        function play(player) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const cpu = choices[Math.floor(Math.random() * 3)];
+            
+            box.style.display = 'block';
+            box.className = '';
+            
+            if (player === cpu) {
+                msg.textContent = "IT'S A TIE!";
+                box.classList.add('tie');
+            } else if (
+                (player === 'rock' && cpu === 'scissors') ||
+                (player === 'paper' && cpu === 'rock') ||
+                (player === 'scissors' && cpu === 'paper')
+            ) {
+                msg.textContent = "YOU WIN!";
+                box.classList.add('win');
+            } else {
+                msg.textContent = "YOU LOSE!";
+                box.classList.add('lose');
+            }
+            detail.textContent = `You chose ${player}, Computer chose ${cpu}.`;
+        }
+    </script>
+</body>
+</html>

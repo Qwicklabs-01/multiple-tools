@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Logic Designer - Cognitive Architecture | ToolBox Pro</title>
+    <meta name="description" content="Design complex AI agent workflows and cognitive architectures visually. Professional node-based planner for autonomous agents. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .designer-surface {
+            width: 100%;
+            height: 500px;
+            background: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+            cursor: crosshair;
+        }
+        .node {
+            position: absolute;
+            width: 160px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.8rem;
+            box-shadow: var(--shadow-md);
+            z-index: 10;
+        }
+        .node-header { font-weight: 800; border-bottom: 1px solid #e2e8f0; margin-bottom: 5px; padding-bottom: 3px; color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>AI Agent Logic Designer</h1>
+                            <p>Visualise the cognitive flow of your autonomous agents. Design decision trees, memory loops, and tool-use triggers in an intuitive node-based environment.</p>
+                        </div>
+                        
+                        <div class="tool-actions" style="display: flex; gap: 10px;">
+                            <button id="addNode" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i> New Decision Node</button>
+                            <button id="addTool" class="btn btn-secondary btn-sm"><i class="fas fa-wrench"></i> New Tool Action</button>
+                            <button id="clearNodes" class="btn btn-secondary btn-sm"><i class="fas fa-trash"></i> Reset</button>
+                        </div>
+
+                        <div id="designer" class="designer-surface">
+                            <!-- Nodes appear here -->
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button class="btn btn-primary" style="width: 100%;" onclick="window.print()">Export Architecture as PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const designer = document.getElementById('designer');
+        
+        function createNode(title, content) {
+            const node = document.createElement('div');
+            node.className = 'node';
+            node.style.left = '50px';
+            node.style.top = '50px';
+            node.innerHTML = `
+                <div class="node-header">${title}</div>
+                <div class="node-body" contenteditable="true">${content}</div>
+            `;
+            
+            // Basic drag logic
+            let isDragging = false;
+            node.onmousedown = (e) => {
+                if (e.target.className === 'node-header') {
+                    isDragging = true;
+                    const offsetX = e.clientX - node.offsetLeft;
+                    const offsetY = e.clientY - node.offsetTop;
+                    
+                    document.onmousemove = (dm) => {
+                        if (isDragging) {
+                            node.style.left = (dm.clientX - offsetX) + 'px';
+                            node.style.top = (dm.clientY - offsetY) + 'px';
+                        }
+                    };
+                    
+                    document.onmouseup = () => {
+                        isDragging = false;
+                        document.onmousemove = null;
+                        document.onmouseup = null;
+                    };
+                }
+            };
+            
+            designer.appendChild(node);
+        }
+
+        document.getElementById('addNode').onclick = () => createNode('Decision Node', 'If user intent is "research", trigger search agent...');
+        document.getElementById('addTool').onclick = () => createNode('Tool Call', 'Execute DuckDuckGo Search API...');
+        document.getElementById('clearNodes').onclick = () => designer.innerHTML = '';
+        
+        // Default nodes
+        createNode('System Prompt', 'You are a helpful coding assistant...');
+    </script>
+</body>
+</html>

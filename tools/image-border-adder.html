@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Border & Frame Adder - Professional Framing | ToolBox Pro</title>
+    <meta name="description" content="Add customizable borders and frames to your images instantly. Professional tool for framing artwork and social media posts. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Border & Frame Adder</h1>
+                            <p>Apply stylish borders, frames, and rounded corners to your images. Choose any color and thickness for a professional presentation.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Border Width (px)</label>
+                                <input type="number" id="borderWidth" class="tool-input" value="20">
+                            </div>
+                            <div class="input-group">
+                                <label>Border Color</label>
+                                <input type="color" id="borderColor" class="tool-input" value="#ffffff">
+                            </div>
+                        </div>
+
+                        <div id="previewArea" style="display: none; margin-top: 2rem; text-align: center; background: #e2e8f0; padding: 2rem;">
+                            <canvas id="resCanvas" style="max-width: 100%; height: auto; box-shadow: var(--shadow-lg);"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Framed Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const bWidth = document.getElementById('borderWidth');
+        const bColor = document.getElementById('borderColor');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let currentImg = null;
+
+        function render() {
+            if (!currentImg) return;
+            const w = parseInt(bWidth.value);
+            canvas.width = currentImg.width + (w * 2);
+            canvas.height = currentImg.height + (w * 2);
+
+            // Draw Background (Border)
+            ctx.fillStyle = bColor.value;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Image
+            ctx.drawImage(currentImg, w, w);
+            
+            downloadBtn.disabled = false;
+            document.getElementById('previewArea').style.display = 'block';
+        }
+
+        input.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentImg = new Image();
+                currentImg.onload = render;
+                currentImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        [bWidth, bColor].forEach(i => i.oninput = render);
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'framed-image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

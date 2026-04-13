@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upside Down Text Generator - Fun Tool | ToolBox Pro</title>
+    <meta name="description" content="Flip your text upside down instantly. Fun tool for social media, usernames, and creative messaging.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Upside Down Text</h1>
+                            <p>Translate your normal text into flipped, upside-down characters for fun and social sharing.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Normal Text</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="Hello World..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="flipBtn" class="btn btn-primary" style="width: 100%;">Flip Text</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Upside Down Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <div id="outputText" class="output-box" style="font-size: 1.5rem; min-height: 80px; padding: 1.5rem; text-align: center;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const charMap = {
+            'a': 'ɐ', 'b': 'q', 'c': 'ɔ', 'd': 'p', 'e': 'ǝ', 'f': 'ɟ', 'g': 'ƃ', 'h': 'ɥ', 'i': 'ᴉ', 'j': 'ɾ', 'k': 'ʞ', 'm': 'ɯ', 'n': 'u', 'p': 'd', 'q': 'b', 'r': 'ɹ', 't': 'ʇ', 'u': 'n', 'v': 'ʌ', 'w': 'ʍ', 'y': 'ʎ',
+            'A': '∀', 'B': 'B', 'C': 'Ɔ', 'D': 'D', 'E': 'Ǝ', 'F': 'Ⅎ', 'G': 'פ', 'H': 'H', 'I': 'I', 'J': 'ɾ', 'K': 'K', 'L': '˥', 'M': 'W', 'N': 'N', 'O': 'O', 'P': 'Ԁ', 'Q': 'Ό', 'R': 'ᴚ', 'S': 'S', 'T': '⊥', 'U': '∩', 'V': 'Λ', 'W': 'M', 'X': 'X', 'Y': '⅄', 'Z': 'Z',
+            '1': 'Ɩ', '2': 'ᄅ', '3': 'Ɛ', '4': 'ㄣ', '5': 'ϛ', '6': '9', '7': 'ㄥ', '8': '8', '9': '6', '0': '0',
+            '.': '˙', ',': "'", '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '?': '¿', '!': '¡'
+        };
+
+        const flipBtn = document.getElementById('flipBtn');
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+        const copyBtn = document.getElementById('copyBtn');
+
+        flipBtn.onclick = function() {
+            const text = inputText.value;
+            let result = '';
+            for (let i = text.length - 1; i >= 0; i--) {
+                const char = text[i];
+                result += charMap[char] || char;
+            }
+            outputText.textContent = result;
+        };
+
+        copyBtn.onclick = function() {
+            if (!outputText.textContent) return;
+            navigator.clipboard.writeText(outputText.textContent).then(() => {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => copyBtn.textContent = originalText, 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Rich Text Editor - Word Processor | ToolBox Pro</title>
+    <meta name="description" content="Write and format documents instantly with our professional online word processor. Free rich text editor with PDF and HTML export support. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            background: var(--bg-main);
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            border-bottom: none;
+        }
+        .editor-btn {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-main);
+        }
+        .editor-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .editor-area {
+            width: 100%;
+            min-height: 500px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            padding: 2rem;
+            outline: none;
+            overflow-y: auto;
+            color: #334155;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        .editor-area:focus { border-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Rich Text Word Processor</h1>
+                            <p>A lightweight, professional writing environment. Format your text, insert lists, and export your work as a clean document.</p>
+                        </div>
+                        
+                        <div class="editor-toolbar">
+                            <button class="editor-btn" onclick="format('bold')" title="Bold"><i class="fas fa-bold"></i></button>
+                            <button class="editor-btn" onclick="format('italic')" title="Italic"><i class="fas fa-italic"></i></button>
+                            <button class="editor-btn" onclick="format('underline')" title="Underline"><i class="fas fa-underline"></i></button>
+                            <div style="width: 1px; background: var(--border); margin: 0 5px;"></div>
+                            <button class="editor-btn" onclick="format('justifyLeft')" title="Align Left"><i class="fas fa-align-left"></i></button>
+                            <button class="editor-btn" onclick="format('justifyCenter')" title="Align Center"><i class="fas fa-align-center"></i></button>
+                            <button class="editor-btn" onclick="format('justifyRight')" title="Align Right"><i class="fas fa-align-right"></i></button>
+                            <div style="width: 1px; background: var(--border); margin: 0 5px;"></div>
+                            <button class="editor-btn" onclick="format('insertUnorderedList')" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+                            <button class="editor-btn" onclick="format('insertOrderedList')" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                            <div style="width: 1px; background: var(--border); margin: 0 5px;"></div>
+                            <button class="editor-btn" onclick="format('removeFormat')" title="Clear Styling"><i class="fas fa-eraser"></i></button>
+                        </div>
+
+                        <div id="editor" class="editor-area" contenteditable="true">
+                            <h2>Draft Your Document Here</h2>
+                            <p>Clear this text and start writing your next masterpiece. Use the toolbar above to style your content.</p>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <button id="downloadHtml" class="btn btn-secondary">Download as HTML</button>
+                            <button id="downloadPdf" class="btn btn-primary">Download as PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function format(command) {
+            document.execCommand(command, false, null);
+            document.getElementById('editor').focus();
+        }
+
+        document.getElementById('downloadHtml').onclick = () => {
+            const html = document.getElementById('editor').innerHTML;
+            const blob = new Blob([html], { type: 'text/html' });
+            const link = document.createElement('a');
+            link.download = 'document.html';
+            link.href = URL.createObjectURL(blob);
+            link.click();
+        };
+
+        document.getElementById('downloadPdf').onclick = () => {
+            const element = document.getElementById('editor');
+            const opt = {
+                margin:       1,
+                filename:     'document.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        };
+    </script>
+</body>
+</html>

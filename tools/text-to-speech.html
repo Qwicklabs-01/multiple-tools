@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-to-Speech Online Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert your written text into high-quality spoken audio instantly. Use the latest Web Speech API for natural-sounding voices. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Text-to-Speech</h1>
+                            <p>Turn your text into spoken words using your browser's native speech synthesis.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Text to Speak</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Hello, welcome to ToolBox Pro!"></textarea>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Select Voice</label>
+                                <select id="voice-select" class="tool-input"></select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="play-btn" class="btn btn-primary" style="width: 100%;">Read Aloud</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const synth = window.speechSynthesis;
+        const input = document.getElementById('input');
+        const voiceSelect = document.getElementById('voice-select');
+        const btn = document.getElementById('play-btn');
+
+        let voices = [];
+
+        function populateVoices() {
+            voices = synth.getVoices();
+            voiceSelect.innerHTML = '';
+            voices.forEach((voice, i) => {
+                const option = document.createElement('option');
+                option.textContent = `${voice.name} (${voice.lang})`;
+                option.value = i;
+                voiceSelect.appendChild(option);
+            });
+        }
+
+        populateVoices();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = populateVoices;
+        }
+
+        btn.onclick = () => {
+            if (synth.speaking) return;
+            const utter = new SpeechSynthesisUtterance(input.value);
+            utter.voice = voices[voiceSelect.value];
+            synth.speak(utter);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markup vs Margin Calculator - Pro Financial Tools | ToolBox Pro</title>
+    <meta name="description" content="Calculate and compare profit markup and margin instantly. Professional tool for pricing strategy and business owners. Free, fast, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Markup vs Margin Calc</h1>
+                            <p>Calculate the difference between how much you mark up a product and the actual profit margin you earn on the final sale.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Cost Price ($)</label>
+                                <input type="number" id="cost" class="tool-input" value="100">
+                            </div>
+                            <div class="input-group">
+                                <label>Markup (%)</label>
+                                <input type="number" id="markupInput" class="tool-input" value="25">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Profitability</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: center;">
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">Selling Price</p>
+                                    <h3 id="resPrice" style="font-size: 2rem; color: var(--primary);">$0.00</h3>
+                                </div>
+                                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: center;">
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">Profit Margin</p>
+                                    <h3 id="resMargin" style="font-size: 2rem; color: var(--accent);">0.00%</h3>
+                                </div>
+                            </div>
+                            <div style="margin-top: 1rem; background: #eff6ff; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid #3b82f6; text-align: center;">
+                                <p style="font-size: 0.9rem;">Total Profit: <span id="resProfit" style="font-weight: 700;">$0.00</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = () => {
+            const cost = parseFloat(document.getElementById('cost').value);
+            const markup = parseFloat(document.getElementById('markupInput').value);
+
+            if (!isNaN(cost) && !isNaN(markup)) {
+                const profit = cost * (markup / 100);
+                const sellingPrice = cost + profit;
+                const margin = (profit / sellingPrice) * 100;
+
+                document.getElementById('resPrice').textContent = '$' + sellingPrice.toLocaleString(undefined, {minimumFractionDigits: 2});
+                document.getElementById('resMargin').textContent = margin.toFixed(2) + '%';
+                document.getElementById('resProfit').textContent = '$' + profit.toLocaleString(undefined, {minimumFractionDigits: 2});
+                
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary to Hourly Rate Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert your annual salary into an hourly rate instantly. Professional pay calculation tool based on standard or custom work hours. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Salary to Hourly</h1>
+                            <p>Translate your annual gross salary into an effective hourly, daily, and weekly rate based on standard working schedules.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Annual Salary ($)</label>
+                                <input type="number" id="salary" class="tool-input" value="50000">
+                            </div>
+                            <div class="input-group">
+                                <label>Weekly Hours</label>
+                                <input type="number" id="hours" class="tool-input" value="40">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Vacation Weeks (per year)</label>
+                            <input type="number" id="vacation" class="tool-input" value="2">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Effective Rates</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--primary); text-align: center;">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Effective Hourly Rate</p>
+                                <h2 id="finalHourly" style="font-size: 3rem; color: var(--primary); font-weight: 800;">$0.00</h2>
+                                <div style="display: flex; justify-content: space-around; margin-top: 1.5rem; border-top: 1px dashed var(--border); padding-top: 1.5rem;">
+                                    <div>
+                                        <span id="rDay" style="font-weight: 700; color: var(--accent);">$0.00</span>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted);">Daily</p>
+                                    </div>
+                                    <div>
+                                        <span id="rWeek" style="font-weight: 700; color: var(--accent);">$0.00</span>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted);">Weekly</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const salary = parseFloat(document.getElementById('salary').value);
+            const hoursPerWeek = parseFloat(document.getElementById('hours').value);
+            const vacWeeks = parseFloat(document.getElementById('vacation').value);
+
+            if (salary > 0 && hoursPerWeek > 0) {
+                const workWeeks = 52 - vacWeeks;
+                const totalHours = workWeeks * hoursPerWeek;
+                const hourly = salary / totalHours;
+                const weekly = salary / 52;
+                const daily = weekly / 5; // Standard 5-day week
+
+                document.getElementById('finalHourly').textContent = '$' + hourly.toLocaleString(undefined, {maximumFractionDigits: 2});
+                document.getElementById('rWeek').textContent = '$' + weekly.toLocaleString(undefined, {maximumFractionDigits: 2});
+                document.getElementById('rDay').textContent = '$' + daily.toLocaleString(undefined, {maximumFractionDigits: 2});
+                
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

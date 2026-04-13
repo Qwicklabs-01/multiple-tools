@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initials Stylizer - Professional Personal Branding | ToolBox Pro</title>
+    <meta name="description" content="Style your personal initials with modern CSS gradients, shadows, and borders instantly. Professional branding tool for signatures and profiles. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .stylizer-canvas {
+            width: 100%;
+            height: 350px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            position: relative;
+        }
+        .styled-initials {
+            font-size: 8rem;
+            font-weight: 900;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Logo Initials Stylizer</h1>
+                            <p>Generate high-impact personal brand marks by applying advanced CSS styling, gradients, and typography effects to your initials.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Initials</label>
+                            <input type="text" id="initials" class="tool-input" value="AM" maxlength="2">
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Gradient Start</label>
+                                <input type="color" id="color1" class="tool-input" value="#3b82f6" style="padding: 2px;">
+                            </div>
+                            <div class="input-group">
+                                <label>Gradient End</label>
+                                <input type="color" id="color2" class="tool-input" value="#8b5cf6" style="padding: 2px;">
+                            </div>
+                        </div>
+
+                        <div class="stylizer-canvas" id="canvas">
+                            <div id="target" class="styled-initials">AM</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;">Download Initial Mask</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const input = document.getElementById('initials');
+        const c1 = document.getElementById('color1');
+        const c2 = document.getElementById('color2');
+        const target = document.getElementById('target');
+
+        function update() {
+            target.textContent = input.value.toUpperCase() || "AM";
+            target.style.backgroundImage = `linear-gradient(135deg, ${c1.value}, ${c2.value})`;
+        }
+
+        input.oninput = update;
+        c1.oninput = update;
+        c2.oninput = update;
+        update();
+
+        document.getElementById('downloadBtn').onclick = () => {
+            html2canvas(document.getElementById('canvas'), { backgroundColor: null }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `stylized-${input.value}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        };
+    </script>
+</body>
+</html>

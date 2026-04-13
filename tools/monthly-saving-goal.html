@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Saving Goal Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate how much you need to save every month to reach your financial target. Professional goal tracking tool for investors and savers. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Monthly Saving Goal</h1>
+                            <p>Determine exactly how much you need to set aside each month to achieve your financial target within a specific timeframe.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Target Amount ($)</label>
+                                <input type="number" id="target" class="tool-input" value="10000">
+                            </div>
+                            <div class="input-group">
+                                <label>Initial Savings ($)</label>
+                                <input type="number" id="initial" class="tool-input" value="0">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Timeframe (Months)</label>
+                            <input type="number" id="months" class="tool-input" value="12">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Monthly Goal</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2.5rem; border-radius: var(--radius-md); border: 2px solid var(--primary);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Required Monthly Savings</p>
+                                <h2 id="finalGoal" style="font-size: 3.5rem; color: var(--primary); font-weight: 800;">$0</h2>
+                                <p id="totalInfo" style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const target = parseFloat(document.getElementById('target').value);
+            const initial = parseFloat(document.getElementById('initial').value);
+            const months = parseFloat(document.getElementById('months').value);
+
+            if (target > initial && months > 0) {
+                const needed = target - initial;
+                const monthly = needed / months;
+                
+                document.getElementById('finalGoal').textContent = '$' + monthly.toLocaleString(undefined, {maximumFractionDigits: 2});
+                document.getElementById('totalInfo').innerHTML = `Total remaining to save: <b>$${needed.toLocaleString()}</b> over <b>${months}</b> months.`;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Remover & Text Scrubber | ToolBox Pro</title>
+    <meta name="description" content="Remove specific characters, symbols, or text from your content instantly. Free online tool for cleaning up data and formatting strings. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Character Remover</h1>
+                            <p>Remove unwanted characters or symbols from your text instantly.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Paste your text here..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Characters to Remove</label>
+                            <input type="text" id="chars" class="tool-input" placeholder="e.g. @#$,">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="rem-btn" class="btn btn-primary" style="width: 100%;">Remove Characters</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Cleaned Text:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Cleaned text will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('rem-btn').onclick = () => {
+            const text = document.getElementById('input').value;
+            const chars = document.getElementById('chars').value;
+            // Create regex from characters (escaping special ones)
+            const escaped = chars.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`[${escaped}]`, 'g');
+            document.getElementById('output').textContent = text.replace(regex, '');
+        };
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(document.getElementById('output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

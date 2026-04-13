@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSH Key Visualizer - Randomart Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate 'Drunken Bishop' randomart visualizations for SSH keys instantly. Professional developer tool for key fingerprint verification. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .randomart-box {
+            font-family: monospace;
+            background: #22c55e22;
+            color: var(--primary);
+            padding: 2rem;
+            border: 1px dashed var(--primary);
+            border-radius: var(--radius-md);
+            text-align: center;
+            line-height: 1.2;
+            font-size: 1.1rem;
+            white-space: pre;
+            display: inline-block;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>SSH Key Visualizer</h1>
+                            <p>Generate a visual "Randomart" representation of an SSH key fingerprint, similar to the output of <code>ssh-keygen</code>.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Key Fingerprint (HEX or Base64)</label>
+                            <input type="text" id="fpInput" class="tool-input" placeholder="e.g. SHA256:..." value="fc:94:b0:0d:a8:dd:23:f1:4c:26:ed:73:de:e4:a8:c3">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Visualize Fingerprint</button>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div id="results" class="randomart-box" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        // Simple Drunken Bishop implementation
+        function drunkenBishop(hex) {
+            const bytes = hex.replace(/[:\s]/g, '').match(/.{1,2}/g).map(x => parseInt(x, 16));
+            const board = Array(9).fill(0).map(() => Array(17).fill(0));
+            let x = 8, y = 4;
+
+            bytes.forEach(b => {
+                for (let i = 0; i < 4; i++) {
+                    const d = (b >> (i * 2)) & 3;
+                    if (d & 1) x++; else x--;
+                    if (d & 2) y++; else y--;
+                    x = Math.max(0, Math.min(16, x));
+                    y = Math.max(0, Math.min(8, y));
+                    board[y][x]++;
+                }
+            });
+
+            const chars = " .o+=*BOX@%&#/^SE";
+            let out = "+---[Randomart]---+\n";
+            for (let r = 0; r < 9; r++) {
+                out += "|";
+                for (let c = 0; c < 17; c++) {
+                    out += chars[Math.min(board[r][c], 16)];
+                }
+                out += "|\n";
+            }
+            out += "+-----------------+";
+            return out;
+        }
+
+        document.getElementById('genBtn').onclick = () => {
+            const input = document.getElementById('fpInput').value;
+            if (input) {
+                const art = drunkenBishop(input);
+                const res = document.getElementById('results');
+                res.textContent = art;
+                res.style.display = 'inline-block';
+            }
+        };
+    </script>
+</body>
+</html>

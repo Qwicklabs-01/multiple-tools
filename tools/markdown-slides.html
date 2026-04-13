@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Slide Generator - Instant Presentations | ToolBox Pro</title>
+    <meta name="description" content="Convert your Markdown notes into professional presentation slides instantly. Free online slide generator with real-time preview. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .slides-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        @media (max-width: 900px) { .slides-layout { grid-template-columns: 1fr; } }
+        
+        .preview-pane {
+            background: #1e293b;
+            border-radius: var(--radius-md);
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+        .slide-content h2 { font-size: 2.5rem; margin-bottom: 1rem; color: #60a5fa; }
+        .slide-content p { font-size: 1.2rem; opacity: 0.9; }
+        
+        .slide-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Markdown Slide Generator</h1>
+                            <p>Turn your structured text into a professional presentation. Use <code>#</code> for new slides and <code>-</code> for bullet points.</p>
+                        </div>
+                        
+                        <div class="slides-layout">
+                            <div class="input-group">
+                                <label>Markdown Input</label>
+                                <textarea id="mdInput" class="tool-textarea" style="height: 400px;" placeholder="# Slide One&#10;Everything starts here...&#10;&#10;# Slide Two&#10;- Point A&#10;- Point B"># Welcome to ToolBox Pro&#10;Instant Markdown Presentations&#10;&#10;# Seamless Flow&#10;- Pure Client Side&#10;- Zero Latency&#10;- Premium Design</textarea>
+                            </div>
+                            
+                            <div class="preview-container">
+                                <label>Slide Preview</label>
+                                <div class="preview-pane">
+                                    <div id="slideOutput" class="slide-content"></div>
+                                    <div class="slide-controls">
+                                        <button id="prevBtn" class="btn btn-secondary btn-sm"><i class="fas fa-chevron-left"></i></button>
+                                        <span id="slideNum" style="color: white; padding: 0 10px;">1 / 1</span>
+                                        <button id="nextBtn" class="btn btn-secondary btn-sm"><i class="fas fa-chevron-right"></i></button>
+                                    </div>
+                                </div>
+                                <div class="tool-actions" style="margin-top: 1rem;">
+                                    <button id="downloadPdf" class="btn btn-primary" style="width: 100%;">Export Deck as PDF</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        const input = document.getElementById('mdInput');
+        const output = document.getElementById('slideOutput');
+        const slideNumDisplay = document.getElementById('slideNum');
+        
+        let slides = [];
+        let currentSlide = 0;
+
+        function updateSlides() {
+            const text = input.value;
+            // Split by H1 or H2 markdown indicators
+            slides = text.split(/^#\s+/m).filter(s => s.trim()).map(s => {
+                const lines = s.trim().split('\n');
+                const title = lines[0];
+                const content = lines.slice(1).join('\n').replace(/^- /gm, '• ');
+                return { title, content };
+            });
+            
+            if (currentSlide >= slides.length) currentSlide = Math.max(0, slides.length - 1);
+            renderSlide();
+        }
+
+        function renderSlide() {
+            if (slides.length === 0) {
+                output.innerHTML = "<h2>No Slides</h2><p>Start with # Title</p>";
+                slideNumDisplay.textContent = "0 / 0";
+                return;
+            }
+            const s = slides[currentSlide];
+            output.innerHTML = `<h2>${s.title}</h2><p style="white-space: pre-wrap;">${s.content}</p>`;
+            slideNumDisplay.textContent = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        input.oninput = updateSlides;
+        
+        document.getElementById('prevBtn').onclick = () => { if (currentSlide > 0) { currentSlide--; renderSlide(); } };
+        document.getElementById('nextBtn').onclick = () => { if (currentSlide < slides.length - 1) { currentSlide++; renderSlide(); } };
+
+        document.getElementById('downloadPdf').onclick = () => {
+            // Simplified export: Just the current slide or we could loop? 
+            // For now, let's export the full visible preview pane as the first page of a PDF.
+            const element = document.querySelector('.preview-pane');
+            html2pdf().from(element).save('presentation.pdf');
+        };
+
+        updateSlides();
+    </script>
+</body>
+</html>

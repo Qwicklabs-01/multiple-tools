@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Viscosity Converter - Engineering Pro | ToolBox Pro</title>
+    <meta name="description" content="Convert between Poise, Centipoise, and Pascal-seconds instantly. Professional engineering tool for fluid dynamics and industrial applications. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Dynamic Viscosity Conv</h1>
+                            <p>Translate fluid resistance values across scientific units like Centipoise, Poise, and Pascal-seconds for engineering precision.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Value</label>
+                                <input type="number" id="v" class="tool-input" value="1">
+                            </div>
+                            <div class="input-group">
+                                <label>From Unit</label>
+                                <select id="f" class="tool-input">
+                                    <option value="pas">Pascal-second (Pa·s)</option>
+                                    <option value="cp" selected>Centipoise (cP)</option>
+                                    <option value="p">Poise (P)</option>
+                                    <option value="lbsft">lb/(ft·s)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert Viscosity</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tbody id="resBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const units = {
+            pas: 1,
+            cp: 0.001,
+            p: 0.1,
+            lbsft: 1.48816
+        };
+
+        const unitLabels = {
+            pas: "Pascal-second (Pa·s)",
+            cp: "Centipoise (cP)",
+            p: "Poise (P)",
+            lbsft: "Pound-force second per sq ft"
+        };
+
+        document.getElementById('convertBtn').onclick = () => {
+            const val = parseFloat(document.getElementById('v').value);
+            const from = document.getElementById('f').value;
+            const body = document.getElementById('resBody');
+            body.innerHTML = '';
+
+            if (!isNaN(val)) {
+                const base = val * units[from];
+                for (const u in units) {
+                    const res = base / units[u];
+                    body.innerHTML += `
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 12px; font-weight: 600;">${unitLabels[u]}</td>
+                            <td style="padding: 12px; text-align: right;">${res.toLocaleString(undefined, {maximumFractionDigits: 6})}</td>
+                        </tr>
+                    `;
+                }
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

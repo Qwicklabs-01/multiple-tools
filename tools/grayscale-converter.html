@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Grayscale Image Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert your color images into professional black and white photos instantly. Fast, free, and secure online grayscale tool with real-time preview.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .filter-preview {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            filter: grayscale(100%);
+            display: none;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Grayscale Converter</h1>
+                            <p>Instantly transform your color photos into artistic black and white images.</p>
+                        </div>
+                        <div class="input-group">
+                            <input type="file" id="file-input" class="tool-input" accept="image/*">
+                        </div>
+                        <img id="preview" class="filter-preview">
+                        <div class="tool-actions">
+                            <button id="dl-btn" class="btn btn-primary" style="width: 100%;" disabled>Download Grayscale Image</button>
+                        </div>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('file-input');
+        const preview = document.getElementById('preview');
+        const btn = document.getElementById('dl-btn');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    preview.src = event.target.result;
+                    preview.style.display = 'block';
+                    btn.disabled = false;
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        btn.onclick = () => {
+            const img = new Image();
+            img.onload = () => {
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.filter = 'grayscale(100%)';
+                ctx.drawImage(img, 0, 0);
+                
+                const link = document.createElement('a');
+                link.download = 'grayscale-image.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            };
+            img.src = preview.src;
+        };
+    </script>
+</body>
+</html>

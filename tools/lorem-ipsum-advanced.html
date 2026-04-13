@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Lorem Ipsum Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate customizable dummy text for your web designs and prototypes. Options for paragraphs, sentences, and lists. Fast and free placeholder text.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Advanced Lorem Ipsum</h1>
+                            <p>Generate high-quality placeholder text for your creative projects.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>What to generate?</label>
+                                <select id="type" class="tool-input">
+                                    <option value="p">Paragraphs</option>
+                                    <option value="s">Sentences</option>
+                                    <option value="w">Words</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Quantity</label>
+                                <input type="number" id="qty" class="tool-input" value="3">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Generate Text</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <div id="output" style="max-height: 400px; overflow-y: auto; text-align: left; padding: 1.5rem; line-height: 1.6; color: var(--text-main);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+        
+        document.getElementById('gen-btn').onclick = () => {
+            const type = document.getElementById('type').value;
+            const qty = parseInt(document.getElementById('qty').value) || 1;
+            const out = document.getElementById('output');
+            
+            let res = '';
+            if (type === 'p') {
+                for (let i = 0; i < qty; i++) res += `<p>${text}</p>`;
+            } else if (type === 's') {
+                const sentences = text.split('. ');
+                for (let i = 0; i < qty; i++) res += sentences[i % sentences.length] + '. ';
+            } else {
+                const words = text.replace(/[.,]/g, '').split(' ');
+                for (let i = 0; i < qty; i++) res += words[i % words.length] + ' ';
+            }
+            out.innerHTML = res;
+        };
+
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(document.getElementById('output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

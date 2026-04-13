@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTM Link Builder & Campaign Tracker | ToolBox Pro</title>
+    <meta name="description" content="Generate UTM tracking links for your marketing campaigns instantly. Add campaign source, medium, and name to your URLs easily. Fast and free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>UTM Link Builder</h1>
+                            <p>Add campaign parameters to your URLs to track marketing performance in Google Analytics.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Website URL *</label>
+                            <input type="text" id="url" class="tool-input" placeholder="https://example.com">
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Campaign Source *</label>
+                                <input type="text" id="source" class="tool-input" placeholder="google, newsletter">
+                            </div>
+                            <div class="input-group">
+                                <label>Campaign Medium *</label>
+                                <input type="text" id="medium" class="tool-input" placeholder="cpc, email">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Campaign Name *</label>
+                            <input type="text" id="name" class="tool-input" placeholder="spring_sale">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Build UTM Link</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Resulting UTM URL:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').onclick = () => {
+            const url = document.getElementById('url').value;
+            const source = document.getElementById('source').value;
+            const medium = document.getElementById('medium').value;
+            const name = document.getElementById('name').value;
+
+            if (url && source && medium && name) {
+                const glue = url.includes('?') ? '&' : '?';
+                const utm = `${url}${glue}utm_source=${encodeURIComponent(source)}&utm_medium=${encodeURIComponent(medium)}&utm_campaign=${encodeURIComponent(name)}`;
+                document.getElementById('output').textContent = utm;
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        };
+
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(document.getElementById('output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

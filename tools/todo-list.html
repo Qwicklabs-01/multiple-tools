@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online To-Do List - Task Manager | ToolBox Pro</title>
+    <meta name="description" content="Manage your daily tasks with our simple online To-Do List. Create, check, and delete tasks instantly. Works in your browser.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .todo-input-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .todo-list {
+            list-style: none;
+            padding: 0;
+        }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--bg-main);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .todo-item.completed span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+        .todo-item-text {
+            flex-grow: 1;
+            margin: 0 1rem;
+        }
+        .todo-actions-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .todo-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .todo-btn-check { color: #10b981; }
+        .todo-btn-delete { color: #ef4444; }
+        .todo-btn:hover { background: rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Simple To-Do List</h1>
+                            <p>Organize your day and stay productive.</p>
+                        </div>
+
+                        <div class="todo-input-row">
+                            <input type="text" id="todo-input" class="tool-input" placeholder="What needs to be done?">
+                            <button id="add-btn" class="btn btn-primary">Add Task</button>
+                        </div>
+
+                        <ul class="todo-list" id="todo-list">
+                            <!-- Tasks will appear here -->
+                        </ul>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>Why Use a To-Do List?</h2>
+                        <p>Writing down your tasks helps clear your mind and focus on one thing at a time. It's one of the simplest yet most effective productivity techniques. Our tool lets you quickly jot down ideas and cross them off as you complete them.</p>
+                        <h2>Local Persistence</h2>
+                        <p>Your tasks are saved locally in your browser, so you can close the tab and return later without losing your progress. Note that clearing your browser cache may remove your tasks.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('todo-input');
+        const list = document.getElementById('todo-list');
+        const addBtn = document.getElementById('add-btn');
+
+        let todos = JSON.parse(localStorage.getItem('toolbox-todos') || '[]');
+
+        function save() {
+            localStorage.setItem('toolbox-todos', JSON.stringify(todos));
+        }
+
+        function render() {
+            list.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <input type="checkbox" ${todo.completed ? 'checked' : ''} onchange="toggle(${index})">
+                    <span class="todo-item-text">${todo.text}</span>
+                    <div class="todo-actions-btns">
+                        <button class="todo-btn todo-btn-delete" onclick="remove(${index})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function toggle(index) {
+            todos[index].completed = !todos[index].completed;
+            save();
+            render();
+        }
+
+        function remove(index) {
+            todos.splice(index, 1);
+            save();
+            render();
+        }
+
+        function add() {
+            const text = input.value.trim();
+            if (text) {
+                todos.push({ text, completed: false });
+                input.value = '';
+                save();
+                render();
+            }
+        }
+
+        addBtn.addEventListener('click', add);
+        input.addEventListener('keypress', (e) => { if (e.key === 'Enter') add(); });
+
+        render();
+    </script>
+</body>
+</html>

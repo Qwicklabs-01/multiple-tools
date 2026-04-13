@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap Validator & XML Checker | ToolBox Pro</title>
+    <meta name="description" content="Check your sitemap.xml for syntax errors and common SEO issues. Verify that your links are correctly formatted for search engines. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Sitemap Validator</h1>
+                            <p>Verify that your sitemap.xml file follows the correct syntax and standards.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Sitemap XML Content</label>
+                            <textarea id="input" class="tool-textarea" placeholder='<?xml version="1.0" encoding="UTF-8"?>&#10;<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">&#10;  <url><loc>https://example.com/</loc></url>&#10;</urlset>'></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="val-btn" class="btn btn-primary" style="width: 100%;">Validate Sitemap</button>
+                        </div>
+                        <div id="results" style="display: none; margin-top: 2rem; background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <div id="status" class="status-pill" style="display: inline-block; margin-bottom: 1rem;"></div>
+                            <ul id="errors" style="text-align: left; list-style: disc; margin-left: 1.5rem;"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('val-btn').onclick = () => {
+            const xml = document.getElementById('input').value;
+            const res = document.getElementById('results');
+            const status = document.getElementById('status');
+            const errors = document.getElementById('errors');
+            errors.innerHTML = '';
+            
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xml, "text/xml");
+                const parseError = doc.getElementsByTagName("parsererror");
+                
+                if (parseError.length > 0) {
+                    status.textContent = "SYNTAX ERROR";
+                    status.className = "status-pill fail";
+                    errors.innerHTML = `<li>Invalid XML structure: ${parseError[0].textContent}</li>`;
+                } else {
+                    const urlset = doc.getElementsByTagName("urlset");
+                    if (urlset.length === 0) {
+                        status.textContent = "ISSUES FOUND";
+                        status.className = "status-pill fail";
+                        errors.innerHTML = `<li>Missing 'urlset' root element.</li>`;
+                    } else {
+                        status.textContent = "VALID SITEMAP";
+                        status.className = "status-pill pass";
+                        const urls = doc.getElementsByTagName("url");
+                        errors.innerHTML = `<li>Found ${urls.length} URL entries.</li><li>XML syntax is valid.</li>`;
+                    }
+                }
+            } catch (e) {
+                status.textContent = "PARSE ERROR";
+                status.className = "status-pill fail";
+                errors.innerHTML = `<li>System failed to parse the XML.</li>`;
+            }
+            res.style.display = 'block';
+        };
+    </script>
+</body>
+</html>

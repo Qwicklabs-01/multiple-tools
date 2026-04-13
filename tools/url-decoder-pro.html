@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Decoder Pro - Developer Tools | ToolBox Pro</title>
+    <meta name="description" content="Decode percentage-encoded URLs and query strings instantly. Professional developer tool for web routing and debugging. Free, fast, and secure online decoder.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>URL Decoder Pro</h1>
+                            <p>Translate percentage-encoded URL strings back into human-readable plain text instantly for debugging and analysis.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Encoded URL Input</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello%20world"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="decodeBtn" class="btn btn-primary" style="width: 100%;">Decode URL Component</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Decoded Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('decodeBtn').onclick = () => {
+            const input = document.getElementById('inputText').value;
+            if (input) {
+                try {
+                    document.getElementById('outputText').value = decodeURIComponent(input);
+                } catch (e) {
+                    alert("Error: Invalid URL encoding.");
+                }
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

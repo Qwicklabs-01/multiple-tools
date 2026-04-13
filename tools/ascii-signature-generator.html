@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Art Signature Generator | ToolBox Pro</title>
+    <meta name="description" content="Convert your name into cool ASCII art signatures instantly. Professional tool for terminal, forum, and social media signatures. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>ASCII Art Signature</h1>
+                            <p>Generate decorative ASCII art signatures for your code comments, forum profiles, and terminal messages.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Signature Text</label>
+                            <input type="text" id="inputText" class="tool-input" value="JD" maxlength="10">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate ASCII Art</button>
+                        </div>
+                        
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>ASCII Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: #000; color: #0f0; border: none; font-family: monospace; height: 180px; font-size: 0.8rem; overflow-x: auto; white-space: pre;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        // Block font mapping (Simplified)
+        const font = {
+            'A': ["  ___  ", " / _ \\ ", "| |_| |", "|  _  |", "| | | |", "|_| |_|"],
+            'B': [" ___   ", "| _ \\  ", "| _ <  ", "| _ <  ", "| ___/ ", "|____/ "],
+            'C': ["  ___  ", " / __| ", "| |    ", "| |    ", "| |__  ", " \\___| "],
+            'D': [" ___   ", "| _ \\  ", "| | | |", "| | | |", "| |_| |", "|____/ "],
+            'E': [" ___   ", "| __|  ", "| _|   ", "| _|   ", "| |__  ", "|____| "],
+            'J': ["    _  ", "   | | ", "   | | ", " _ | | ", "| || | ", " \\__/  "],
+            'S': ["  ___  ", " / __| ", " \\__ \\ ", " |___/ ", " |___/ ", " |___/ "],
+            // Default block for others
+            ' ': ["       ", "       ", "       ", "       ", "       ", "       "]
+        };
+
+        document.getElementById('genBtn').onclick = () => {
+            const input = document.getElementById('inputText').value.toUpperCase();
+            if (input) {
+                let lines = ["", "", "", "", "", ""];
+                for (let char of input) {
+                    const block = font[char] || [" ___ ", "|_ _|", " | | ", " | | ", " | | ", " |___|"];
+                    for (let i = 0; i < 6; i++) {
+                        lines[i] += block[i] + " ";
+                    }
+                }
+                document.getElementById('outputText').value = lines.join('\n');
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

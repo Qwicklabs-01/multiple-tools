@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Icon Search - Visual Asset Finder | ToolBox Pro</title>
+    <meta name="description" content="Search across all major free icon libraries (FontAwesome, Material, Remix) instantly. Professional aggregator for web designers and developers. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        .channel-card {
+            background: var(--bg-main);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .channel-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .channel-card i { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Universal Icon Search</h1>
+                            <p>Find the perfect icon for your UI. One query searches the documentation and libraries of the web's most popular open-source icon sets.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Icon Keyword (e.g. "User", "Settings")</label>
+                            <input type="text" id="query" class="tool-input" placeholder="Enter keywords...">
+                        </div>
+
+                        <div class="channel-grid">
+                            <div class="channel-card">
+                                <i class="fab fa-font-awesome"></i>
+                                <h3>Font Awesome</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('fa')">Search Library</button>
+                            </div>
+                            <div class="channel-card">
+                                <i class="fas fa-shapes"></i>
+                                <h3>Material Icons</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('material')">Search Google</button>
+                            </div>
+                            <div class="channel-card">
+                                <i class="fas fa-icons"></i>
+                                <h3>Remix Icons</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('remix')">Search Remix</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        function search(platform) {
+            const q = document.getElementById('query').value.trim();
+            if (!q) { alert("Please enter a search term."); return; }
+            
+            let url = "";
+            switch(platform) {
+                case 'fa': url = `https://fontawesome.com/icons?d=gallery&q=${encodeURIComponent(q)}&m=free`; break;
+                case 'material': url = `https://fonts.google.com/icons?selected=Material+Icons&query=${encodeURIComponent(q)}`; break;
+                case 'remix': url = `https://remixicon.com/search/${encodeURIComponent(q)}`; break;
+            }
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual CSS Box Shadow Generator | ToolBox Pro</title>
+    <meta name="description" content="Create perfect CSS box shadows visually. Real-time preview and instant CSS code generation. Best tool for web designers and developers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .shadow-preview-area {
+            background: #ffffff; /* Explicit background for shadow visibility */
+            border-radius: var(--radius-md);
+            padding: 5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+        .shadow-box {
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Box Shadow Generator</h1>
+                            <p>Design beautiful shadow effects and get the CSS code instantly.</p>
+                        </div>
+
+                        <div class="shadow-preview-area">
+                            <div class="shadow-box" id="shadow-p"></div>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>X Offset (px)</label>
+                                <input type="number" id="s-x" class="tool-input" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Y Offset (px)</label>
+                                <input type="number" id="s-y" class="tool-input" value="10">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Blur Radius (px)</label>
+                                <input type="number" id="s-blur" class="tool-input" value="20">
+                            </div>
+                            <div class="input-group">
+                                <label>Spread Radius (px)</label>
+                                <input type="number" id="s-spread" class="tool-input" value="0">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Shadow Color</label>
+                            <input type="color" id="s-color" class="tool-input" value="#000000" style="height: 50px;">
+                        </div>
+
+                        <div class="output-group">
+                            <label>CSS Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="css-out">box-shadow: 0 10px 20px 0 #000000;</code>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-seo-content">
+                        <h2>Adding Depth to Your Design</h2>
+                        <p>Box shadows are a powerful CSS property that adds depth and emphasis to elements. A well-placed shadow can make your cards, buttons, and modals look more professional and visually appealing. Our generator helps you fine-tune these values visually without manual guesswork.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const p = document.getElementById('shadow-p');
+        const out = document.getElementById('css-out');
+        const x = document.getElementById('s-x');
+        const y = document.getElementById('s-y');
+        const blur = document.getElementById('s-blur');
+        const spread = document.getElementById('s-spread');
+        const color = document.getElementById('s-color');
+
+        function update() {
+            const shadow = `${x.value}px ${y.value}px ${blur.value}px ${spread.value}px ${color.value}`;
+            p.style.boxShadow = shadow;
+            out.textContent = `box-shadow: ${shadow};`;
+        }
+
+        [x, y, blur, spread, color].forEach(el => el.addEventListener('input', update));
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(out.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+        update();
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Format Converter Pro - Fast & Secure | ToolBox Pro</title>
+    <meta name="description" content="Convert images between PNG, JPEG, and WebP formats instantly. Professional image conversion tool for web performance. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Format Converter Pro</h1>
+                            <p>Translate your images between professional web formats. Optimize for quality with JPEG or transparency with PNG and WebP.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Target Format</label>
+                                <select id="format" class="tool-input">
+                                    <option value="image/png">PNG (Lossless/Transparent)</option>
+                                    <option value="image/jpeg">JPEG (Compressed)</option>
+                                    <option value="image/webp">WebP (Modern/Highly Compressed)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Quality (JPEG/WebP only)</label>
+                                <input type="range" id="quality" min="1" max="100" value="90" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div id="previewArea" style="display: none; margin-top: 2rem; text-align: center;">
+                            <img id="previewImg" style="max-width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;" disabled>Convert & Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const formatSelect = document.getElementById('format');
+        const qualityInput = document.getElementById('quality');
+        const convertBtn = document.getElementById('convertBtn');
+        let currentImg = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    currentImg = new Image();
+                    currentImg.onload = () => {
+                        document.getElementById('previewImg').src = currentImg.src;
+                        document.getElementById('previewArea').style.display = 'block';
+                        convertBtn.disabled = false;
+                    };
+                    currentImg.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        convertBtn.onclick = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = currentImg.width;
+            canvas.height = currentImg.height;
+            ctx.drawImage(currentImg, 0, 0);
+            
+            const format = formatSelect.value;
+            const quality = qualityInput.value / 100;
+            const ext = format.split('/')[1];
+
+            const link = document.createElement('a');
+            link.download = `converted-image.${ext}`;
+            link.href = canvas.toDataURL(format, quality);
+            link.click();
+        };
+    </script>
+</body>
+</html>

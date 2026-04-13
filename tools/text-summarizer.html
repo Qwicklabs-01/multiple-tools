@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Summarizer - Intelligent Content Summary | ToolBox Pro</title>
+    <meta name="description" content="Condense long articles and documents into concise summaries instantly. Free AI summarization tool using frequency-based intelligence. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>AI Text Summarizer</h1>
+                            <p>Condense complex information into its most essential points. Our algorithm identifies key sentences based on word frequency and relevance.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Full Text Content</label>
+                            <textarea id="inputText" class="tool-textarea" style="height: 300px;" placeholder="Paste a long article here..."></textarea>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Summary Length</label>
+                                <select id="summaryLength" class="tool-input">
+                                    <option value="0.1">Short (10%)</option>
+                                    <option value="0.25" selected>Medium (25%)</option>
+                                    <option value="0.5">Summary (50%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="sumBtn" class="btn btn-primary" style="width: 100%;">Generate Summary</button>
+                        </div>
+
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>AI Generated Summary</label>
+                            <div class="output-container">
+                                <textarea id="outputText" class="tool-textarea" readonly style="height: 200px; background: var(--bg-main);"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('sumBtn').onclick = () => {
+            const text = document.getElementById('inputText').value.trim();
+            const ratio = parseFloat(document.getElementById('summaryLength').value);
+            if (!text) return;
+
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 10);
+            if (sentences.length < 3) {
+                document.getElementById('outputText').value = text;
+                document.getElementById('results').style.display = 'block';
+                return;
+            }
+
+            // Simple Frequency Algorithm
+            const words = text.toLowerCase().match(/\b\w+\b/g) || [];
+            const freqMap = {};
+            const stopWords = new Set(['the','is','at','which','on','and','a','an','of','in','to','for','with']);
+            
+            words.forEach(w => {
+                if (!stopWords.has(w)) freqMap[w] = (freqMap[w] || 0) + 1;
+            });
+
+            const sentenceScores = sentences.map(s => {
+                const sWords = s.toLowerCase().match(/\b\w+\b/g) || [];
+                let score = 0;
+                sWords.forEach(w => score += (freqMap[w] || 0));
+                return { s, score };
+            });
+
+            // Take top N sentences
+            const count = Math.max(1, Math.round(sentences.length * ratio));
+            const bestSentences = sentenceScores
+                .sort((a, b) => b.score - a.score)
+                .slice(0, count)
+                .map(obj => obj.s)
+                .join('. ') + '.';
+
+            document.getElementById('outputText').value = bestSentences;
+            document.getElementById('results').style.display = 'block';
+        };
+    </script>
+</body>
+</html>

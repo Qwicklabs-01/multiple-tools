@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video AI Storyboarder - Visual Scripting Tool | ToolBox Pro</title>
+    <meta name="description" content="Plan your AI-generated videos with our professional 4-panel storyboarder. Design prompts for Runway and Sora with visual sequencing and timing. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        .panel {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .panel-num { font-weight: 800; color: var(--primary); font-size: 0.9rem; text-transform: uppercase; }
+        .panel-placeholder { aspect-ratio: 16/9; background: #e2e8f0; border: 2px dashed #cbd5e1; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Video AI Storyboarder</h1>
+                            <p>Map out yours AI-generated film sequences. Design the prompts, camera angles, and durations for each shot before committing to expensive generation credits.</p>
+                        </div>
+                        
+                        <div class="story-grid">
+                            <div class="panel">
+                                <div class="panel-num">Panel 01: The Hook</div>
+                                <div class="panel-placeholder">Sketch / Concept</div>
+                                <textarea class="tool-input" style="height: 80px;" placeholder="Prompt: Wide shot of..."></textarea>
+                                <input type="text" class="tool-input" placeholder="Camera: Static / Zoom Out">
+                            </div>
+                            <div class="panel">
+                                <div class="panel-num">Panel 02: Atmosphere</div>
+                                <div class="panel-placeholder">Sketch / Concept</div>
+                                <textarea class="tool-input" style="height: 80px;" placeholder="Prompt: Intricate details of..."></textarea>
+                                <input type="text" class="tool-input" placeholder="Camera: Pan Right">
+                            </div>
+                            <div class="panel">
+                                <div class="panel-num">Panel 03: The Core</div>
+                                <div class="panel-placeholder">Sketch / Concept</div>
+                                <textarea class="tool-input" style="height: 80px;" placeholder="Prompt: Narrative focus on..."></textarea>
+                                <input type="text" class="tool-input" placeholder="Camera: Tracking Shot">
+                            </div>
+                            <div class="panel">
+                                <div class="panel-num">Panel 04: The Resolution</div>
+                                <div class="panel-placeholder">Sketch / Concept</div>
+                                <textarea class="tool-input" style="height: 80px;" placeholder="Prompt: Fading light over..."></textarea>
+                                <input type="text" class="tool-input" placeholder="Camera: Drone Reveal">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2.5rem;">
+                            <button class="btn btn-primary" style="width: 100%;" onclick="window.print()"><i class="fas fa-print"></i> Export Script as PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+</body>
+</html>

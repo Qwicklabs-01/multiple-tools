@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Prompt Optimizer - Writing Assistant | ToolBox Pro</title>
+    <meta name="description" content="Refine your AI prompts for document summarization, editing, and analysis. Professional tool for maximizing LLM output quality. Free and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>AI Doc Prompt Optimizer</h1>
+                            <p>Transform simple instructions into professional "Chain-of-Thought" prompts. Better prompts lead to significantly higher quality summaries and analysis from LLMs like GPT and Claude.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Your Simple Instruction</label>
+                            <textarea id="inputText" class="tool-textarea" style="height: 150px;" placeholder="e.g. Summarize this contract..."></textarea>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Target Goal</label>
+                                <select id="goal" class="tool-input">
+                                    <option value="summary">Concise Summary</option>
+                                    <option value="critique">Document Critique</option>
+                                    <option value="extract">Data Extraction</option>
+                                    <option value="reformat">Structural Reformatting</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="optBtn" class="btn btn-primary" style="width: 100%;">Optimize Prompt</button>
+                        </div>
+
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Optimized Master Prompt</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy Prompt</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="height: 250px; background: var(--bg-main); font-family: sans-serif;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('optBtn').onclick = () => {
+            const raw = document.getElementById('inputText').value.trim();
+            const goal = document.getElementById('goal').value;
+            if (!raw) return;
+
+            let optimized = "";
+            switch(goal) {
+                case 'summary':
+                    optimized = `Act as a senior technical editor. Analyze the provided document and create a multi-level summary. 
+1. Executive Overview (3 sentences)
+2. Key Pillars/Findings (Bullet points)
+3. Actionable Next Steps.
+Ensure the tone matches the source document.
+Input Goal: ${raw}`;
+                    break;
+                case 'critique':
+                    optimized = `Act as a legal and structural consultant. Critique the following text for:
+- Logical consistency
+- Clarity of intent
+- Tone appropriateness
+Highlight potential risks or ambiguities.
+Context: ${raw}`;
+                    break;
+                default:
+                    optimized = `Pretend you are an expert data analyst. Process the following input: "${raw}". 
+Apply a step-by-step reasoning approach. Identify variables, structure the output in a clean Markdown format, and ensure no data loss during processing.`;
+            }
+
+            document.getElementById('outputText').value = optimized;
+            document.getElementById('results').style.display = 'block';
+        };
+
+        document.getElementById('copyBtn').onclick = () => {
+            navigator.clipboard.writeText(document.getElementById('outputText').value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy Prompt', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

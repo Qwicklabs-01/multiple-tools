@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Quote Generator - Daily Inspiration | ToolBox Pro</title>
+    <meta name="description" content="Get inspired with our random quote generator. Discover famous quotes from great minds throughout history. Fast and free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header" style="text-align: center;">
+                            <h1>Random Quote Generator</h1>
+                            <p>Daily dose of inspiration and wisdom.</p>
+                        </div>
+                        <div style="padding: 3rem; text-align: center; font-style: italic; background: var(--bg-main); border-radius: var(--radius-md); margin-bottom: 2rem;">
+                            <p id="quote-text" style="font-size: 1.5rem; margin-bottom: 1.5rem;">"The only way to do great work is to love what you do."</p>
+                            <p id="quote-author" style="font-weight: 700; color: var(--primary);">- Steve Jobs</p>
+                        </div>
+                        <div class="tool-actions" style="justify-content: center;">
+                            <button id="gen-btn" class="btn btn-primary btn-lg">New Quote</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const quotes = [
+            { text: "The only limit to our realization of tomorrow will be our doubts of today.", author: "Franklin D. Roosevelt" },
+            { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+            { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+            { text: "Do not go where the path may lead, go instead where there is no path and leave a trail.", author: "Ralph Waldo Emerson" },
+            { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" }
+        ];
+
+        document.getElementById('gen-btn').addEventListener('click', () => {
+            const quote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quote-text').textContent = `"${quote.text}"`;
+            document.getElementById('quote-author').textContent = `- ${quote.author}`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robots.txt Tester & Validator | ToolBox Pro</title>
+    <meta name="description" content="Test and validate your robots.txt files for syntax errors. Real-time checklist and error reporting for SEO optimization.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .validation-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: var(--radius-sm);
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+        }
+        .v-icon { margin-right: 12px; font-size: 1.2rem; }
+        .v-pass { color: #10b981; }
+        .v-fail { color: #ef4444; }
+        .v-text { font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Robots.txt Tester</h1>
+                            <p>Validate your robots.txt syntax. Ensure search engines can crawl your site effectively.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Paste robots.txt content</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="User-agent: *&#10;Disallow: /admin/&#10;Sitemap: https://example.com/sitemap.xml"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="testBtn" class="btn btn-primary" style="width: 100%;">Test Syntax</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Validation Report</label>
+                            <div id="reportBox"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('testBtn').onclick = function() {
+            const data = document.getElementById('inputText').value;
+            const report = document.getElementById('reportBox');
+            report.innerHTML = '';
+            document.getElementById('results').style.display = 'block';
+
+            const lines = data.split('\n');
+            const checks = [
+                { id: 'ua', text: 'Has User-agent directive', pass: data.toLowerCase().includes('user-agent:') },
+                { id: 'dis', text: 'Contains Disallow or Allow', pass: /disallow:|allow:/i.test(data) },
+                { id: 'site', text: 'Includes Sitemap URL', pass: /sitemap:/i.test(data) },
+                { id: 'clean', text: 'No invalid lines found', pass: true }
+            ];
+
+            lines.forEach(line => {
+                const l = line.trim();
+                if (l && !l.startsWith('#') && !/^(user-agent|disallow|allow|sitemap|crawl-delay):/i.test(l)) {
+                    checks[3].pass = false;
+                }
+            });
+
+            checks.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'validation-item';
+                div.innerHTML = `
+                    <span class="v-icon ${c.pass ? 'v-pass i-circle-check' : 'v-fail i-circle-x'}">
+                        <i class="fas ${c.pass ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                    </span>
+                    <span class="v-text">${c.text}</span>
+                `;
+                report.appendChild(div);
+            });
+        };
+    </script>
+</body>
+</html>

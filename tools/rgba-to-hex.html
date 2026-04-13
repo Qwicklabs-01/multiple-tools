@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGBA to HEX Color Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert RGBA color values to HEX format instantly. Support for alpha channel and transparency. Fast, free, and secure online color tool for designers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>RGBA to HEX Converter</h1>
+                            <p>Translate RGBA values (including transparency) into high-quality HEX color codes.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Red (0-255)</label>
+                                <input type="number" id="r" class="tool-input" value="100" min="0" max="255">
+                            </div>
+                            <div class="input-group">
+                                <label>Green (0-255)</label>
+                                <input type="number" id="g" class="tool-input" value="100" min="0" max="255">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Blue (0-255)</label>
+                                <input type="number" id="b" class="tool-input" value="255" min="0" max="255">
+                            </div>
+                            <div class="input-group">
+                                <label>Alpha (0-1)</label>
+                                <input type="number" id="a" class="tool-input" value="1" min="0" max="1" step="0.01">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="conv-btn" class="btn btn-primary" style="width: 100%;">Convert to HEX</button>
+                        </div>
+                        <div id="results" style="display: none; margin-top: 2rem; text-align: center; background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <div id="color-preview" style="height: 100px; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border);"></div>
+                            <h2 id="hex-val" style="color: var(--primary);">#6464FFFF</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('conv-btn').onclick = () => {
+            const r = parseInt(document.getElementById('r').value);
+            const g = parseInt(document.getElementById('g').value);
+            const b = parseInt(document.getElementById('b').value);
+            const a = parseFloat(document.getElementById('a').value);
+
+            const toHex = (n) => n.toString(16).padStart(2, '0');
+            const al = Math.round(a * 255);
+            
+            const hex = `#${toHex(r)}${toHex(g)}${toHex(b)}${toHex(al)}`;
+            document.getElementById('hex-val').textContent = hex.toUpperCase();
+            document.getElementById('color-preview').style.backgroundColor = `rgba(${r},${g},${b},${a})`;
+            document.getElementById('results').style.display = 'block';
+        };
+    </script>
+</body>
+</html>

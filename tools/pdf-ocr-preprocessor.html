@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF OCR Pre-processor - Document Clarity Engine | ToolBox Pro</title>
+    <meta name="description" content="Enhance the quality of scanned PDF documents for better OCR results. Adjust contrast and sharpness to ensure high-accuracy text extraction. Free and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF OCR Pre-processor</h1>
+                            <p>Maximize the accuracy of your OCR scans. This tool optimizes the visual clarity of your scanned PDF documents by adjusting contrast and black levels, ensuring machine reading is flawless.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Scanned PDF</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Contrast Boost (%)</label>
+                                <input type="range" id="contrast" min="100" max="300" value="150" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div id="loader" style="display: none; text-align: center; margin-top: 1rem; color: var(--primary);">
+                            <i class="fas fa-spinner fa-spin"></i> Processing Document...
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="procBtn" class="btn btn-primary" style="width: 100%;" disabled>Optimize & Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const input = document.getElementById('pdfInput');
+        const procBtn = document.getElementById('procBtn');
+        const contrastIn = document.getElementById('contrast');
+        const loader = document.getElementById('loader');
+        let pdfBytes = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    procBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        procBtn.onclick = async () => {
+            loader.style.display = 'block';
+            procBtn.disabled = true;
+
+            const { jsPDF } = window.jspdf;
+            const pdf = await pdfjsLib.getDocument(pdfBytes).promise;
+            const outPdf = new jsPDF();
+            const cVal = contrastIn.value;
+
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const viewport = page.getViewport({ scale: 1.5 });
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                const ctx = canvas.getContext('2d');
+                
+                // Set contrast filter
+                ctx.filter = `contrast(${cVal}%)`;
+                await page.render({ canvasContext: ctx, viewport }).promise;
+
+                if (i > 1) outPdf.addPage();
+                const pageWidth = outPdf.internal.pageSize.getWidth();
+                const pageHeight = outPdf.internal.pageSize.getHeight();
+                outPdf.addImage(canvas.toDataURL('image/jpeg'), 'JPEG', 0, 0, pageWidth, pageHeight);
+            }
+
+            outPdf.save("optimized_for_ocr.pdf");
+            loader.style.display = 'none';
+            procBtn.disabled = false;
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Pro Generator - Multiple Styles | ToolBox Pro</title>
+    <meta name="description" content="Generate professional filler text for your designs. Choose between Classic, Pirate, Zombie, and Developer lorem ipsum styles instantly. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Lorem Ipsum Pro</h1>
+                            <p>Generate clean placeholder text in multiple creative styles for your design mockups.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Number of Paragraphs</label>
+                                <input type="number" id="count" class="tool-input" value="3" min="1" max="20">
+                            </div>
+                            <div class="input-group">
+                                <label>Style</label>
+                                <select id="style" class="tool-input">
+                                    <option value="classic">Classic Latin</option>
+                                    <option value="pirate">Pirate Talk</option>
+                                    <option value="zombie">Zombie Ipsum</option>
+                                    <option value="coding">Dev Lorem (Tech)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate Filler Text</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Generated Content</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; min-height: 300px; line-height: 1.6;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const sources = {
+            classic: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            pirate: "Ahoy there, matey! Shiver me timbers and hoist the Jolly Roger. Avast, ye landlubber! Dead men tell no tales when the sea is stormy and the rum is gone.",
+            zombie: "Zombie ipsum reversus ab viral inferno, nam rick grimes malum cerebro. De carne lumbering animata corpora quaeritis. Summus brains sit , morbo vel maleficia? De apocalypsi gorger omero.",
+            coding: "Console log the database instance for a full stack deployment. Refactor the legacy code with a modern React hook and optimize the API endpoint for lower latency."
+        };
+
+        document.getElementById('genBtn').onclick = () => {
+            const count = parseInt(document.getElementById('count').value);
+            const style = document.getElementById('style').value;
+            const base = sources[style];
+            
+            let res = [];
+            for (let i = 0; i < count; i++) {
+                res.push(base);
+            }
+            document.getElementById('outputText').value = res.join('\n\n');
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

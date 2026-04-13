@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Name Generator - Creative Pro Tool | ToolBox Pro</title>
+    <meta name="description" content="Generate realistic and creative random names instantly. Perfect for writers, developers, and game masters. Free online name generator with multiple styles.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .name-card {
+            background: var(--bg-main);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.4s ease-out;
+        }
+        .name-display { font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; }
+        .name-meta { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Name Generator</h1>
+                            <p>Generate unique and realistic names for characters, personas, or test data arrays.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Persona Style</label>
+                                <select id="style" class="tool-input">
+                                    <option value="modern">Modern Professional</option>
+                                    <option value="fantasy">Classic Fantasy</option>
+                                    <option value="sci-fi">Cybernetic/Sci-Fi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="displayArea" class="name-card">
+                            <div id="nDisp" class="name-display">Alex Rivers</div>
+                            <div id="sDisp" class="name-meta">Modern Persona</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate Name</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const data = {
+            modern: {
+                first: ["Alex", "Jordan", "Taylor", "Casey", "Morgan", "Riley", "Skylar", "Quinn"],
+                last: ["Rivers", "Smith", "Johnson", "Williams", "Brown", "Jones", "Miller", "Davis"]
+            },
+            fantasy: {
+                first: ["Thalric", "Elowen", "Kaelen", "Lyra", "Gideon", "Saffron", "Valerius", "Rowan"],
+                last: ["Stormborn", "Ironfoot", "Moonshadow", "Silverleaf", "Dragonfire", "Oakheart"]
+            },
+            "sci-fi": {
+                first: ["Xen-42", "Kael-0", "Zion-X", "Nova", "Cipher", "Vector", "Helix", "Axis"],
+                last: ["Alpha", "Prime", "Void", "Sector-7", "Nexus", "Core", "Grid", "Pulse"]
+            }
+        };
+
+        const genBtn = document.getElementById('genBtn');
+        const styleSel = document.getElementById('style');
+        const nDisp = document.getElementById('nDisp');
+        const sDisp = document.getElementById('sDisp');
+
+        function generate() {
+            const style = styleSel.value;
+            const set = data[style];
+            const f = set.first[Math.floor(Math.random() * set.first.length)];
+            const l = set.last[Math.floor(Math.random() * set.last.length)];
+            nDisp.textContent = `${f} ${l}`;
+            sDisp.textContent = styleSel.options[styleSel.selectedIndex].text;
+        }
+
+        genBtn.onclick = generate;
+        generate(); // Init
+    </script>
+</body>
+</html>

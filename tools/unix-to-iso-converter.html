@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unix Timestamp to ISO 8601 Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert Unix timestamps into standardized ISO 8601 date strings instantly. Professional developer tool for time synchronization. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Unix to ISO Converter</h1>
+                            <p>Translate raw Unix timestamps (Seconds or Milliseconds) into standardized, human-readable ISO 8601 date strings.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Unix Timestamp</label>
+                            <input type="number" id="unixIn" class="tool-input" placeholder="e.g. 1713984000">
+                            <div style="margin-top: 0.5rem;">
+                                <button class="btn btn-secondary" id="nowBtn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Current Time</button>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to ISO 8601</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>ISO Result (UTC)</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('unixIn');
+        const output = document.getElementById('outputText');
+        
+        document.getElementById('nowBtn').onclick = () => {
+            input.value = Math.floor(Date.now() / 1000);
+        };
+
+        document.getElementById('convertBtn').onclick = () => {
+            let val = parseFloat(input.value);
+            if (!isNaN(val)) {
+                // Heuristic: If value is too large, it's likely milliseconds
+                if (val > 100000000000) { } else { val *= 1000; }
+                const date = new Date(val);
+                output.value = date.toISOString();
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            if (!output.value) return;
+            navigator.clipboard.writeText(output.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

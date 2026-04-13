@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Page Rotator - Fix Document Orientation | ToolBox Pro</title>
+    <meta name="description" content="Rotate individual PDF pages or entire documents instantly. Fix upside-down scans and landscape orientation issues. Free, fast, and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Page Rotator</h1>
+                            <p>Correct the orientation of your scanned documents. Rotate specific pages or the entire file by 90, 180, or 270 degrees to ensure your document is perfectly aligned for reading.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Rotation Angle</label>
+                                <select id="angle" class="tool-input">
+                                    <option value="90">90° Clockwise</option>
+                                    <option value="180">180° Flip</option>
+                                    <option value="270">90° Counter-Clockwise</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="rotateBtn" class="btn btn-primary" style="width: 100%;" disabled>Rotate & Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const rotateBtn = document.getElementById('rotateBtn');
+        const angleSelect = document.getElementById('angle');
+        let pdfBytes = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    rotateBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        rotateBtn.onclick = async () => {
+            rotateBtn.textContent = 'Rotating...';
+            rotateBtn.disabled = true;
+
+            try {
+                const pdf = await PDFLib.PDFDocument.load(pdfBytes);
+                const pages = pdf.getPages();
+                const angle = parseInt(angleSelect.value);
+
+                pages.forEach(page => {
+                    const currentRotation = page.getRotation().angle;
+                    page.setRotation(PDFLib.degrees(currentRotation + angle));
+                });
+
+                const result = await pdf.save();
+                const blob = new Blob([result], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.download = "rotated_document.pdf";
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                alert("Rotation failed: " + err.message);
+            } finally {
+                rotateBtn.textContent = 'Rotate & Download PDF';
+                rotateBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

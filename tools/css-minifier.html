@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Minifier - Compress CSS Online | ToolBox Pro</title>
+    <meta name="description" content="Minify your CSS code to reduce file size and improve page load times. Fast, free, and efficient CSS compression tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>CSS Minifier</h1>
+                            <p>Shrink your CSS files to boost your website performance.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input CSS</label>
+                            <textarea id="css-input" class="tool-textarea" placeholder=".btn { &#10;  padding: 10px; &#10;  color: #fff; &#10;}"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="min-btn" class="btn btn-primary">Minify CSS</button>
+                            <button id="clear-btn" class="btn">Clear</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Minified CSS Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="css-output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('min-btn').addEventListener('click', () => {
+            let css = document.getElementById('css-input').value;
+            css = css.replace(/\/\*[\s\S]*?\*\//g, ''); // Comments
+            css = css.replace(/\s*([\{\}:;,])\s*/g, '$1'); // Spaces around symbols
+            css = css.replace(/\s+/g, ' '); // Collapse spaces
+            css = css.trim();
+            document.getElementById('css-output').textContent = css;
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(document.getElementById('css-output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

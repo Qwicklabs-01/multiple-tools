@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual HTML Table Generator | ToolBox Pro</title>
+    <meta name="description" content="Design beautiful HTML tables visually. Real-time preview and instant code generation for your website. Fast, free, and secure online tool for developers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .table-builder {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+        .table-builder td, .table-builder th {
+            border: 1px solid var(--border);
+            padding: 0;
+        }
+        .table-builder input {
+            width: 100%;
+            border: none;
+            padding: 0.8rem;
+            background: transparent;
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>HTML Table Generator</h1>
+                            <p>Design a table visually and get the clean HTML/CSS code instantly.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Rows</label>
+                                <input type="number" id="rows" class="tool-input" value="3" min="1">
+                            </div>
+                            <div class="input-group">
+                                <label>Columns</label>
+                                <input type="number" id="cols" class="tool-input" value="3" min="1">
+                            </div>
+                        </div>
+                        <div id="builder-container" style="overflow-x: auto;"></div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Generate HTML Code</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const rIn = document.getElementById('rows');
+        const cIn = document.getElementById('cols');
+        const container = document.getElementById('builder-container');
+
+        function buildTable() {
+            const rows = rIn.value;
+            const cols = cIn.value;
+            let html = '<table class="table-builder">';
+            for (let i = 0; i < rows; i++) {
+                html += '<tr>';
+                for (let j = 0; j < cols; j++) {
+                    html += `<td><input type="text" placeholder="${i===0 ? 'Header' : 'Value'}" id="cell-${i}-${j}"></td>`;
+                }
+                html += '</tr>';
+            }
+            html += '</table>';
+            container.innerHTML = html;
+        }
+
+        rIn.oninput = buildTable;
+        cIn.oninput = buildTable;
+        buildTable();
+
+        document.getElementById('gen-btn').onclick = () => {
+            const rows = rIn.value;
+            const cols = cIn.value;
+            let code = '<table>\n  <thead>\n    <tr>\n';
+            for (let j = 0; j < cols; j++) {
+                code += `      <th>${document.getElementById(`cell-0-${j}`).value || 'Header'}</th>\n`;
+            }
+            code += '    </tr>\n  </thead>\n  <tbody>\n';
+            for (let i = 1; i < rows; i++) {
+                code += '    <tr>\n';
+                for (let j = 0; j < cols; j++) {
+                    code += `      <td>${document.getElementById(`cell-${i}-${j}`).value || 'Value'}</td>\n`;
+                }
+                code += '    </tr>\n';
+            }
+            code += '  </tbody>\n</table>';
+            document.getElementById('output').textContent = code;
+        };
+
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(document.getElementById('output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

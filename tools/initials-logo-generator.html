@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initials Logo Generator - Minimal Branding | ToolBox Pro</title>
+    <meta name="description" content="Create minimalist 2-letter logos and personal initials instantly. Professional design tool for personal branding and watermarks. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .logo-preview-container {
+            width: 100%;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-main);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            margin-top: 2rem;
+        }
+        .initials-logo {
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Initial Logo Generator</h1>
+                            <p>Create a clean, minimalist 2-letter logo for your brand or personal signature using custom colors and typography.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Initials (Max 2)</label>
+                                <input type="text" id="initials" class="tool-input" value="JD" maxlength="2">
+                            </div>
+                            <div class="input-group">
+                                <label>Background Color</label>
+                                <input type="color" id="bgColor" class="tool-input" value="#3b82f6" style="padding: 2px;">
+                            </div>
+                        </div>
+                        
+                        <div class="logo-preview-container">
+                            <div id="logo" class="initials-logo">JD</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;">Download Logo as PNG</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const initials = document.getElementById('initials');
+        const bgColor = document.getElementById('bgColor');
+        const logo = document.getElementById('logo');
+
+        initials.oninput = () => {
+            logo.textContent = initials.value.toUpperCase() || "?";
+        };
+
+        bgColor.oninput = () => {
+            logo.style.backgroundColor = bgColor.value;
+        };
+
+        document.getElementById('downloadBtn').onclick = () => {
+            html2canvas(logo, { backgroundColor: null }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `logo-${initials.value}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        };
+    </script>
+</body>
+</html>

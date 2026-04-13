@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Spreadsheet Editor - Grid Data Utility | ToolBox Pro</title>
+    <meta name="description" content="View and edit spreadsheet data instantly with our lightweight online grid editor. Free tool for CSV and JSON data manipulation. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .grid-container {
+            width: 100%;
+            height: 400px;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: white;
+            margin-top: 1.5rem;
+        }
+        table { border-collapse: collapse; min-width: 100%; }
+        th, td { border: 1px solid #e2e8f0; padding: 10px; font-size: 0.9rem; text-align: left; background: white; }
+        th { background: #f8fafc; font-weight: 600; color: var(--text-main); position: sticky; top: 0; }
+        input { border: none; width: 100%; height: 100%; background: transparent; outline: none; }
+        input:focus { background: #eff6ff; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Mini Spreadsheet Editor</h1>
+                            <p>A lightweight utility for manual data entry and CSV formatting. Edit cells in the grid and export your work instantly.</p>
+                        </div>
+                        
+                        <div class="tool-actions" style="display: flex; gap: 10px;">
+                            <button id="addRow" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i> Add Row</button>
+                            <button id="addCol" class="btn btn-secondary btn-sm"><i class="fas fa-columns"></i> Add Col</button>
+                            <button id="clearBtn" class="btn btn-secondary btn-sm"><i class="fas fa-trash"></i> Clear</button>
+                        </div>
+
+                        <div class="grid-container">
+                            <table id="grid">
+                                <thead>
+                                    <tr><th>A</th><th>B</th><th>C</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadCsv" class="btn btn-primary" style="width: 100%;">Download as CSV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const table = document.getElementById('grid');
+        const rBody = table.querySelector('tbody');
+        const rHead = table.querySelector('thead tr');
+
+        document.getElementById('addRow').onclick = () => {
+            const row = rBody.insertRow();
+            for (let i = 0; i < rHead.cells.length; i++) {
+                row.insertCell().innerHTML = '<input type="text">';
+            }
+        };
+
+        document.getElementById('addCol').onclick = () => {
+            const char = String.fromCharCode(65 + rHead.cells.length);
+            const th = document.createElement('th');
+            th.textContent = char;
+            rHead.appendChild(th);
+            
+            Array.from(rBody.rows).forEach(row => {
+                row.insertCell().innerHTML = '<input type="text">';
+            });
+        };
+
+        document.getElementById('downloadCsv').onclick = () => {
+            const rows = Array.from(rBody.rows).map(row => {
+                return Array.from(row.cells).map(cell => cell.querySelector('input').value).join(',');
+            });
+            const csv = rows.join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.download = 'spreadsheet.csv';
+            link.href = URL.createObjectURL(blob);
+            link.click();
+        };
+
+        document.getElementById('clearBtn').onclick = () => {
+            Array.from(rBody.querySelectorAll('input')).forEach(i => i.value = '');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College GPA Calculator - Academic Pro Tool | ToolBox Pro</title>
+    <meta name="description" content="Calculate your semester and cumulative GPA instantly. Professional grade academic tool for college students. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .gpa-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 40px;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        .remove-row { color: #ef4444; cursor: pointer; text-align: center; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>GPA Calculator</h1>
+                            <p>Track your academic progress by calculating your weighted Grade Point Average.</p>
+                        </div>
+                        
+                        <div id="gpaRows">
+                            <div class="gpa-row">
+                                <label style="font-size: 0.8rem; color: var(--text-muted);">Course (Optional)</label>
+                                <label style="font-size: 0.8rem; color: var(--text-muted);">Grade</label>
+                                <label style="font-size: 0.8rem; color: var(--text-muted);">Credits</label>
+                                <span></span>
+                            </div>
+                            <div class="gpa-row">
+                                <input type="text" class="tool-input" placeholder="Course A">
+                                <select class="tool-input grade">
+                                    <option value="4.0">A</option>
+                                    <option value="3.7">A-</option>
+                                    <option value="3.3">B+</option>
+                                    <option value="3.0">B</option>
+                                    <option value="2.7">B-</option>
+                                    <option value="2.3">C+</option>
+                                    <option value="2.0">C</option>
+                                    <option value="1.7">C-</option>
+                                    <option value="1.3">D+</option>
+                                    <option value="1.0">D</option>
+                                    <option value="0.0">F</option>
+                                </select>
+                                <input type="number" class="tool-input credits" value="3" min="0">
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 1rem;">
+                            <button id="addRow" class="btn btn-secondary" style="width: 100%;">+ Add Course</button>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 1rem;">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate GPA</button>
+                        </div>
+
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md); border: 2px solid var(--primary);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Your Estimated GPA</p>
+                                <h2 id="finalTotal" style="font-size: 3rem; color: var(--primary); font-weight: 800;">4.00</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const container = document.getElementById('gpaRows');
+        document.getElementById('addRow').onclick = () => {
+            const div = document.createElement('div');
+            div.className = 'gpa-row';
+            div.innerHTML = `
+                <input type="text" class="tool-input" placeholder="Another Course">
+                <select class="tool-input grade">
+                    <option value="4.0">A</option>
+                    <option value="3.7">A-</option>
+                    <option value="3.3">B+</option>
+                    <option value="3.0">B</option>
+                    <option value="2.7">B-</option>
+                    <option value="2.3">C+</option>
+                    <option value="2.0">C</option>
+                    <option value="1.7">C-</option>
+                    <option value="1.3">D+</option>
+                    <option value="1.0">D</option>
+                    <option value="0.0">F</option>
+                </select>
+                <input type="number" class="tool-input credits" value="3" min="0">
+                <div class="remove-row"><i class="fas fa-trash"></i></div>
+            `;
+            div.querySelector('.remove-row').onclick = () => div.remove();
+            container.appendChild(div);
+        };
+
+        document.getElementById('calcBtn').onclick = () => {
+            const grades = document.querySelectorAll('.grade');
+            const credits = document.querySelectorAll('.credits');
+            
+            let totalPoints = 0;
+            let totalCredits = 0;
+
+            for (let i = 0; i < grades.length; i++) {
+                const g = parseFloat(grades[i].value);
+                const c = parseFloat(credits[i].value);
+                if (c > 0) {
+                    totalPoints += g * c;
+                    totalCredits += c;
+                }
+            }
+
+            if (totalCredits > 0) {
+                const gpa = totalPoints / totalCredits;
+                document.getElementById('finalTotal').textContent = gpa.toFixed(2);
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

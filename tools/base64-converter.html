@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Encoder & Decoder | ToolBox Pro</title>
+    <meta name="description" content="Encode any text to Base64 or decode Base64 strings back to plain text. Free online tool for developers and data management.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Base64 Encoder & Decoder</h1>
+                            <p>Translate text into Base64 format and back again instantly.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text / Base64</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Enter text to encode or Base64 to decode..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="encode-btn" class="btn btn-primary">Encode to Base64</button>
+                            <button id="decode-btn" class="btn btn-primary">Decode from Base64</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+
+        document.getElementById('encode-btn').addEventListener('click', () => {
+            try {
+                output.textContent = btoa(input.value);
+            } catch (e) {
+                alert('Incompatible characters for standard Base64 encoding.');
+            }
+        });
+
+        document.getElementById('decode-btn').addEventListener('click', () => {
+            try {
+                output.textContent = atob(input.value);
+            } catch (e) {
+                alert('Invalid Base64 string.');
+            }
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

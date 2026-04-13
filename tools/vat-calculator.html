@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global VAT Calculator Online | ToolBox Pro</title>
+    <meta name="description" content="Calculate Value Added Tax (VAT) for any country instantly. Detailed breakdown for inclusive and exclusive amounts. Perfect for business and travel. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>VAT Calculator</h1>
+                            <p>Calculate the VAT amount for any primary price or inclusive total.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Price ($/€/£)</label>
+                                <input type="number" id="amt" class="tool-input" value="100">
+                            </div>
+                            <div class="input-group">
+                                <label>VAT Rate (%)</label>
+                                <input type="number" id="rate" class="tool-input" value="20">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="add-vat" class="btn btn-primary">Add VAT (Exclusive)</button>
+                            <button id="rem-vat" class="btn btn-primary">Remove VAT (Inclusive)</button>
+                        </div>
+                        <div id="results" style="display: none; margin-top: 2rem; background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span>Net Price:</span>
+                                <span id="res-net"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span>VAT Amount:</span>
+                                <span id="res-vat"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; border-top: 1px dashed var(--border); padding-top: 1rem;">
+                                <span>Gross Price:</span>
+                                <span id="res-gross" style="color: var(--primary);"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('add-vat').onclick = () => calc(true);
+        document.getElementById('rem-vat').onclick = () => calc(false);
+
+        function calc(add) {
+            const amt = parseFloat(document.getElementById('amt').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            
+            let vat, gross, net;
+            if (add) {
+                net = amt;
+                vat = (amt * rate) / 100;
+                gross = amt + vat;
+            } else {
+                gross = amt;
+                net = (amt * 100) / (100 + rate);
+                vat = gross - net;
+            }
+
+            document.getElementById('res-net').textContent = net.toFixed(2);
+            document.getElementById('res-vat').textContent = vat.toFixed(2);
+            document.getElementById('res-gross').textContent = gross.toFixed(2);
+            document.getElementById('results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

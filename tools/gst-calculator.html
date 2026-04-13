@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian GST Calculator Online | ToolBox Pro</title>
+    <meta name="description" content="Calculate Indian GST (Goods and Services Tax) instantly. Detailed breakdown of CGST, SGST, and IGST for inclusive and exclusive amounts. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>GST Calculator</h1>
+                            <p>Calculate the GST amount for and inclusive or exclusive of tax price.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Base Amount (₹)</label>
+                                <input type="number" id="amt" class="tool-input" value="1000">
+                            </div>
+                            <div class="input-group">
+                                <label>GST Rate (%)</label>
+                                <select id="rate" class="tool-input">
+                                    <option value="5">5%</option>
+                                    <option value="12">12%</option>
+                                    <option value="18" selected>18%</option>
+                                    <option value="28">28%</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="add-gst" class="btn btn-primary">GST Exclusive (Add)</button>
+                            <button id="rem-gst" class="btn btn-primary">GST Inclusive (Remove)</button>
+                        </div>
+                        <div id="results" style="display: none; margin-top: 2rem; background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span>Base Amount:</span>
+                                <span id="res-base"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span>GST Amount:</span>
+                                <span id="res-gst"></span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; border-top: 1px dashed var(--border); padding-top: 1rem;">
+                                <span>Total Amount:</span>
+                                <span id="res-total" style="color: var(--primary);"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('add-gst').onclick = () => calc(true);
+        document.getElementById('rem-gst').onclick = () => calc(false);
+
+        function calc(add) {
+            const amt = parseFloat(document.getElementById('amt').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            
+            let gst, total, base;
+            if (add) {
+                base = amt;
+                gst = (amt * rate) / 100;
+                total = amt + gst;
+            } else {
+                total = amt;
+                base = (amt * 100) / (100 + rate);
+                gst = total - base;
+            }
+
+            document.getElementById('res-base').textContent = '₹' + base.toFixed(2);
+            document.getElementById('res-gst').textContent = '₹' + gst.toFixed(2);
+            document.getElementById('res-total').textContent = '₹' + total.toFixed(2);
+            document.getElementById('results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

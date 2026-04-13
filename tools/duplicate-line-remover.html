@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate Line Remover - Pro Data Cleanup | ToolBox Pro</title>
+    <meta name="description" content="Instantly remove duplicate lines from your text or data sets. Professional tool for list cleanup and data deduplication. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Duplicate Line Remover</h1>
+                            <p>Clean your lists instantly by removing recurring lines. Perfect for log entries, email lists, and large data sets.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input List</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="Line 1&#10;Line 2&#10;Line 1"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="cleanBtn" class="btn btn-primary" style="width: 100%;">Remove Duplicates</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Cleaned Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none;"></textarea>
+                            </div>
+                            <p id="stats" style="margin-top: 0.8rem; font-size: 0.9rem; color: var(--text-muted);"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('cleanBtn').onclick = () => {
+            const input = document.getElementById('inputText').value;
+            if (!input.trim()) return;
+
+            const lines = input.split(/\r?\n/);
+            const originalCount = lines.length;
+            const uniqueLines = [...new Set(lines.map(l => l.trim()).filter(l => l !== ""))];
+            const resultCount = uniqueLines.length;
+
+            document.getElementById('outputText').value = uniqueLines.join('\n');
+            document.getElementById('stats').textContent = `Removed ${originalCount - resultCount} duplicate(s). ${resultCount} unique lines remaining.`;
+            document.getElementById('results').style.display = 'block';
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

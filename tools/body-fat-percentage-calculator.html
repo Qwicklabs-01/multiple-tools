@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Fat Percentage (BFP) Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate your Body Fat Percentage (BFP) using the accurate U.S. Navy Method. Free online fitness tool for tracking your health and body composition.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>BFP Calculator</h1>
+                            <p>Estimate your Body Fat Percentage using the U.S. Navy clinical circumfrence method.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Gender</label>
+                                <select id="gender" class="tool-input">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Height (cm)</label>
+                                <input type="number" id="height" class="tool-input" value="175">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Waist (cm)</label>
+                                <input type="number" id="waist" class="tool-input" value="80">
+                            </div>
+                            <div class="input-group">
+                                <label>Neck (cm)</label>
+                                <input type="number" id="neck" class="tool-input" value="38">
+                            </div>
+                        </div>
+                        <div id="hipGroup" class="input-group" style="display: none;">
+                            <label>Hip (cm)</label>
+                            <input type="number" id="hip" class="tool-input" value="95">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate BFP</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md); border: 2px solid var(--primary);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Estimated Body Fat Percentage</p>
+                                <h2 id="finalTotal" style="font-size: 3rem; color: var(--primary); font-weight: 800;">0.00%</h2>
+                            </div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">Disclaimer: These results are for informational purposes only. Consult a medical professional for clinical decisions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const genderSelect = document.getElementById('gender');
+        const hipGroup = document.getElementById('hipGroup');
+
+        genderSelect.onchange = () => {
+            hipGroup.style.display = genderSelect.value === 'female' ? 'block' : 'none';
+        };
+
+        document.getElementById('calcBtn').onclick = function() {
+            const gender = genderSelect.value;
+            const h = parseFloat(document.getElementById('height').value);
+            const w = parseFloat(document.getElementById('waist').value);
+            const n = parseFloat(document.getElementById('neck').value);
+            const hip = parseFloat(document.getElementById('hip').value);
+
+            if (h > 0 && w > 0 && n > 0) {
+                let bfp;
+                if (gender === 'male') {
+                    // 495 / (1.0324 - 0.19077 * log10(waist - neck) + 0.15456 * log10(height)) - 450
+                    bfp = 495 / (1.0324 - 0.19077 * Math.log10(w - n) + 0.15456 * Math.log10(h)) - 450;
+                } else {
+                    // 495 / (1.29579 - 0.35004 * log10(waist + hip - neck) + 0.22100 * log10(height)) - 450
+                    bfp = 495 / (1.29579 - 0.35004 * Math.log10(w + hip - n) + 0.22100 * Math.log10(h)) - 450;
+                }
+
+                document.getElementById('finalTotal').textContent = bfp.toFixed(2) + '%';
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

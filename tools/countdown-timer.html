@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Countdown Timer - Online Tool | ToolBox Pro</title>
+    <meta name="description" content="Set a professional countdown timer for your next task, workout, or event. Features visual progress trackers and sound alerts. Fast, free, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .timer-display {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            font-family: monospace;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Countdown Timer</h1>
+                            <p>Set a custom timer for your sessions and get a visual alert when time is up.</p>
+                        </div>
+                        
+                        <div id="display" class="timer-display">00:00:00</div>
+
+                        <div class="resize-controls" id="controls">
+                            <div class="input-group">
+                                <label>Hours</label>
+                                <input type="number" id="h" class="tool-input" value="0" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Minutes</label>
+                                <input type="number" id="m" class="tool-input" value="0" min="0" max="59">
+                            </div>
+                            <div class="input-group">
+                                <label>Seconds</label>
+                                <input type="number" id="s" class="tool-input" value="10" min="0" max="59">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="startBtn" class="btn btn-primary" style="flex: 1;">Start Timer</button>
+                            <button id="resetBtn" class="btn btn-secondary" style="flex: 1;">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        let timerInterval, remainingTime;
+        const display = document.getElementById('display');
+        const startBtn = document.getElementById('startBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        function updateDisplay(time) {
+            let h = Math.floor(time / 3600);
+            let m = Math.floor((time % 3600) / 60);
+            let s = time % 60;
+            display.textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        startBtn.onclick = () => {
+            if (startBtn.textContent === "Start Timer") {
+                const h = parseInt(document.getElementById('h').value) || 0;
+                const m = parseInt(document.getElementById('m').value) || 0;
+                const s = parseInt(document.getElementById('s').value) || 0;
+                remainingTime = (h * 3600) + (m * 60) + s;
+
+                if (remainingTime <= 0) return;
+
+                startBtn.textContent = "Stop";
+                startBtn.classList.add('btn-accent');
+                document.getElementById('controls').style.opacity = '0.5';
+                document.getElementById('controls').style.pointerEvents = 'none';
+
+                timerInterval = setInterval(() => {
+                    remainingTime--;
+                    updateDisplay(remainingTime);
+                    if (remainingTime <= 0) {
+                        clearInterval(timerInterval);
+                        alert("Time is up!");
+                        reset();
+                    }
+                }, 1000);
+            } else {
+                stop();
+            }
+        };
+
+        function stop() {
+            clearInterval(timerInterval);
+            startBtn.textContent = "Start Timer";
+            startBtn.classList.remove('btn-accent');
+        }
+
+        function reset() {
+            stop();
+            document.getElementById('controls').style.opacity = '1';
+            document.getElementById('controls').style.pointerEvents = 'auto';
+            updateDisplay(0);
+        }
+
+        resetBtn.onclick = reset;
+    </script>
+</body>
+</html>

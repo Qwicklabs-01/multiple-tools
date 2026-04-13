@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Post Resizer - Multi-Platform Tool | ToolBox Pro</title>
+    <meta name="description" content="Resize your images perfectly for Instagram, Twitter, and LinkedIn instantly. Professional tool with platform-specific presets. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        .preset-card {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .preset-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+        .preset-card.active { border-color: var(--primary); background: #eff6ff; }
+        .preset-card i { font-size: 1.5rem; margin-bottom: 0.8rem; color: var(--primary); }
+        #resCanvas { max-width: 100%; height: auto; display: none; margin-top: 2rem; border-radius: 8px; box-shadow: var(--shadow-lg); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Social Media Resizer</h1>
+                            <p>Instantly adapt your images for all major social networks. Choose a platform preset to ensure your content looks perfect everywhere.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div id="presets" class="preset-grid">
+                            <div class="preset-card" data-w="1080" data-h="1080"><i class="fab fa-instagram"></i><div>IG Post<br>(1:1)</div></div>
+                            <div class="preset-card" data-w="1080" data-h="1350"><i class="fab fa-instagram"></i><div>IG Portrait<br>(4:5)</div></div>
+                            <div class="preset-card" data-w="1080" data-h="1920"><i class="fab fa-instagram"></i><div>IG Story<br>(9:16)</div></div>
+                            <div class="preset-card" data-w="1200" data-h="675"><i class="fab fa-twitter"></i><div>Twitter<br>(16:9)</div></div>
+                            <div class="preset-card" data-w="1200" data-h="627"><i class="fab fa-linkedin"></i><div>LinkedIn<br>(1.91:1)</div></div>
+                        </div>
+
+                        <canvas id="resCanvas"></canvas>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Optimized Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let currentImg = null;
+        let selectedDim = { w: 1080, h: 1080 };
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    currentImg = new Image();
+                    currentImg.onload = render;
+                    currentImg.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        document.querySelectorAll('.preset-card').forEach(card => {
+            card.onclick = () => {
+                document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                selectedDim.w = parseInt(card.dataset.w);
+                selectedDim.h = parseInt(card.dataset.h);
+                render();
+            };
+        });
+
+        function render() {
+            if (!currentImg) return;
+            canvas.width = selectedDim.w;
+            canvas.height = selectedDim.h;
+            
+            // Cover logic
+            const imgRatio = currentImg.width / currentImg.height;
+            const targetRatio = canvas.width / canvas.height;
+            let drawW, drawH, drawX, drawY;
+
+            if (imgRatio > targetRatio) {
+                drawH = canvas.height;
+                drawW = canvas.height * imgRatio;
+                drawX = (canvas.width - drawW) / 2;
+                drawY = 0;
+            } else {
+                drawW = canvas.width;
+                drawH = canvas.width / imgRatio;
+                drawX = 0;
+                drawY = (canvas.height - drawH) / 2;
+            }
+
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(currentImg, drawX, drawY, drawW, drawH);
+            
+            canvas.style.display = 'block';
+            downloadBtn.disabled = false;
+        }
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = `social-post-${selectedDim.w}x${selectedDim.h}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

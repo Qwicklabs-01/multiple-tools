@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Comparison Suite - Side-by-Side Review | ToolBox Pro</title>
+    <meta name="description" content="Compare two PDF documents side-by-side to identify changes and variations instantly. Professional version control for PDF files. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; } }
+        
+        .viewer-pane {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            height: 600px;
+            overflow: auto;
+            position: relative;
+        }
+        canvas { max-width: 100%; box-shadow: var(--shadow-sm); margin: 0 auto; display: block; background: white; }
+        .pane-label { font-weight: 800; font-size: 0.8rem; color: var(--primary); margin-bottom: 10px; display: block; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Comparison Suite</h1>
+                            <p>Visually audit changes between two versions of a document. Professional side-by-side view with synchronized rendering to help you identify differences in text, layout, and images.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Version A (Old)</label>
+                                <input type="file" id="pdfA" class="tool-input" accept=".pdf">
+                            </div>
+                            <div class="input-group">
+                                <label>Version B (New)</label>
+                                <input type="file" id="pdfB" class="tool-input" accept=".pdf">
+                            </div>
+                        </div>
+
+                        <div class="compare-grid">
+                            <div class="pane">
+                                <span class="pane-label">DOCUMENT A</span>
+                                <div class="viewer-pane" id="containerA"><canvas id="canvasA"></canvas></div>
+                            </div>
+                            <div class="pane">
+                                <span class="pane-label">DOCUMENT B</span>
+                                <div class="viewer-pane" id="containerB"><canvas id="canvasB"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        async function render(inputEl, canvasId) {
+            const file = inputEl.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                const pdf = await pdfjsLib.getDocument(new Uint8Array(e.target.result)).promise;
+                const page = await pdf.getPage(1);
+                const viewport = page.getViewport({ scale: 1.2 });
+                const canvas = document.getElementById(canvasId);
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        document.getElementById('pdfA').onchange = () => render(document.getElementById('pdfA'), 'canvasA');
+        document.getElementById('pdfB').onchange = () => render(document.getElementById('pdfB'), 'canvasB');
+
+        // Sync scrolling
+        const cA = document.getElementById('containerA');
+        const cB = document.getElementById('containerB');
+        cA.onscroll = () => cB.scrollTop = cA.scrollTop;
+        cB.onscroll = () => cA.scrollTop = cB.scrollTop;
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Signature Date Stamper | ToolBox Pro</title>
+    <meta name="description" content="Generate a professional electronic signature stamp with name, date, and time instantly. Perfect for document verification. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .stamp-preview {
+            background: #fff;
+            padding: 3rem;
+            border-radius: var(--radius-md);
+            border: 2px solid #ef4444; /* Traditional stamp red */
+            display: inline-block;
+            text-align: left;
+            margin-top: 2rem;
+            font-family: 'Courier New', Courier, monospace;
+            color: #ef4444;
+            transform: rotate(-2deg);
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+        .stamp-header { font-weight: 800; border-bottom: 2px solid #ef4444; margin-bottom: 0.5rem; padding-bottom: 0.2rem; text-transform: uppercase; }
+        .stamp-data { font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Signature Date Stamper</h1>
+                            <p>Generate a professional-looking "Electronically Signed" certification stamp image to attach to your digital documents.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Signer Name</label>
+                                <input type="text" id="signer" class="tool-input" value="Alex Morgan">
+                            </div>
+                            <div class="input-group">
+                                <label>Stamp Color</label>
+                                <input type="color" id="stampColor" class="tool-input" value="#ef4444" style="padding: 2px;">
+                            </div>
+                        </div>
+
+                        <div style="text-align: center;">
+                            <div id="stamp" class="stamp-preview">
+                                <div class="stamp-header" id="sHeader">Electronically Signed</div>
+                                <div class="stamp-data">
+                                    <div id="sName">Alex Morgan</div>
+                                    <div id="sDate">2024-10-24 14:30:11 UTC</div>
+                                    <div id="sId">ID: SIG-8293-XP</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;">Download Stamp as PNG</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const signer = document.getElementById('signer');
+        const colorInput = document.getElementById('stampColor');
+        const sName = document.getElementById('sName');
+        const stamp = document.getElementById('stamp');
+        const sDate = document.getElementById('sDate');
+
+        // Update default date
+        sDate.textContent = new Date().toISOString().replace('T', ' ').split('.')[0] + ' UTC';
+
+        signer.oninput = () => {
+            sName.textContent = signer.value || "Alex Morgan";
+        };
+
+        colorInput.oninput = () => {
+            const color = colorInput.value;
+            stamp.style.borderColor = color;
+            stamp.style.color = color;
+            document.getElementById('sHeader').style.borderColor = color;
+        };
+
+        document.getElementById('downloadBtn').onclick = () => {
+            html2canvas(stamp, { backgroundColor: null }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `signature-stamp-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        };
+    </script>
+</body>
+</html>

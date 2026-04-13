@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Optimizer - Reduce File Size | ToolBox Pro</title>
+    <meta name="description" content="Optimize and compress your PDF files instantly. Reduce document size for easier email sharing and faster web loading. Professional, free, and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Optimizer</h1>
+                            <p>Shrink your documents for easier distribution. This tool cleans up unneeded objects and metadata from your PDF, reducing its footprint without compromising essential readability.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF to Optimize</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div id="stats" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); display: none;">
+                            Original Size: <span id="origSize"></span> | Optimized: <span id="newSize"></span>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="optBtn" class="btn btn-primary" style="width: 100%;" disabled>Optimize & Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const optBtn = document.getElementById('optBtn');
+        const stats = document.getElementById('stats');
+        let pdfBytes = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    document.getElementById('origSize').textContent = formatSize(pdfBytes.length);
+                    optBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+
+        optBtn.onclick = async () => {
+            optBtn.textContent = 'Optimizing...';
+            optBtn.disabled = true;
+
+            try {
+                // Re-parsing and saving with copyPages strips many unreferenced objects
+                const pdf = await PDFLib.PDFDocument.load(pdfBytes);
+                const newPdf = await PDFLib.PDFDocument.create();
+                const copiedPages = await newPdf.copyPages(pdf, pdf.getPageIndices());
+                copiedPages.forEach(p => newPdf.addPage(p));
+                
+                const result = await newPdf.save();
+                
+                document.getElementById('newSize').textContent = formatSize(result.length);
+                stats.style.display = 'block';
+
+                const blob = new Blob([result], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.download = "optimized_document.pdf";
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                alert("Optimization failed: " + err.message);
+            } finally {
+                optBtn.textContent = 'Optimize & Download';
+                optBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

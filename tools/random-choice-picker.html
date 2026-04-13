@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Choice Picker | ToolBox Pro</title>
+    <meta name="description" content="Can't decide? Let our random choice picker make the decision for you. Simple, fair, and fast tool for any choice.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Choice Picker</h1>
+                            <p>Enter your choices and let the tool pick one for you randomly.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Choices (one per line)</label>
+                            <textarea id="choices" class="tool-textarea" placeholder="Option 1&#10;Option 2&#10;Option 3"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="pick-btn" class="btn btn-primary" style="width: 100%;">Pick One!</button>
+                        </div>
+                        <div id="result-box" style="display: none; margin-top: 2rem; padding: 2.5rem; background: var(--bg-main); border-radius: var(--radius-md); text-align: center;">
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">Result:</p>
+                            <h2 id="result" style="font-size: 2.5rem; color: var(--primary);"></h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const btn = document.getElementById('pick-btn');
+        const input = document.getElementById('choices');
+        const resultBox = document.getElementById('result-box');
+        const resultText = document.getElementById('result');
+
+        btn.addEventListener('click', () => {
+            const lines = input.value.split('\n').filter(line => line.trim() !== '');
+            if (lines.length > 0) {
+                const choice = lines[Math.floor(Math.random() * lines.length)];
+                resultText.textContent = choice;
+                resultBox.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

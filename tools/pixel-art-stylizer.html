@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art Stylizer - Retro Image Editor | ToolBox Pro</title>
+    <meta name="description" content="Convert your photos into nostalgic pixel art instantly. Professional style converter with adjustable pixel size and color depth. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 250px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+        #resCanvas { max-width: 100%; height: auto; image-rendering: pixelated; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Pixel Art Stylizer</h1>
+                            <p>Transform your digital photos into retro pixel art by downsampling the resolution and simplifying the color palette.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Pixel Size</label>
+                                <input type="range" id="pixelSize" min="2" max="50" value="10" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Pixel Art</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const pSize = document.getElementById('pixelSize');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let currentImg = null;
+
+        function render() {
+            if (!currentImg) return;
+            
+            const size = parseInt(pSize.value);
+            const w = currentImg.width;
+            const h = currentImg.height;
+            
+            canvas.width = w;
+            canvas.height = h;
+
+            // Draw small then scale up to create pixelated effect
+            const smallW = Math.ceil(w / size);
+            const smallH = Math.ceil(h / size);
+            
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = smallW;
+            tempCanvas.height = smallH;
+            
+            tempCtx.drawImage(currentImg, 0, 0, smallW, smallH);
+            
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(tempCanvas, 0, 0, smallW, smallH, 0, 0, w, h);
+            
+            downloadBtn.disabled = false;
+        }
+
+        input.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentImg = new Image();
+                currentImg.onload = render;
+                currentImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        pSize.oninput = render;
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'pixel-art.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

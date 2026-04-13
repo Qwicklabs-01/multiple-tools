@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiled Text Watermarker - Mass Protection Tool | ToolBox Pro</title>
+    <meta name="description" content="Protect your images by tiling text watermarks across the entire surface instantly. Professional tool for photographers and creators. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 250px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+        #resCanvas { max-width: 100%; height: auto; }
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Tiled Text Watermarker</h1>
+                            <p>Protect your visual assets by repeating a watermark string in a tiled grid pattern over your entire image.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Watermark Text</label>
+                            <input type="text" id="watermark" class="tool-input" value="© COPYRIGHT">
+                        </div>
+
+                        <div class="controls-grid">
+                            <div class="input-group">
+                                <label>Font Size (%)</label>
+                                <input type="range" id="fontSize" min="1" max="100" value="5" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Rotation (deg)</label>
+                                <input type="number" id="rotate" value="-25" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Opacity (%)</label>
+                                <input type="range" id="opacity" min="5" max="100" value="20" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Watermarked Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const imgInput = document.getElementById('imgInput');
+        const watermark = document.getElementById('watermark');
+        const fontSize = document.getElementById('fontSize');
+        const rotate = document.getElementById('rotate');
+        const opacity = document.getElementById('opacity');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let currentImg = null;
+
+        function render() {
+            if (!currentImg) return;
+            canvas.width = currentImg.width;
+            canvas.height = currentImg.height;
+            ctx.drawImage(currentImg, 0, 0);
+
+            const size = (canvas.width / 100) * fontSize.value;
+            ctx.font = `${size}px sans-serif`;
+            ctx.fillStyle = `rgba(255, 255, 255, ${opacity.value / 100})`;
+            ctx.textAlign = 'center';
+
+            const spacingX = size * 5;
+            const spacingY = size * 3;
+            const deg = (rotate.value * Math.PI) / 180;
+
+            for (let y = -spacingY; y < canvas.height + spacingY; y += spacingY) {
+                for (let x = -spacingX; x < canvas.width + spacingX; x += spacingX) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(deg);
+                    ctx.fillText(watermark.value, 0, 0);
+                    ctx.restore();
+                }
+            }
+            downloadBtn.disabled = false;
+        }
+
+        imgInput.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentImg = new Image();
+                currentImg.onload = render;
+                currentImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        [watermark, fontSize, rotate, opacity].forEach(i => i.oninput = render);
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'tiled-watermark.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

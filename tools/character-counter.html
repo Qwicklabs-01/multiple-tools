@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Character Counter | ToolBox Pro</title>
+    <meta name="description" content="Calculate character and word count in real-time. Fast, free, and efficient tool for writers and social media enthusiasts.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Character Counter</h1>
+                            <p>Instantly count characters and words as you type.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Start typing here..."></textarea>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                            <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-sm); text-align: center;">
+                                <h2 id="char-count" style="color: var(--primary);">0</h2>
+                                <label style="font-size: 0.8rem; color: var(--text-muted);">Characters</label>
+                            </div>
+                            <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-sm); text-align: center;">
+                                <h2 id="word-count" style="color: var(--primary);">0</h2>
+                                <label style="font-size: 0.8rem; color: var(--text-muted);">Words</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const charCount = document.getElementById('char-count');
+        const wordCount = document.getElementById('word-count');
+
+        input.addEventListener('input', () => {
+            const text = input.value;
+            charCount.textContent = text.length;
+            wordCount.textContent = text.trim() ? text.trim().split(/\s+/).length : 0;
+        });
+    </script>
+</body>
+</html>

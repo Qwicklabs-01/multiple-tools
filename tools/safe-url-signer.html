@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe URL Signer - API Security Tools | ToolBox Pro</title>
+    <meta name="description" content="Secure your API endpoints by generating signed URLs instantly. Professional developer tool for HMAC-based resource access. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Safe URL Signer</h1>
+                            <p>Generate secure, signed URLs for protected resources and API endpoints using HMAC-SHA256 signature parameters.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Source URL</label>
+                            <input type="text" id="urlInput" class="tool-input" placeholder="https://api.example.com/data">
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Secret Key</label>
+                                <input type="text" id="keyInput" class="tool-input" placeholder="Your API Secret">
+                            </div>
+                            <div class="input-group">
+                                <label>User ID / Action</label>
+                                <input type="text" id="actionInput" class="tool-input" value="download">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="signBtn" class="btn btn-primary" style="width: 100%;">Generate Signed URL</button>
+                        </div>
+                        
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Signed URL Output</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace; height: 100px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        async function signHMAC(key, message) {
+            const encoder = new TextEncoder();
+            const keyData = encoder.encode(key);
+            const msgData = encoder.encode(message);
+            const cryptoKey = await window.crypto.subtle.importKey(
+                "raw", keyData, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+            );
+            const signature = await window.crypto.subtle.sign("HMAC", cryptoKey, msgData);
+            return btoa(String.fromCharCode(...new Uint8Array(signature)))
+                .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); // URL Safe Base64
+        }
+
+        document.getElementById('signBtn').onclick = async () => {
+            const baseUrl = document.getElementById('urlInput').value.trim();
+            const key = document.getElementById('keyInput').value;
+            const action = document.getElementById('actionInput').value;
+
+            if (baseUrl && key) {
+                const timestamp = Math.floor(Date.now() / 1000);
+                const payload = `${baseUrl}|${action}|${timestamp}`;
+                const signature = await signHMAC(key, payload);
+                
+                const separator = baseUrl.includes('?') ? '&' : '?';
+                const signedUrl = `${baseUrl}${separator}action=${action}&ts=${timestamp}&sig=${signature}`;
+                
+                document.getElementById('outputText').value = signedUrl;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

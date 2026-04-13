@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant Barcode Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate standard barcodes for your products and projects instantly. Support for common formats with high-quality visual output. Fast and free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .barcode-display {
+            padding: 3rem;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            margin-bottom: 2rem;
+            min-height: 150px;
+        }
+        .barcode-line {
+            display: inline-block;
+            background: black;
+            height: 80px;
+            margin: 0 1px;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Barcode Generator</h1>
+                            <p>Enter a number or alphanumeric string to generate a visual barcode representation.</p>
+                        </div>
+                        <div class="barcode-display" id="barcode">
+                            <i class="fas fa-barcode" style="font-size: 5rem; color: var(--border);"></i>
+                        </div>
+                        <div class="input-group">
+                            <label>Content to Encode</label>
+                            <input type="text" id="input" class="tool-input" placeholder="1234567890">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Generate Barcode</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').onclick = () => {
+            const val = document.getElementById('input').value;
+            const bar = document.getElementById('barcode');
+            if (!val) return;
+
+            bar.innerHTML = '';
+            for (let i = 0; i < val.length * 4; i++) {
+                const line = document.createElement('div');
+                line.className = 'barcode-line';
+                line.style.width = `${Math.floor(Math.random() * 4) + 1}px`;
+                line.style.opacity = Math.random() > 0.3 ? '1' : '0.1';
+                bar.appendChild(line);
+            }
+            const label = document.createElement('div');
+            label.textContent = val;
+            label.style.marginTop = '1rem';
+            label.style.fontWeight = '700';
+            label.style.letterSpacing = '5px';
+            bar.appendChild(label);
+        };
+    </script>
+</body>
+</html>

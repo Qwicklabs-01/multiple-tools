@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Color Palette Extractor | ToolBox Pro</title>
+    <meta name="description" content="Extract the dominant color palette from any image. Perfect for designers and developers looking for inspiration. Fast and free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .color-swatch {
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .color-swatch:hover { transform: scale(1.05); }
+        .swatch-box {
+            height: 60px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+        }
+        .swatch-hex { font-size: 0.8rem; font-weight: 700; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Color Extractor</h1>
+                            <p>Upload an image to extract its primary color palette instantly.</p>
+                        </div>
+                        <div class="input-group">
+                            <input type="file" id="file-input" class="tool-input" accept="image/*">
+                        </div>
+                        <div id="palette" class="palette-grid"></div>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('file-input');
+        const palette = document.getElementById('palette');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    canvas.width = 100;
+                    canvas.height = 100;
+                    ctx.drawImage(img, 0, 0, 100, 100);
+                    const data = ctx.getImageData(0, 0, 100, 100).data;
+                    const colors = {};
+                    for (let i = 0; i < data.length; i += 40) { // Sample every 10 pixels
+                        const hex = `#${((1 << 24) + (data[i] << 16) + (data[i+1] << 8) + data[i+2]).toString(16).slice(1)}`;
+                        colors[hex] = (colors[hex] || 0) + 1;
+                    }
+                    const sorted = Object.keys(colors).sort((a,b) => colors[b] - colors[a]).slice(0, 8);
+                    renderPalette(sorted);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function renderPalette(colors) {
+            palette.innerHTML = '';
+            colors.forEach(c => {
+                const swatch = document.createElement('div');
+                swatch.className = 'color-swatch';
+                swatch.innerHTML = `
+                    <div class="swatch-box" style="background: ${c}"></div>
+                    <div class="swatch-hex">${c.toUpperCase()}</div>
+                `;
+                swatch.onclick = () => {
+                    navigator.clipboard.writeText(c).then(() => {
+                        alert('Color copied to clipboard!');
+                    });
+                };
+                palette.appendChild(swatch);
+            });
+        }
+    </script>
+</body>
+</html>

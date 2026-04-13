@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Extractor - SEO Content Tool | ToolBox Pro</title>
+    <meta name="description" content="Extract the most frequent keywords from your text for SEO analysis. Free online content optimization tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .keyword-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .keyword-freq {
+            background: rgba(255,255,255,0.2);
+            padding: 1px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Keyword Extractor</h1>
+                            <p>Paste your text below to find the most frequent and relevant keywords for SEO.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Content to Analyze</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="Paste your article or content here..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="extractBtn" class="btn btn-primary" style="width: 100%;">Extract Keywords</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Most Frequent Keywords</label>
+                            <div id="keywordCloud" style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('extractBtn').onclick = function() {
+            const text = document.getElementById('inputText').value;
+            if (!text.trim()) return;
+
+            const words = text.toLowerCase()
+                .replace(/[^\w\s]/g, '')
+                .split(/\s+/)
+                .filter(w => w.length > 3 && !['this', 'that', 'with', 'from', 'your', 'their', 'there', 'what', 'which'].includes(w));
+
+            const freq = {};
+            words.forEach(w => freq[w] = (freq[w] || 0) + 1);
+
+            const sorted = Object.entries(freq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 20);
+
+            const cloud = document.getElementById('keywordCloud');
+            cloud.innerHTML = '';
+            sorted.forEach(([word, count]) => {
+                const tag = document.createElement('span');
+                tag.className = 'keyword-tag';
+                tag.innerHTML = `${word} <span class="keyword-freq">${count}</span>`;
+                cloud.appendChild(tag);
+            });
+
+            document.getElementById('results').style.display = 'block';
+        };
+    </script>
+</body>
+</html>

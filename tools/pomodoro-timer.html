@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Pomodoro Timer - Focus & Productivity | ToolBox Pro</title>
+    <meta name="description" content="Stay focused and productive with our free online Pomodoro timer. Simple, clean, and customizable focus sessions to help you manage your time effectively.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .pomo-container {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+        .time-display {
+            font-size: 6rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 2rem 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Pomodoro Timer</h1>
+                            <p>Boost your productivity by breaking work into 25-minute focus intervals.</p>
+                        </div>
+                        <div class="pomo-container">
+                            <div class="time-display" id="time">25:00</div>
+                            <div class="tool-actions" style="justify-content: center;">
+                                <button id="start-btn" class="btn btn-primary btn-lg">Start Focus</button>
+                                <button id="reset-btn" class="btn">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        let timeLeft = 25 * 60;
+        let timerId = null;
+        const display = document.getElementById('time');
+        const startBtn = document.getElementById('start-btn');
+
+        function updateDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        startBtn.onclick = () => {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+                startBtn.textContent = 'Start Focus';
+                startBtn.className = 'btn btn-primary btn-lg';
+            } else {
+                timerId = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+                    if (timeLeft <= 0) {
+                        clearInterval(timerId);
+                        alert('Focus session complete! Time for a break.');
+                    }
+                }, 1000);
+                startBtn.textContent = 'Pause';
+                startBtn.className = 'btn btn-lg';
+            }
+        };
+
+        document.getElementById('reset-btn').onclick = () => {
+            clearInterval(timerId);
+            timerId = null;
+            timeLeft = 25 * 60;
+            updateDisplay();
+            startBtn.textContent = 'Start Focus';
+            startBtn.className = 'btn btn-primary btn-lg';
+        };
+    </script>
+</body>
+</html>

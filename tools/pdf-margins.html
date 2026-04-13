@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Margin Adjuster - Print Bleed Controller | ToolBox Pro</title>
+    <meta name="description" content="Add or adjust margins on your PDF documents instantly. Professional tool for preparing files for print and binding. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Margin Adjuster</h1>
+                            <p>Fine-tune the layout of your documents. Add white space around your PDF content to allow for binding, hole punching, or better print alignment.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Margin Size (pts)</label>
+                                <input type="number" id="margin" class="tool-input" value="40">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="applyBtn" class="btn btn-primary" style="width: 100%;" disabled>Adjust Margins & Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const applyBtn = document.getElementById('applyBtn');
+        const marginInput = document.getElementById('margin');
+        let pdfBytes = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    applyBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        applyBtn.onclick = async () => {
+            const m = parseInt(marginInput.value) || 0;
+            applyBtn.textContent = 'Adjusting...';
+            applyBtn.disabled = true;
+
+            try {
+                const pdf = await PDFLib.PDFDocument.load(pdfBytes);
+                const newPdf = await PDFLib.PDFDocument.create();
+                const pages = await newPdf.copyPages(pdf, pdf.getPageIndices());
+
+                pages.forEach(page => {
+                    const { width, height } = page.getSize();
+                    const newPage = newPdf.addPage([width + m*2, height + m*2]);
+                    newPage.drawPage(page, {
+                        x: m,
+                        y: m,
+                        width: width,
+                        height: height,
+                    });
+                });
+
+                const result = await newPdf.save();
+                const blob = new Blob([result], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.download = "margined_document.pdf";
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                alert("Margin adjustment failed: " + err.message);
+            } finally {
+                applyBtn.textContent = 'Adjust Margins & Download PDF';
+                applyBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

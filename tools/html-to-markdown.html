@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML to Markdown Converter - Developer Tool | ToolBox Pro</title>
+    <meta name="description" content="Convert your raw HTML code into clean Markdown syntax instantly. Professional tool for content migration and developers. Free and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>HTML to Markdown</h1>
+                            <p>Translate HTML tags back into clean, readable Markdown syntax for documentation and blog platforms.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>HTML Input</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="<h1>Heading</h1>&#10;<strong>Bold</strong>"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to Markdown</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Markdown Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('convertBtn').onclick = () => {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) return;
+            
+            let md = input
+                .replace(/<h1>(.*?)<\/h1>/gi, '# $1')
+                .replace(/<h2>(.*?)<\/h2>/gi, '## $1')
+                .replace(/<h3>(.*?)<\/h3>/gi, '### $1')
+                .replace(/<strong>(.*?)<\/strong>/gi, '**$1**')
+                .replace(/<b>(.*?)<\/b>/gi, '**$1**')
+                .replace(/<em>(.*?)<\/em>/gi, '*$1*')
+                .replace(/<i>(.*?)<\/i>/gi, '*$1*')
+                .replace(/<a href="(.*?)">(.*?)<\/a>/gi, '[$2]($1)')
+                .replace(/<br>/gi, '\n')
+                .replace(/<p>(.*?)<\/p>/gi, '$1\n\n');
+                
+            document.getElementById('outputText').value = md.trim();
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Loan Calculator with Amortization | ToolBox Pro</title>
+    <meta name="description" content="Calculate your loan payments and see a full amortization schedule. Perfect for mortgages, car loans, and personal financing. Detailed monthly breakdown.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .amortization-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+        .amortization-table th, .amortization-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+        .amortization-table th { background: var(--bg-main); font-weight: 700; }
+        .summary-banner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--bg-main);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Advanced Loan Calculator</h1>
+                            <p>Calculate total interest and view your monthly payoff schedule.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Loan Amount ($)</label>
+                                <input type="number" id="amt" class="tool-input" value="250000">
+                            </div>
+                            <div class="input-group">
+                                <label>Interest Rate (%)</label>
+                                <input type="number" id="rate" class="tool-input" value="4.5">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Loan Term (Years)</label>
+                                <input type="number" id="term" class="tool-input" value="30">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calc-btn" class="btn btn-primary" style="width: 100%;">Calculate Schedule</button>
+                        </div>
+                        
+                        <div id="results" style="display: none;">
+                            <div class="summary-banner">
+                                <div>
+                                    <h3 id="monthly-pay" style="color: var(--primary);"></h3>
+                                    <label>Monthly Payment</label>
+                                </div>
+                                <div>
+                                    <h3 id="total-int"></h3>
+                                    <label>Total Interest</label>
+                                </div>
+                            </div>
+                            <table class="amortization-table">
+                                <thead>
+                                    <tr>
+                                        <th>Year</th>
+                                        <th>Interest</th>
+                                        <th>Principal</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calc-btn').addEventListener('click', () => {
+            const p = parseFloat(document.getElementById('amt').value);
+            const r = parseFloat(document.getElementById('rate').value) / 100 / 12;
+            const n = parseFloat(document.getElementById('term').value) * 12;
+
+            if (p > 0 && r > 0 && n > 0) {
+                const x = Math.pow(1 + r, n);
+                const monthly = (p * x * r) / (x - 1);
+                
+                document.getElementById('monthly-pay').textContent = '$' + monthly.toFixed(2);
+                document.getElementById('results').style.display = 'block';
+
+                let balance = p;
+                let totalInt = 0;
+                const tbody = document.getElementById('table-body');
+                tbody.innerHTML = '';
+
+                for (let i = 1; i <= n; i++) {
+                    const interest = balance * r;
+                    const principal = monthly - interest;
+                    balance -= principal;
+                    totalInt += interest;
+
+                    if (i % 12 === 0) {
+                        const row = `<tr>
+                            <td>${i/12}</td>
+                            <td>$${interest.toFixed(2)}</td>
+                            <td>$${principal.toFixed(2)}</td>
+                            <td>$${Math.max(0, balance).toFixed(2)}</td>
+                        </tr>`;
+                        tbody.innerHTML += row;
+                    }
+                }
+                document.getElementById('total-int').textContent = '$' + totalInt.toFixed(2);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual CSS Box Shadow Generator | ToolBox Pro</title>
+    <meta name="description" content="Design beautiful CSS box shadows visually. Real-time preview and instant CSS code generation for web designers and developers. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .shadow-preview-box {
+            width: 200px;
+            height: 200px;
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            margin: 4rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: box-shadow 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Box Shadow Generator</h1>
+                            <p>Design complex shadows visually and get the CSS code instantly.</p>
+                        </div>
+                        <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <div class="shadow-preview-box" id="preview-box">Preview Box</div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>X Offset (px)</label>
+                                <input type="range" id="x" min="-50" max="50" value="10">
+                            </div>
+                            <div class="input-group">
+                                <label>Y Offset (px)</label>
+                                <input type="range" id="y" min="-50" max="50" value="10">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Blur Radius (px)</label>
+                                <input type="range" id="blur" min="0" max="100" value="20">
+                            </div>
+                            <div class="input-group">
+                                <label>Spread Radius (px)</label>
+                                <input type="range" id="spread" min="-50" max="50" value="0">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Shadow Color</label>
+                            <input type="color" id="color" class="tool-input" value="#000000" style="height: 50px;">
+                        </div>
+                        <div class="output-group">
+                            <label>CSS Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="css-out">box-shadow: 10px 10px 20px 0px #000000;</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const box = document.getElementById('preview-box');
+        const x = document.getElementById('x');
+        const y = document.getElementById('y');
+        const blur = document.getElementById('blur');
+        const spread = document.getElementById('spread');
+        const color = document.getElementById('color');
+        const out = document.getElementById('css-out');
+
+        function update() {
+            const shadow = `${x.value}px ${y.value}px ${blur.value}px ${spread.value}px ${color.value}`;
+            box.style.boxShadow = shadow;
+            out.textContent = `box-shadow: ${shadow};`;
+        }
+
+        [x, y, blur, spread, color].forEach(el => el.oninput = update);
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(out.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+        update();
+    </script>
+</body>
+</html>

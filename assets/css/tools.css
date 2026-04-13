@@ -1,0 +1,157 @@
+/* Tool Specific Styles */
+
+.tool-container {
+    padding: 4rem 0;
+}
+
+.tool-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px; /* Main tool + Sidebar for AdSense/Related */
+    gap: 3rem;
+}
+
+.tool-main-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.tool-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.tool-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+.tool-header p {
+    color: var(--text-muted);
+}
+
+/* Tool Components */
+.input-group {
+    margin-bottom: 2rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.tool-input, .tool-textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.tool-textarea {
+    min-height: 200px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.tool-input:focus, .tool-textarea:focus {
+    border-color: var(--primary);
+}
+
+.tool-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.output-group {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--border);
+}
+
+.output-container {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 1.5rem;
+    border-radius: var(--radius-sm);
+    position: relative;
+    overflow-x: auto;
+}
+
+.output-container code {
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Sidebar AdSense Placeholder */
+.tool-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.ad-placeholder {
+    background: var(--bg-card);
+    border: 1px dashed var(--text-muted);
+    border-radius: var(--radius-md);
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* SEO Content Area */
+.tool-seo-content {
+    margin-top: 4rem;
+    padding-top: 4rem;
+    border-top: 1px solid var(--border);
+}
+
+.tool-seo-content h2 {
+    margin-bottom: 1.5rem;
+}
+
+.tool-seo-content p {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 992px) {
+    .tool-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .ad-placeholder {
+        height: 250px;
+    }
+}

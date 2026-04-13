@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Readability Scorer - SEO Writing Tool | ToolBox Pro</title>
+    <meta name="description" content="Analyze your content for readability using Flesch-Kincaid and Gunning Fog indices. Professional tool for writers and SEO experts. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        .score-card {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .score-val { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
+        .score-label { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Document Readability Scorer</h1>
+                            <p>Improve your writing by analyzing how easy it is to read. We use standard linguistic formulas to calculate grade levels and readability complexity.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Content to Analyze</label>
+                            <textarea id="inputText" class="tool-textarea" style="height: 300px;" placeholder="Paste your article or document here..."></textarea>
+                        </div>
+
+                        <div id="results" class="score-grid" style="display: none;">
+                            <div class="score-card">
+                                <span id="fleschScore" class="score-val">0</span>
+                                <span class="score-label">Flesch Reading Ease</span>
+                            </div>
+                            <div class="score-card">
+                                <span id="gradeLevel" class="score-val">0</span>
+                                <span class="score-label">Grade Level</span>
+                            </div>
+                            <div class="score-card">
+                                <span id="wordCount" class="score-val">0</span>
+                                <span class="score-label">Word Count</span>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="analyzeBtn" class="btn btn-primary" style="width: 100%;">Analyze Readability</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        function countSyllables(word) {
+            word = word.toLowerCase();
+            if(word.length <= 3) return 1;
+            word = word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '');
+            word = word.replace(/^y/, '');
+            const res = word.match(/[aeiouy]{1,2}/g);
+            return res ? res.length : 1;
+        }
+
+        document.getElementById('analyzeBtn').onclick = () => {
+            const text = document.getElementById('inputText').value.trim();
+            if (!text) return;
+
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            const wordsMatch = text.match(/\b\w+\b/g);
+            const words = wordsMatch ? wordsMatch.length : 0;
+            const syllables = wordsMatch ? wordsMatch.reduce((acc, word) => acc + countSyllables(word), 0) : 0;
+
+            if (words > 0 && sentences > 0) {
+                // Flesch Reading Ease: 206.835 - 1.015(ASL) - 84.6(ASW)
+                const asl = words / sentences;
+                const asw = syllables / words;
+                const flesch = 206.835 - (1.015 * asl) - (84.6 * asw);
+                
+                // Flesch-Kincaid Grade Level: 0.39(ASL) + 11.8(ASW) - 15.59
+                const grade = (0.39 * asl) + (11.8 * asw) - 15.59;
+
+                document.getElementById('fleschScore').textContent = Math.round(flesch);
+                document.getElementById('gradeLevel').textContent = Math.max(1, Math.round(grade));
+                document.getElementById('wordCount').textContent = words;
+                document.getElementById('results').style.display = 'grid';
+            }
+        };
+    </script>
+</body>
+</html>

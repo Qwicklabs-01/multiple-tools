@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Sharpness Pro - Edge Enhancement | ToolBox Pro</title>
+    <meta name="description" content="Enhance image clarity and sharpness instantly. Professional tool for correcting soft focus and improving detail. Free, fast, and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 250px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+        #resCanvas { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Sharpness Pro</h1>
+                            <p>Enhance the details and edges in your photos using professional sharpening filters. Repair slightly blurry images and improve overall clarity.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Sharpen Intensity</label>
+                                <input type="range" id="intensity" min="0" max="100" value="30" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Sharp Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const intensityInput = document.getElementById('intensity');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let currentImg = null;
+
+        function render() {
+            if (!currentImg) return;
+            canvas.width = currentImg.width;
+            canvas.height = currentImg.height;
+            ctx.drawImage(currentImg, 0, 0);
+
+            const amount = intensityInput.value / 100;
+            if (amount > 0) {
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const sharpened = sharpen(imageData, amount);
+                ctx.putImageData(sharpened, 0, 0);
+            }
+            
+            downloadBtn.disabled = false;
+        }
+
+        // Convolution filter for sharpening
+        function sharpen(imageData, amount) {
+            const w = imageData.width;
+            const h = imageData.height;
+            const src = imageData.data;
+            const dst = new Uint8ClampedArray(src.length);
+            
+            // Kernel Matrix (Sharpen)
+            // [ 0, -1,  0]
+            // [-1,  5, -1]
+            // [ 0, -1,  0]
+            // We use a weighted version based on 'amount'
+            const a = -amount;
+            const b = 1 + (4 * amount);
+            const kernel = [
+                0, a, 0,
+                a, b, a,
+                0, a, 0
+            ];
+
+            for (let y = 1; y < h - 1; y++) {
+                for (let x = 1; x < w - 1; x++) {
+                    let r = 0, g = 0, b_val = 0;
+                    for (let ky = -1; ky <= 1; ky++) {
+                        for (let kx = -1; kx <= 1; kx++) {
+                            const srcIdx = ((y + ky) * w + (x + kx)) * 4;
+                            const weight = kernel[(ky + 1) * 3 + (kx + 1)];
+                            r += src[srcIdx] * weight;
+                            g += src[srcIdx + 1] * weight;
+                            b_val += src[srcIdx + 2] * weight;
+                        }
+                    }
+                    const dstIdx = (y * w + x) * 4;
+                    dst[dstIdx] = r;
+                    dst[dstIdx + 1] = g;
+                    dst[dstIdx + 2] = b_val;
+                    dst[dstIdx + 3] = src[dstIdx + 3];
+                }
+            }
+            return new ImageData(dst, w, h);
+        }
+
+        input.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentImg = new Image();
+                currentImg.onload = render;
+                currentImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        intensityInput.oninput = render;
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'sharpened-photo.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

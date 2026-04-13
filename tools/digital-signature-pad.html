@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Signature Pad - Create & Export | ToolBox Pro</title>
+    <meta name="description" content="Draw and export your digital signature instantly. Professional canvas-based tool for electronic signing. Save as PNG or SVG. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .signature-container {
+            background: white;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            touch-action: none; /* Critical for mobile touch */
+            cursor: crosshair;
+        }
+        canvas {
+            width: 100%;
+            height: 300px;
+            display: block;
+        }
+        .canvas-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+        [data-theme="dark"] .signature-container {
+            background: #fff; /* Signatures are usually on white paper */
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Digital Signature Pad</h1>
+                            <p>Draw your signature with your mouse or touch screen. Clean, professional, and ready for electronic documents.</p>
+                        </div>
+                        
+                        <div class="signature-container">
+                            <canvas id="sigCanvas"></canvas>
+                        </div>
+
+                        <div class="canvas-actions">
+                            <button id="clearBtn" class="btn btn-secondary"><i class="fas fa-eraser"></i> Clear</button>
+                            <button id="downloadBtn" class="btn btn-primary"><i class="fas fa-download"></i> Download PNG</button>
+                        </div>
+
+                        <div class="tool-info" style="margin-top: 2rem;">
+                            <h3>How to use:</h3>
+                            <ul style="color: var(--text-muted); font-size: 0.9rem; list-style: disc; padding-left: 1.5rem;">
+                                <li>Use your mouse (desktop) or finger (mobile) to sign.</li>
+                                <li>The output is a high-resolution transparent PNG.</li>
+                                <li>No signature data ever leaves your device.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const canvas = document.getElementById('sigCanvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        // Resize canvas to internal resolution
+        function resize() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * devicePixelRatio;
+            canvas.height = rect.height * devicePixelRatio;
+            ctx.scale(devicePixelRatio, devicePixelRatio);
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#000';
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function start(e) {
+            drawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            e.preventDefault();
+        }
+
+        function move(e) {
+            if (!drawing) return;
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            e.preventDefault();
+        }
+
+        function end() {
+            drawing = false;
+        }
+
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', end);
+
+        canvas.addEventListener('touchstart', start);
+        canvas.addEventListener('touchmove', move);
+        canvas.addEventListener('touchend', end);
+
+        document.getElementById('clearBtn').onclick = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        };
+
+        document.getElementById('downloadBtn').onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'signature.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

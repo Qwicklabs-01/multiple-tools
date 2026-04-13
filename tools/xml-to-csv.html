@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML to CSV Converter - Data Pro | ToolBox Pro</title>
+    <meta name="description" content="Translate structured XML data into standardized CSV files instantly. Professional tool for data migration and spreadsheet integration. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>XML to CSV Converter</h1>
+                            <p>Translate hierarchical XML files into flat, comma-separated values for use in Excel, Google Sheets, or simple databases.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>XML Input (Uniform Item Structure)</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="<root>&#10;  <item>&#10;    <id>1</id>&#10;    <name>Alice</name>&#10;  </item>&#10;</root>"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to CSV</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>CSV Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('convertBtn').onclick = () => {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) return;
+
+            try {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(input, "text/xml");
+                const items = xmlDoc.getElementsByTagName("item");
+
+                if (items.length === 0) {
+                    alert("Error: No <item> tags found in XML.");
+                    return;
+                }
+
+                // Get headers from first item
+                const headers = [];
+                const firstItemChilds = items[0].children;
+                for (let i = 0; i < firstItemChilds.length; i++) {
+                    headers.push(firstItemChilds[i].tagName);
+                }
+
+                let csv = headers.join(',') + '\n';
+
+                for (let i = 0; i < items.length; i++) {
+                    const row = [];
+                    headers.forEach(h => {
+                        const node = items[i].getElementsByTagName(h)[0];
+                        row.push(node ? node.textContent.trim() : "");
+                    });
+                    csv += row.join(',') + '\n';
+                }
+
+                document.getElementById('outputText').value = csv.trim();
+            } catch (e) {
+                alert("Error: Could not parse XML. Ensure it is valid and uses <item> structure.");
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

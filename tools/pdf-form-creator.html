@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Form Creator - Interactive Documentation | ToolBox Pro</title>
+    <meta name="description" content="Add interactive form fields to your PDF documents instantly. Professional tool for creating fillable PDFs with text fields and checkboxes. Free and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .pdf-viewer { width: 100%; height: 500px; background: #f1f5f9; border-radius: var(--radius-md); overflow: auto; margin-top: 2rem; display: flex; justify-content: center; position: relative; }
+        #pdfCanvas { max-width: 100%; box-shadow: var(--shadow-lg); background: white; cursor: cell; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Form Field Creator</h1>
+                            <p>Transform static documents into interactive forms. Click anywhere on the PDF to place a fillable text input field, allowing professional data collection from your users.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div class="pdf-viewer">
+                            <canvas id="pdfCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="saveBtn" class="btn btn-primary" style="width: 100%;" disabled>Bake Form Fields & Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const canvas = document.getElementById('pdfCanvas');
+        const ctx = canvas.getContext('2d');
+        const input = document.getElementById('pdfInput');
+        const saveBtn = document.getElementById('saveBtn');
+        
+        let pdfBytes = null;
+        let fields = []; // {x, y}
+
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    const pdf = await pdfjsLib.getDocument(pdfBytes).promise;
+                    const page = await pdf.getPage(1);
+                    const viewport = page.getViewport({scale: 1.5});
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    await page.render({canvasContext: ctx, viewport}).promise;
+                    saveBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        canvas.onclick = (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+            
+            ctx.strokeStyle = '#3b82f6';
+            ctx.strokeRect(x, y, 150, 20);
+            fields.push({x, y});
+        };
+
+        saveBtn.onclick = async () => {
+            saveBtn.textContent = 'Generating Form...';
+            const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+            const form = pdfDoc.getForm();
+            const page = pdfDoc.getPages()[0];
+            const { height, width } = page.getSize();
+            const scale = width / canvas.width;
+
+            fields.forEach((f, i) => {
+                const textField = form.createTextField(`field_${i}`);
+                textField.setText(' ');
+                textField.addToPage(page, {
+                    x: f.x * scale,
+                    y: height - ((f.y + 20) * scale),
+                    width: 150 * scale,
+                    height: 20 * scale,
+                });
+            });
+
+            const result = await pdfDoc.save();
+            const blob = new Blob([result], { type: 'application/pdf' });
+            const link = document.createElement('a');
+            link.download = "fillable_document.pdf";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            saveBtn.textContent = 'Bake Form Fields & Download';
+        };
+    </script>
+</body>
+</html>

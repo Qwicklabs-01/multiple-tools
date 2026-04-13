@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced URL Parser & Analyzer | ToolBox Pro</title>
+    <meta name="description" content="Break down any URL into its core components: protocol, host, port, path, and query parameters. Fast and free online tool for web developers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>URL Parser</h1>
+                            <p>Break down a complex URL into human-readable components.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input URL</label>
+                            <input type="text" id="url-input" class="tool-input" placeholder="https://example.com/search?q=test#top">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="parse-btn" class="btn btn-primary" style="width: 100%;">Parse URL</button>
+                        </div>
+                        <div id="result-box" style="display: none; margin-top: 2rem;">
+                            <div class="output-group">
+                                <label>Host:</label>
+                                <div class="output-container"><code id="host"></code></div>
+                            </div>
+                            <div class="output-group">
+                                <label>Protocol:</label>
+                                <div class="output-container"><code id="proto"></code></div>
+                            </div>
+                            <div class="output-group">
+                                <label>Path:</label>
+                                <div class="output-container"><code id="path"></code></div>
+                            </div>
+                            <div class="output-group">
+                                <label>Query:</label>
+                                <div class="output-container"><code id="query"></code></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('parse-btn').onclick = () => {
+            try {
+                const url = new URL(document.getElementById('url-input').value);
+                document.getElementById('host').textContent = url.hostname;
+                document.getElementById('proto').textContent = url.protocol;
+                document.getElementById('path').textContent = url.pathname;
+                document.getElementById('query').textContent = url.search;
+                document.getElementById('result-box').style.display = 'block';
+            } catch (e) {
+                alert('Invalid URL format.');
+            }
+        };
+    </script>
+</body>
+</html>

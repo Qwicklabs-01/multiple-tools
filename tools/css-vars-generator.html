@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Variable & Theme Generator | ToolBox Pro</title>
+    <meta name="description" content="Design your website's color theme and generate ready-to-use CSS custom properties (variables). Fast and free online tool for web developers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>CSS Variables Generator</h1>
+                            <p>Define your primary color tokens and export them as CSS variables.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Primary Color</label>
+                                <input type="color" id="primary-c" class="tool-input" value="#6366f1" style="height: 50px;">
+                            </div>
+                            <div class="input-group">
+                                <label>Accent Color</label>
+                                <input type="color" id="accent-c" class="tool-input" value="#f43f5e" style="height: 50px;">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Text Color</label>
+                                <input type="color" id="text-c" class="tool-input" value="#1e293b" style="height: 50px;">
+                            </div>
+                            <div class="input-group">
+                                <label>Background Color</label>
+                                <input type="color" id="bg-c" class="tool-input" value="#ffffff" style="height: 50px;">
+                            </div>
+                        </div>
+                        <div class="output-group">
+                            <label>CSS :root Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="css-out"></code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const p = document.getElementById('primary-c');
+        const a = document.getElementById('accent-c');
+        const t = document.getElementById('text-c');
+        const b = document.getElementById('bg-c');
+        const out = document.getElementById('css-out');
+
+        function update() {
+            const css = `:root {\n  --primary: ${p.value};\n  --accent: ${a.value};\n  --text-main: ${t.value};\n  --bg-main: ${b.value};\n}`;
+            out.textContent = css;
+        }
+
+        [p, a, t, b].forEach(el => el.addEventListener('input', update));
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(out.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+        update();
+    </script>
+</body>
+</html>

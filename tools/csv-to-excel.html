@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV to Excel (XLSX) Converter - Professional Data Tool | ToolBox Pro</title>
+    <meta name="description" content="Convert your CSV files into professional Excel (.xlsx) spreadsheets instantly. Free online data converter with zero-server cost. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>CSV to Excel (XLSX) Converter</h1>
+                            <p>Transform flat data into professional spreadsheets. This tool converts standard CSV files into (.xlsx) documents while maintaining structure and formatting.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload CSV File</label>
+                            <input type="file" id="csvInput" class="tool-input" accept=".csv">
+                        </div>
+
+                        <div id="fileInfo" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-main); border-radius: 8px; border: 1px solid var(--border);">
+                            <p id="fileName" style="font-weight: 700; color: var(--primary);"></p>
+                            <p id="fileSize" style="font-size: 0.8rem; color: var(--text-muted);"></p>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;" disabled>Convert & Download .XLSX</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        const input = document.getElementById('csvInput');
+        const convertBtn = document.getElementById('convertBtn');
+        let csvData = "";
+        let originalName = "";
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                originalName = file.name.split('.')[0];
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileSize').textContent = `${(file.size / 1024).toFixed(2)} KB`;
+                document.getElementById('fileInfo').style.display = 'block';
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    csvData = ev.target.result;
+                    convertBtn.disabled = false;
+                };
+                reader.readAsText(file);
+            }
+        };
+
+        convertBtn.onclick = () => {
+            const workbook = XLSX.utils.book_new();
+            const worksheet = XLSX.utils.csv_to_sheet(csvData);
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+            
+            XLSX.writeFile(workbook, `${originalName}.xlsx`);
+        };
+    </script>
+</body>
+</html>

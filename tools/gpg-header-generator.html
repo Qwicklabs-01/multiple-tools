@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPG Message Header Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate standardized GPG/PGP armored message headers and blocks instantly. Professional developer tool for secure communications. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>GPG Header Generator</h1>
+                            <p>Generate RFC 4880 compliant ASCII-armored headers for GPG/PGP messages, keys, and signatures.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Block Type</label>
+                                <select id="blockType" class="tool-input">
+                                    <option value="MESSAGE">PGP MESSAGE</option>
+                                    <option value="PUBLIC KEY BLOCK">PGP PUBLIC KEY BLOCK</option>
+                                    <option value="PRIVATE KEY BLOCK">PGP PRIVATE KEY BLOCK</option>
+                                    <option value="SIGNATURE">PGP SIGNATURE</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Version Meta</label>
+                                <input type="text" id="verMeta" class="tool-input" value="GnuPG v2.4.0">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Payload (Armored Content)</label>
+                            <textarea id="payload" class="tool-textarea" placeholder="Base64 armored data..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate Armor Block</button>
+                        </div>
+                        
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Armored GPG Block</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace; height: 180px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('genBtn').onclick = () => {
+            const type = document.getElementById('blockType').value;
+            const ver = document.getElementById('verMeta').value;
+            const data = document.getElementById('payload').value.trim();
+            
+            if (data) {
+                const block = `-----BEGIN ${type}-----\nVersion: ${ver}\n\n${data}\n-----END ${type}-----`;
+                document.getElementById('outputText').value = block;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

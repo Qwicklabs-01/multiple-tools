@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Grayscale Converter - Print Optimized | ToolBox Pro</title>
+    <meta name="description" content="Convert your color PDF documents into professional black & white (grayscale) instantly. Save ink and optimize documents for professional printing. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Grayscale Converter</h1>
+                            <p>Transform colorful documents into professional black and white files. Ideal for reducing printing costs and creating a standardized look for legal or medical documentation.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Color PDF</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div id="loader" style="display: none; text-align: center; margin-top: 1rem; color: var(--primary);">
+                            <i class="fas fa-spinner fa-spin"></i> Converting to Grayscale...
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="convBtn" class="btn btn-primary" style="width: 100%;" disabled>Convert & Download B&W PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const input = document.getElementById('pdfInput');
+        const convBtn = document.getElementById('convBtn');
+        const loader = document.getElementById('loader');
+        let pdfBytes = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    convBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        convBtn.onclick = async () => {
+            loader.style.display = 'block';
+            convBtn.disabled = true;
+
+            const { jsPDF } = window.jspdf;
+            const pdf = await pdfjsLib.getDocument(pdfBytes).promise;
+            const outPdf = new jsPDF();
+
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const viewport = page.getViewport({ scale: 2 });
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                const ctx = canvas.getContext('2d');
+                
+                await page.render({ canvasContext: ctx, viewport }).promise;
+                
+                // Grayscale logic
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const data = imgData.data;
+                for (let j = 0; j < data.length; j += 4) {
+                    const avg = (data[j] + data[j+1] + data[j+2]) / 3;
+                    data[j] = avg; data[j+1] = avg; data[j+2] = avg;
+                }
+                ctx.putImageData(imgData, 0, 0);
+
+                if (i > 1) outPdf.addPage();
+                const pageWidth = outPdf.internal.pageSize.getWidth();
+                const pageHeight = outPdf.internal.pageSize.getHeight();
+                outPdf.addImage(canvas.toDataURL('image/jpeg'), 'JPEG', 0, 0, pageWidth, pageHeight);
+            }
+
+            outPdf.save("grayscale_document.pdf");
+            loader.style.display = 'none';
+            convBtn.disabled = false;
+        };
+    </script>
+</body>
+</html>

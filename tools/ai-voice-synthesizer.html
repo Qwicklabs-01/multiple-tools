@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Voice Synthesizer - Text to Speech | ToolBox Pro</title>
+    <meta name="description" content="Generate natural-sounding AI voices from text instantly. Free professional text-to-speech tool with custom pitch, rate, and accent controls. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>AI Voice Synthesizer</h1>
+                            <p>Generate high-quality voice-overs for your videos and presentations. Choose from multiple accents and fine-tune the speed and pitch for a natural feel.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Text to Speak</label>
+                            <textarea id="voiceText" class="tool-textarea" style="height: 200px;" placeholder="Type your script here for the AI to speak...">Hello and welcome to ToolBox Pro. This professional voice synthesizer uses advanced browser technologies to generate natural sounding speech for all your creative projects.</textarea>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Voice / Accent</label>
+                                <select id="voiceSelect" class="tool-input"></select>
+                            </div>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Speed (Rate)</label>
+                                <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Pitch</label>
+                                <input type="range" id="pitch" min="0" max="2" step="0.1" value="1" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem; display: flex; gap: 15px;">
+                            <button id="speakBtn" class="btn btn-primary" style="flex: 2;"><i class="fas fa-play"></i> Generate & Speak</button>
+                            <button id="stopBtn" class="btn btn-secondary" style="flex: 1;"><i class="fas fa-stop"></i> Stop</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const synth = window.speechSynthesis;
+        const voiceSelect = document.getElementById('voiceSelect');
+        const speakBtn = document.getElementById('speakBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const textInput = document.getElementById('voiceText');
+        const rateInput = document.getElementById('rate');
+        const pitchInput = document.getElementById('pitch');
+
+        let voices = [];
+
+        function populateVoices() {
+            voices = synth.getVoices();
+            voiceSelect.innerHTML = voices.map((voice, idx) => 
+                `<option value="${idx}">${voice.name} (${voice.lang})</option>`
+            ).join('');
+        }
+
+        populateVoices();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = populateVoices;
+        }
+
+        speakBtn.onclick = () => {
+            if (synth.speaking) synth.cancel();
+            
+            const utter = new SpeechSynthesisUtterance(textInput.value);
+            utter.voice = voices[voiceSelect.value];
+            utter.pitch = pitchInput.value;
+            utter.rate = rateInput.value;
+            
+            synth.speak(utter);
+        };
+
+        stopBtn.onclick = () => {
+            synth.cancel();
+        };
+    </script>
+</body>
+</html>

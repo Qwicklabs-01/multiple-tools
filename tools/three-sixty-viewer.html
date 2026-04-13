@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360° Panoramic Photo Viewer - Immersive Media | ToolBox Pro</title>
+    <meta name="description" content="Experience immersive 360-degree panoramic photos instantly in your browser. Professional VR viewer for spherical photography. Free, fast, and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .vr-container {
+            width: 100%;
+            height: 500px;
+            background: #000;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-top: 2rem;
+            position: relative;
+        }
+        #viewport { width: 100%; height: 100%; }
+        .hint { position: absolute; bottom: 10px; left: 10px; color: #fff; font-size: 0.7rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>360° Photo Viewer</h1>
+                            <p>Step inside your photos. Upload a spherical panoramic image and explore it in a full VR-ready interactive viewer. Perfect for real estate and landscape photography.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Panoramic Image</label>
+                            <input type="file" id="fileInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="vr-container">
+                            <div id="viewport"></div>
+                            <div class="hint">Click and Drag to Look Around | Use Scroll to Zoom</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="fullscreenBtn" class="btn btn-primary" style="width: 100%;">Toggle Fullscreen View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        const viewport = document.getElementById('viewport');
+        const scene = new THREE.Scene();
+        
+        const camera = new THREE.PerspectiveCamera(75, viewport.clientWidth / viewport.clientHeight, 0.1, 1000);
+        camera.position.set(0, 0, 0.1);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        viewport.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enablePan = false;
+        controls.enableZoom = true;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.5;
+
+        // Spherical Geometry
+        const geometry = new THREE.SphereGeometry(500, 60, 40);
+        geometry.scale(-1, 1, 1); // Invert for inside viewing
+
+        let texture = null;
+        let material = new THREE.MeshBasicColor({ color: 0x333333 }); 
+        let mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        document.getElementById('fileInput').onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                new THREE.TextureLoader().load(url, (t) => {
+                    t.colorSpace = THREE.SRGBColorSpace;
+                    const newMat = new THREE.MeshBasicMaterial({ map: t });
+                    mesh.material = newMat;
+                });
+            }
+        };
+
+        document.getElementById('fullscreenBtn').onclick = () => {
+            if (!document.fullscreenElement) viewport.requestFullscreen();
+            else document.exitFullscreen();
+        };
+
+        window.onresize = () => {
+            camera.aspect = viewport.clientWidth / viewport.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        };
+    </script>
+</body>
+</html>

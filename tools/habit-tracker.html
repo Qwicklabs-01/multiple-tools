@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Habit Tracker - Daily Progress | ToolBox Pro</title>
+    <meta name="description" content="Track your daily habits and stay consistent with our free online habit tracker. Simple grid system to visualize your progress. No account required.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .habit-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 2rem;
+        }
+        .habit-day {
+            height: 60px;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .habit-day.checked {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Habit Tracker</h1>
+                            <p>Track your consistency over the last 30 days. Click a day to toggle.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>What habit are you tracking?</label>
+                            <input type="text" id="habit-name" class="tool-input" placeholder="e.g. Drinking Water, Exercise...">
+                        </div>
+                        <div class="habit-grid" id="habit-grid">
+                            <!-- JS generates 30 days -->
+                        </div>
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="reset-btn" class="btn">Reset Tracker</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const grid = document.getElementById('habit-grid');
+        const habitInput = document.getElementById('habit-name');
+        
+        // Load state
+        let habits = JSON.parse(localStorage.getItem('toolbox-habits') || '{}');
+        habitInput.value = habits.name || '';
+
+        function render() {
+            grid.innerHTML = '';
+            for (let i = 1; i <= 30; i++) {
+                const day = document.createElement('div');
+                day.className = `habit-day ${habits.checked && habits.checked[i] ? 'checked' : ''}`;
+                day.textContent = `Day ${i}`;
+                day.onclick = () => {
+                    if (!habits.checked) habits.checked = {};
+                    habits.checked[i] = !habits.checked[i];
+                    localStorage.setItem('toolbox-habits', JSON.stringify(habits));
+                    render();
+                };
+                grid.appendChild(day);
+            }
+        }
+
+        habitInput.oninput = () => {
+            habits.name = habitInput.value;
+            localStorage.setItem('toolbox-habits', JSON.stringify(habits));
+        };
+
+        document.getElementById('reset-btn').onclick = () => {
+            if (confirm('Reset tracker?')) {
+                habits = { name: habitInput.value, checked: {} };
+                localStorage.setItem('toolbox-habits', JSON.stringify(habits));
+                render();
+            }
+        };
+
+        render();
+    </script>
+</body>
+</html>

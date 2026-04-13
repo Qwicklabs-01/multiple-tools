@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Email Signature Builder | ToolBox Pro</title>
+    <meta name="description" content="Design a professional HTML email signature instantly. Choose from modern templates and export ready-to-use HTML code. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            background: #fff;
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            color: #333; /* Email clients default to dark text */
+            margin-top: 2rem;
+        }
+        .signature-table { font-family: Arial, sans-serif; min-width: 300px; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Email Signature Builder</h1>
+                            <p>Generate a clean, professional HTML email signature for Outlook, Gmail, and Apple Mail.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" id="name" class="tool-input" value="John Doe">
+                            </div>
+                            <div class="input-group">
+                                <label>Job Title</label>
+                                <input type="text" id="title" class="tool-input" value="Creative Director">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Company</label>
+                            <input type="text" id="company" class="tool-input" value="Tech Innovations Ltd.">
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Email</label>
+                                <input type="email" id="email" class="tool-input" value="john@example.com">
+                            </div>
+                            <div class="input-group">
+                                <label>Phone</label>
+                                <input type="text" id="phone" class="tool-input" value="+1 (555) 000-0000">
+                            </div>
+                        </div>
+
+                        <div id="preview" class="preview-pane">
+                            <!-- Preview Content -->
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="copyHtml" class="btn btn-primary" style="width: 100%;">Copy HTML Signature</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const fields = ['name', 'title', 'company', 'email', 'phone'];
+        const preview = document.getElementById('preview');
+
+        function update() {
+            const data = {};
+            fields.forEach(f => data[f] = document.getElementById(f).value);
+
+            const html = `
+                <table class="signature-table" cellpadding="0" cellspacing="0" style="vertical-align: -webkit-baseline-middle; font-size: medium; font-family: Arial;">
+                    <tbody>
+                        <tr>
+                            <td style="vertical-align: top;">
+                                <h3 style="margin: 0px; font-size: 18px; color: #3b82f6;">${data.name}</h3>
+                                <p style="margin: 0px; font-size: 14px; color: #64748b;">${data.title}</p>
+                                <p style="margin: 0px; font-size: 14px; color: #64748b; font-weight: bold;">${data.company}</p>
+                                <table cellpadding="0" cellspacing="0" style="vertical-align: -webkit-baseline-middle; font-size: medium; font-family: Arial; width: 100%; margin-top: 10px;">
+                                    <tbody>
+                                        <tr>
+                                            <td style="padding-bottom: 5px;">
+                                                <span style="font-size: 13px; color: #3b82f6; font-weight: bold;">e:</span> <a href="mailto:${data.email}" style="font-size: 13px; color: #64748b; text-decoration: none;">${data.email}</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span style="font-size: 13px; color: #3b82f6; font-weight: bold;">p:</span> <span style="font-size: 13px; color: #64748b;">${data.phone}</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+            preview.innerHTML = html;
+        }
+
+        fields.forEach(f => document.getElementById(f).oninput = update);
+        update();
+
+        document.getElementById('copyHtml').onclick = () => {
+            navigator.clipboard.writeText(preview.innerHTML).then(() => {
+                const btn = document.getElementById('copyHtml');
+                btn.textContent = 'Signature Copied!';
+                setTimeout(() => btn.textContent = 'Copy HTML Signature', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

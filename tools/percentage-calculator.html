@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator Online | ToolBox Pro</title>
+    <meta name="description" content="Calculate percentages, increases, and decreases easily with our free online percentage calculator. Accurate results for business and math.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .calc-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .calc-row input {
+            max-width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Percentage Calculator</h1>
+                            <p>Quickly calculate percentages for math, business, and daily needs.</p>
+                        </div>
+
+                        <!-- Type 1: X% of Y -->
+                        <div class="input-group">
+                            <label>1. What is X% of Y?</label>
+                            <div class="calc-row">
+                                <input type="number" id="p1-x" class="tool-input" placeholder="Percentage (e.g. 20)">
+                                <span>% of</span>
+                                <input type="number" id="p1-y" class="tool-input" placeholder="Number (e.g. 500)">
+                                <button class="btn btn-primary" onclick="calc1()">=</button>
+                                <span style="font-weight: 700; color: var(--primary);" id="res1">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Type 2: X is what % of Y -->
+                        <div class="input-group">
+                            <label>2. X is what percent of Y?</label>
+                            <div class="calc-row">
+                                <input type="number" id="p2-x" class="tool-input" placeholder="Num1">
+                                <span>is what % of</span>
+                                <input type="number" id="p2-y" class="tool-input" placeholder="Num2">
+                                <button class="btn btn-primary" onclick="calc2()">=</button>
+                                <span style="font-weight: 700; color: var(--primary);" id="res2">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Type 3: Percentage Increase/Decrease from X to Y -->
+                        <div class="input-group">
+                            <label>3. Percentage Increase/Decrease from X to Y?</label>
+                            <div class="calc-row">
+                                <span>From</span>
+                                <input type="number" id="p3-x" class="tool-input" placeholder="Initial">
+                                <span>to</span>
+                                <input type="number" id="p3-y" class="tool-input" placeholder="Final">
+                                <button class="btn btn-primary" onclick="calc3()">=</button>
+                                <span style="font-weight: 700; color: var(--primary);" id="res3">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>How to Calculate Percentages</h2>
+                        <p>The term "percentage" comes from the Latin "per centum," meaning "by the hundred." It's a way to express a number as a fraction of 100. Our tool simplifies these calculations, allowing you to find everything from simple percentages to growth rates and discounts instantly.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        function calc1() {
+            const x = parseFloat(document.getElementById('p1-x').value);
+            const y = parseFloat(document.getElementById('p1-y').value);
+            if (!isNaN(x) && !isNaN(y)) {
+                document.getElementById('res1').textContent = (x / 100 * y).toFixed(2);
+            }
+        }
+        function calc2() {
+            const x = parseFloat(document.getElementById('p2-x').value);
+            const y = parseFloat(document.getElementById('p2-y').value);
+            if (!isNaN(x) && !isNaN(y) && y !== 0) {
+                document.getElementById('res2').textContent = (x / y * 100).toFixed(2) + '%';
+            }
+        }
+        function calc3() {
+            const x = parseFloat(document.getElementById('p3-x').value);
+            const y = parseFloat(document.getElementById('p3-y').value);
+            if (!isNaN(x) && !isNaN(y) && x !== 0) {
+                const diff = y - x;
+                const perc = (diff / x * 100).toFixed(2);
+                document.getElementById('res3').textContent = (perc > 0 ? '+' : '') + perc + '%';
+            }
+        }
+    </script>
+</body>
+</html>

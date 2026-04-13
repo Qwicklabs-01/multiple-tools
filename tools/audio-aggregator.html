@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Audio Aggregator - Sound Asset Hub | ToolBox Pro</title>
+    <meta name="description" content="Find the perfect high-quality stock audio and music for your projects. Search across Pixabay, YouTube Audio Library, and FreeSound from one dashboard. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        .channel-card {
+            background: var(--bg-main);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .channel-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .channel-card i { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Stock Audio Aggregator</h1>
+                            <p>Discover high-fidelity background music, sound effects, and ambient loops for your videos and podcasts. Access the world's most trusted free audio repositories instantly.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Audio Search (e.g. "Lo-fi", "Cinematic")</label>
+                            <input type="text" id="query" class="tool-input" placeholder="Enter keywords...">
+                        </div>
+
+                        <div class="channel-grid">
+                            <div class="channel-card">
+                                <i class="fas fa-music"></i>
+                                <h3>Pixabay Music</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('pixabay')">Search Tracks</button>
+                            </div>
+                            <div class="channel-card">
+                                <i class="fas fa-drum"></i>
+                                <h3>FreeSound</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('freesound')">Search SFX</button>
+                            </div>
+                            <div class="channel-card">
+                                <i class="fab fa-youtube"></i>
+                                <h3>YT Library</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('youtube')">Open Library</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        function search(platform) {
+            const q = document.getElementById('query').value.trim();
+            if (!q && platform !== 'youtube') { alert("Please enter a search term."); return; }
+            
+            let url = "";
+            switch(platform) {
+                case 'pixabay': url = `https://pixabay.com/music/search/${encodeURIComponent(q)}/`; break;
+                case 'freesound': url = `https://freesound.org/search/?q=${encodeURIComponent(q)}`; break;
+                case 'youtube': url = `https://www.youtube.com/audiolibrary`; break;
+            }
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

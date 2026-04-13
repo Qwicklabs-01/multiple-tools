@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Rate Converter - Network Speed Tools | ToolBox Pro</title>
+    <meta name="description" content="Convert between Mbps, kbps, GB/s, and other data rates instantly. Professional networking tool for speed and bandwidth calculations. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Data Rate Converter</h1>
+                            <p>Translate network speeds and transfer rates across different units like Mbps, kbps, and Megabytes per second.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Value</label>
+                                <input type="number" id="v" class="tool-input" value="100">
+                            </div>
+                            <div class="input-group">
+                                <label>From Unit</label>
+                                <select id="f" class="tool-input">
+                                    <option value="bps">bps (bits/sec)</option>
+                                    <option value="kbps">kbps (kilobits/sec)</option>
+                                    <option value="mbps" selected>Mbps (Megabits/sec)</option>
+                                    <option value="gbps">Gbps (Gigabits/sec)</option>
+                                    <option value="Bps">B/s (Bytes/sec)</option>
+                                    <option value="kBs">kB/s (kilobytes/sec)</option>
+                                    <option value="MBs">MB/s (Megabytes/sec)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert All Rates</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tbody id="resBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const units = {
+            bps: 1,
+            kbps: 1000,
+            mbps: 1000000,
+            gbps: 1000000000,
+            Bps: 8,
+            kBs: 8000,
+            MBs: 8000000
+        };
+
+        const unitLabels = {
+            bps: "bits per second",
+            kbps: "kilobits per second",
+            mbps: "Megabits per second",
+            gbps: "Gigabits per second",
+            Bps: "Bytes per second",
+            kBs: "kilobytes per second",
+            MBs: "Megabytes per second"
+        };
+
+        document.getElementById('convertBtn').onclick = () => {
+            const val = parseFloat(document.getElementById('v').value);
+            const from = document.getElementById('f').value;
+            const body = document.getElementById('resBody');
+            body.innerHTML = '';
+
+            if (!isNaN(val)) {
+                const base = val * units[from];
+                for (const u in units) {
+                    const res = base / units[u];
+                    body.innerHTML += `
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 10px; font-weight: 600;">${u}</td>
+                            <td style="padding: 10px; text-align: right;">${res.toLocaleString(undefined, {maximumFractionDigits: 6})}</td>
+                        </tr>
+                    `;
+                }
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

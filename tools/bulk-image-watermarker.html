@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Image Watermarker - Batch Processing | ToolBox Pro</title>
+    <meta name="description" content="Apply watermarks to hundreds of images at once instantly. Professional batch watermarking tool with zero-server cost. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .batch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        .batch-item {
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            position: relative;
+        }
+        .batch-item img { width: 100%; border-radius: 4px; display: block; }
+        .batch-item .status { font-size: 0.7rem; color: var(--primary); font-weight: 700; margin-top: 5px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Bulk Image Watermarker</h1>
+                            <p>Upload multiple images and apply a consistent watermark across all of them in one go. Export as a batch instantly.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Upload Images (Multiple)</label>
+                                <input type="file" id="imgInput" class="tool-input" accept="image/*" multiple>
+                            </div>
+                            <div class="input-group">
+                                <label>Watermark Text</label>
+                                <input type="text" id="watermark" class="tool-input" value="© COPYRIGHT">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 1.5rem;">
+                            <button id="processBtn" class="btn btn-primary" style="width: 100%;">Process & Download All</button>
+                        </div>
+
+                        <div id="batchArea" class="batch-grid">
+                            <!-- Previews -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const watermark = document.getElementById('watermark');
+        const batchArea = document.getElementById('batchArea');
+        const processBtn = document.getElementById('processBtn');
+        let filesList = [];
+
+        input.onchange = (e) => {
+            filesList = Array.from(e.target.files);
+            batchArea.innerHTML = '';
+            filesList.forEach(file => {
+                const item = document.createElement('div');
+                item.className = 'batch-item';
+                item.innerHTML = `
+                    <img src="${URL.createObjectURL(file)}">
+                    <div class="status">Waiting...</div>
+                `;
+                batchArea.appendChild(item);
+            });
+        };
+
+        processBtn.onclick = async () => {
+            if (filesList.length === 0) return;
+            const zip = new JSZip();
+            const wText = watermark.value;
+
+            for (let i = 0; i < filesList.length; i++) {
+                const file = filesList[i];
+                batchArea.children[i].querySelector('.status').textContent = 'Processing...';
+                
+                const blob = await processFile(file, wText);
+                zip.file(`watermarked-${file.name}`, blob);
+                
+                batchArea.children[i].querySelector('.status').textContent = 'Done!';
+            }
+
+            const content = await zip.generateAsync({type:"blob"});
+            const link = document.createElement('a');
+            link.download = "watermarked_batch.zip";
+            link.href = URL.createObjectURL(content);
+            link.click();
+        };
+
+        function processFile(file, text) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    
+                    ctx.font = `${canvas.width / 20}px sans-serif`;
+                    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(text, canvas.width - 20, canvas.height - 20);
+                    
+                    canvas.toBlob((blob) => resolve(blob), 'image/png');
+                };
+                img.src = URL.createObjectURL(file);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Graph (OG) Meta Tag Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate high-quality Open Graph meta tags for Facebook, LinkedIn, and social media sharing instantly. Fast, free, and secure online tool for SEO professionals.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>OG Meta Generator</h1>
+                            <p>Customize how your website looks when shared on social media platforms like Facebook and LinkedIn.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Content Title</label>
+                            <input type="text" id="title" class="tool-input" placeholder="Our Amazing Project">
+                        </div>
+                        <div class="input-group">
+                            <label>Description</label>
+                            <textarea id="desc" class="tool-textarea" placeholder="A brief summary of your webpage..."></textarea>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Image URL</label>
+                                <input type="text" id="image" class="tool-input" placeholder="https://example.com/og-image.jpg">
+                            </div>
+                            <div class="input-group">
+                                <label>Page Type</label>
+                                <select id="type" class="tool-input">
+                                    <option value="website">Website</option>
+                                    <option value="article">Article</option>
+                                    <option value="product">Product</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Generate OG Tags</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').onclick = () => {
+            const t = document.getElementById('title').value;
+            const d = document.getElementById('desc').value;
+            const i = document.getElementById('image').value;
+            const y = document.getElementById('type').value;
+
+            let code = `<meta property="og:title" content="${t}" />\n`;
+            code += `<meta property="og:description" content="${d}" />\n`;
+            code += `<meta property="og:image" content="${i}" />\n`;
+            code += `<meta property="og:type" content="${y}" />`;
+            
+            document.getElementById('output').textContent = code;
+        };
+
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(document.getElementById('output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

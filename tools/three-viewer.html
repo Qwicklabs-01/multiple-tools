@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Object Viewer - AR/VR Asset Preview | ToolBox Pro</title>
+    <meta name="description" content="View and inspect 3D models (GLB, OBJ) instantly in your browser. Professional 3D preview tool for web designers and game developers. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .three-container {
+            width: 100%;
+            height: 500px;
+            background: #000;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-top: 2rem;
+            position: relative;
+        }
+        #viewport { width: 100%; height: 100%; }
+        .hint { position: absolute; bottom: 10px; left: 10px; color: #fff; font-size: 0.7rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>3D Object Viewer</h1>
+                            <p>Inspect your 3D assets for AR/VR and game development. Drop a (.glb or .obj) file to view it in a high-fidelity 3D environment with interactive controls.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload 3D Asset (GLB supported)</label>
+                            <input type="file" id="fileInput" class="tool-input" accept=".glb,.gltf">
+                        </div>
+
+                        <div class="three-container">
+                            <div id="viewport"></div>
+                            <div class="hint">Use Mouse to Rotate | Scroll to Zoom</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="resetCam" class="btn btn-secondary" style="width: 100%;">Reset Camera</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+        const viewport = document.getElementById('viewport');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x111111);
+
+        const camera = new THREE.PerspectiveCamera(75, viewport.clientWidth / viewport.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        viewport.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        camera.position.z = 5;
+
+        const light = new THREE.DirectionalLight(0xffffff, 1);
+        light.position.set(1, 1, 1).normalize();
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0x404040));
+
+        let currentModel = null;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        document.getElementById('fileInput').onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                const loader = new GLTFLoader();
+                
+                if (currentModel) scene.remove(currentModel);
+                
+                loader.load(url, (gltf) => {
+                    currentModel = gltf.scene;
+                    scene.add(currentModel);
+                    
+                    // Center model
+                    const box = new THREE.Box3().setFromObject(currentModel);
+                    const center = box.getCenter(new THREE.Vector3());
+                    currentModel.position.x += (currentModel.position.x - center.x);
+                    currentModel.position.y += (currentModel.position.y - center.y);
+                    currentModel.position.z += (currentModel.position.z - center.z);
+                });
+            }
+        };
+
+        document.getElementById('resetCam').onclick = () => {
+            camera.position.set(0, 0, 5);
+            controls.reset();
+        };
+
+        window.onresize = () => {
+            camera.aspect = viewport.clientWidth / viewport.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        };
+    </script>
+</body>
+</html>

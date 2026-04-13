@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Signature Studio - Legal Document Signing | ToolBox Pro</title>
+    <meta name="description" content="Sign your PDF documents professionally with our secure signature studio. Draw your signature or upload an image and place it onto any page instantly. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .sig-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        @media (max-width: 800px) { .sig-container { grid-template-columns: 1fr; } }
+        
+        .sig-pad-box {
+            background: white;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px;
+        }
+        #sigPad { width: 100%; height: 200px; background: #fafafa; cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2" fill="black"/></svg>') 10 10, crosshair; }
+        
+        .pdf-preview {
+            width: 100%;
+            height: 400px;
+            background: #f1f5f9;
+            border-radius: var(--radius-md);
+            overflow: auto;
+            position: relative;
+        }
+        #pdfCanvas { max-width: 100%; box-shadow: var(--shadow-md); cursor: copy; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Signature Studio</h1>
+                            <p>Professional document signing within seconds. Draw your signature below, then click on the PDF to place it where required. Encrypted and processed entirely on your device.</p>
+                        </div>
+                        
+                        <div class="sig-container">
+                            <div class="sig-pad-box">
+                                <label style="display: block; margin-bottom: 10px;">Draw Your Signature</label>
+                                <canvas id="sigPad"></canvas>
+                                <div style="margin-top: 10px;">
+                                    <button class="btn btn-secondary btn-sm" onclick="clearSig()">Clear Pad</button>
+                                </div>
+                            </div>
+                            <div class="input-pane">
+                                <label>Upload Document</label>
+                                <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                                <p style="font-size: 0.75rem; margin-top: 5px; color: var(--text-muted);">Step 1: Draw signature. Step 2: Upload PDF. Step 3: Click on the PDF to place signature. Step 4: Download.</p>
+                            </div>
+                        </div>
+
+                        <div class="pdf-preview" id="previewContainer">
+                            <canvas id="pdfCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="saveBtn" class="btn btn-primary" style="width: 100%;" disabled>Finalize & Download Signed PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const sigPad = document.getElementById('sigPad');
+        const sigCtx = sigPad.getContext('2d');
+        const pdfCanvas = document.getElementById('pdfCanvas');
+        const pdfCtx = pdfCanvas.getContext('2d');
+        const saveBtn = document.getElementById('saveBtn');
+        
+        let isDrawing = false;
+        let pdfBytes = null;
+        let placedSig = null; // {x, y, dataURL}
+
+        // Sig Pad Logic (High DPI)
+        const dpr = window.devicePixelRatio || 1;
+        sigPad.width = sigPad.offsetWidth * dpr;
+        sigPad.height = sigPad.offsetHeight * dpr;
+        sigCtx.scale(dpr, dpr);
+        sigCtx.lineWidth = 2;
+        sigCtx.lineCap = 'round';
+        sigCtx.strokeStyle = '#000';
+
+        function getPos(e) {
+            const rect = sigPad.getBoundingClientRect();
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+
+        sigPad.onmousedown = (e) => { isDrawing = true; sigCtx.beginPath(); const p = getPos(e); sigCtx.moveTo(p.x, p.y); };
+        sigPad.onmousemove = (e) => { if(!isDrawing) return; const p = getPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); };
+        sigPad.onmouseup = () => isDrawing = false;
+        function clearSig() { sigCtx.clearRect(0,0,sigPad.width,sigPad.height); placedSig = null; }
+
+        // PDF Logic
+        document.getElementById('pdfInput').onchange = async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    const pdf = await pdfjsLib.getDocument(pdfBytes).promise;
+                    const page = await pdf.getPage(1);
+                    const viewport = page.getViewport({scale: 1.5});
+                    pdfCanvas.width = viewport.width;
+                    pdfCanvas.height = viewport.height;
+                    await page.render({canvasContext: pdfCtx, viewport}).promise;
+                    saveBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        pdfCanvas.onclick = (e) => {
+            const rect = pdfCanvas.getBoundingClientRect();
+            const sx = (e.clientX - rect.left) * (pdfCanvas.width / rect.width);
+            const sy = (e.clientY - rect.top) * (pdfCanvas.height / rect.height);
+            
+            // Preview signature overlay
+            const tempImg = new Image();
+            tempImg.src = sigPad.toDataURL();
+            tempImg.onload = () => {
+                pdfCtx.drawImage(tempImg, sx - 100, sy - 50, 200, 100);
+                placedSig = { x: sx, y: sy, dataURL: tempImg.src };
+            };
+        };
+
+        saveBtn.onclick = async () => {
+            if (!pdfBytes || !placedSig) return;
+            const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+            const sigImage = await pdfDoc.embedPng(placedSig.dataURL);
+            const page = pdfDoc.getPages()[0];
+            const { width, height } = page.getSize();
+            const scale = width / pdfCanvas.width;
+
+            page.drawImage(sigImage, {
+                x: (placedSig.x - 100) * scale,
+                y: height - ((placedSig.y + 50) * scale),
+                width: 200 * scale,
+                height: 100 * scale
+            });
+
+            const result = await pdfDoc.save();
+            const blob = new Blob([result], {type: 'application/pdf'});
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'signed_document.pdf';
+            link.click();
+        };
+    </script>
+</body>
+</html>

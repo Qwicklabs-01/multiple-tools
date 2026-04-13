@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional JSON Validator & Linter | ToolBox Pro</title>
+    <meta name="description" content="Validate and lint your JSON data instantly. Catch syntax errors and improve data quality with our fast and free online JSON validator. Secure and browser-based.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>JSON Validator</h1>
+                            <p>Verify that your JSON data is valid and free of syntax errors.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input JSON</label>
+                            <textarea id="input" class="tool-textarea" placeholder='{"key": "value"}'></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="val-btn" class="btn btn-primary" style="width: 100%;">Validate JSON</button>
+                        </div>
+                        <div id="results" style="display: none; margin-top: 2rem; background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <div id="status" class="status-pill" style="display: inline-block; margin-bottom: 1rem;"></div>
+                            <div id="msg" style="font-family: monospace; font-size: 0.9rem; line-height: 1.6; color: var(--text-main);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const btn = document.getElementById('val-btn');
+        const res = document.getElementById('results');
+        const status = document.getElementById('status');
+        const msg = document.getElementById('msg');
+
+        btn.onclick = () => {
+            const val = input.value.trim();
+            res.style.display = 'block';
+            try {
+                JSON.parse(val);
+                status.textContent = "VALID JSON";
+                status.className = "status-pill pass";
+                msg.textContent = "Great! Your JSON structure is perfectly valid.";
+            } catch (e) {
+                status.textContent = "INVALID JSON";
+                status.className = "status-pill fail";
+                msg.textContent = e.message;
+            }
+        };
+    </script>
+</body>
+</html>

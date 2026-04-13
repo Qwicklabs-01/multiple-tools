@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF Converter Pro - Instant Document Creation | ToolBox Pro</title>
+    <meta name="description" content="Convert your images into professional PDF documents instantly. Bulk convert JPG, PNG, and WebP into a single PDF portfolio. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        .image-item {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            position: relative;
+        }
+        .image-item img { width: 100%; border-radius: 4px; display: block; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image to PDF Converter Pro</h1>
+                            <p>Transform your photos and digital assets into a professional PDF document. Ideal for creating portfolios, receipts collections, and multi-page reports.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Images (Multiple)</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*" multiple>
+                        </div>
+
+                        <div id="previewGrid" class="image-preview-grid">
+                            <!-- Previews -->
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;" disabled>Generate PDF Document</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const grid = document.getElementById('previewGrid');
+        const convertBtn = document.getElementById('convertBtn');
+        let imageFiles = [];
+
+        input.onchange = (e) => {
+            imageFiles = Array.from(e.target.files);
+            grid.innerHTML = '';
+            imageFiles.forEach(file => {
+                const item = document.createElement('div');
+                item.className = 'image-item';
+                item.innerHTML = `<img src="${URL.createObjectURL(file)}">`;
+                grid.appendChild(item);
+            });
+            convertBtn.disabled = imageFiles.length === 0;
+        };
+
+        convertBtn.onclick = async () => {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF();
+            
+            convertBtn.textContent = "Processing...";
+            convertBtn.disabled = true;
+
+            for (let i = 0; i < imageFiles.length; i++) {
+                const file = imageFiles[i];
+                const img = await loadImage(file);
+                
+                if (i > 0) pdf.addPage();
+                
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                
+                // Keep aspect ratio
+                const r = img.width / img.height;
+                let w = pageWidth - 20;
+                let h = w / r;
+                
+                if (h > pageHeight - 20) {
+                    h = pageHeight - 20;
+                    w = h * r;
+                }
+
+                pdf.addImage(img.src, 'JPEG', 10, 10, w, h);
+            }
+
+            pdf.save("images_portfolio.pdf");
+            convertBtn.textContent = "Generate PDF Document";
+            convertBtn.disabled = false;
+        };
+
+        function loadImage(file) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.src = URL.createObjectURL(file);
+            });
+        }
+    </script>
+</body>
+</html>

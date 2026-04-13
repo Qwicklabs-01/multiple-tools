@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Notepad - Quick Online Notes | ToolBox Pro</title>
+    <meta name="description" content="Quickly jot down notes and ideas with our free online notepad. Save your thoughts instantly with local storage persistence. No account required.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        #notes-area {
+            width: 100%;
+            min-height: 400px;
+            padding: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+            resize: vertical;
+        }
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Digital Notepad</h1>
+                            <p>A simple, secure place to jot down thoughts. Auto-saves to your browser.</p>
+                        </div>
+
+                        <textarea id="notes-area" placeholder="Start typing your notes here..."></textarea>
+
+                        <div class="status-bar">
+                            <span id="char-count">0 characters</span>
+                            <span id="save-status">Auto-saved</span>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="clear-notes" class="btn">Clear All</button>
+                            <button id="download-notes" class="btn btn-primary">Download as .txt</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const area = document.getElementById('notes-area');
+        const count = document.getElementById('char-count');
+        const status = document.getElementById('save-status');
+
+        // Load
+        area.value = localStorage.getItem('toolbox-notes') || '';
+        updateCount();
+
+        function updateCount() {
+            count.textContent = `${area.value.length} characters`;
+        }
+
+        area.addEventListener('input', () => {
+            localStorage.setItem('toolbox-notes', area.value);
+            updateCount();
+            status.textContent = 'Saving...';
+            setTimeout(() => status.textContent = 'Auto-saved', 500);
+        });
+
+        document.getElementById('clear-notes').addEventListener('click', () => {
+            if (confirm('Clear all notes?')) {
+                area.value = '';
+                localStorage.removeItem('toolbox-notes');
+                updateCount();
+            }
+        });
+
+        document.getElementById('download-notes').addEventListener('click', () => {
+            const blob = new Blob([area.value], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'notes.txt';
+            a.click();
+        });
+    </script>
+</body>
+</html>

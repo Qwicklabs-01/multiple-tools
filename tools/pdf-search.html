@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Content Search - Deep Document Scanning | ToolBox Pro</title>
+    <meta name="description" content="Search for keywords across your entire PDF document instantly. Professional tool for deep content discovery and reference finding. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .search-results { margin-top: 2rem; max-height: 400px; overflow-y: auto; }
+        .result-item { padding: 15px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 0.9rem; }
+        .result-item b { color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Content Search</h1>
+                            <p>Find what you're looking for instantly. Scan every page of your document for specific keywords or phrases and see exactly where they appear with professional page-level detail.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Upload PDF Document</label>
+                                <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                            </div>
+                            <div class="input-group">
+                                <label>Search Keyword</label>
+                                <input type="text" id="keyword" class="tool-input" placeholder="e.g. Terms, Invoice">
+                            </div>
+                        </div>
+
+                        <div id="loader" style="display: none; text-align: center; margin-top: 1rem; color: var(--primary);">
+                            <i class="fas fa-spinner fa-spin"></i> Searching Document...
+                        </div>
+
+                        <div id="results" class="search-results">
+                            <!-- Results -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        const input = document.getElementById('pdfInput');
+        const keyInput = document.getElementById('keyword');
+        const loader = document.getElementById('loader');
+        const list = document.getElementById('results');
+
+        async function doSearch() {
+            const file = input.files[0];
+            const q = keyInput.value.trim().toLowerCase();
+            if (!file || !q) return;
+
+            loader.style.display = 'block';
+            list.innerHTML = '';
+
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                const pdf = await pdfjsLib.getDocument(new Uint8Array(ev.target.result)).promise;
+                let found = 0;
+
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    const text = content.items.map(it => it.str).join(' ');
+                    
+                    if (text.toLowerCase().includes(q)) {
+                        found++;
+                        const snippet = text.substring(text.toLowerCase().indexOf(q) - 40, text.toLowerCase().indexOf(q) + 40);
+                        const item = document.createElement('div');
+                        item.className = 'result-item';
+                        item.innerHTML = `<b>Page ${i}:</b> "...${snippet}..."`;
+                        list.appendChild(item);
+                    }
+                }
+
+                if (found === 0) list.innerHTML = '<p style="text-align: center; color: var(--text-muted);">No matches found.</p>';
+                loader.style.display = 'none';
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        keyInput.onkeypress = (e) => { if (e.key === 'Enter') doSearch(); };
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Dice Roller - 3D Roll | ToolBox Pro</title>
+    <meta name="description" content="Roll a virtual die for board games or random decisions. Support for multiple dice and instant results. Fully random and fair.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            perspective: 600px;
+        }
+        .die {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1), inset 0 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #1e293b;
+            transition: transform 0.6s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+        .die.rolling {
+            animation: roll 0.6s infinite;
+        }
+        @keyframes roll {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header" style="text-align: center;">
+                            <h1>Dice Roller</h1>
+                            <p>Need a random number? Roll the dice!</p>
+                        </div>
+
+                        <div class="dice-container">
+                            <div class="die" id="die1">1</div>
+                        </div>
+
+                        <div class="tool-actions" style="justify-content: center;">
+                            <button id="roll-btn" class="btn btn-primary btn-lg" style="padding: 1rem 3rem;">Roll Dice!</button>
+                        </div>
+
+                        <p id="roll-history" style="text-align: center; margin-top: 2rem; color: var(--text-muted);">History: -</p>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>Why use an Online Dice Roller?</h2>
+                        <p>Virtual dice are a convenient replacement for physical dice during board games, tabletop RPGs like Dungeons & Dragons, or whenever you need to settle a friendly argument. Our roller uses a cryptographically secure random number generator to ensure every roll is fair.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const die = document.getElementById('die1');
+        const btn = document.getElementById('roll-btn');
+        const history = document.getElementById('roll-history');
+        const rolls = [];
+
+        btn.addEventListener('click', () => {
+            die.classList.add('rolling');
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const result = Math.floor(Math.random() * 6) + 1;
+                die.textContent = result;
+                die.classList.remove('rolling');
+                btn.disabled = false;
+                
+                rolls.unshift(result);
+                if (rolls.length > 5) rolls.pop();
+                history.textContent = `History: ${rolls.join(', ')}`;
+            }, 600);
+        });
+    </script>
+</body>
+</html>

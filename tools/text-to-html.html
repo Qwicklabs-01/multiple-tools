@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to HTML Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert plain text to HTML code. Automatically handle line breaks, special characters, and paragraphs. Best tool for web content creators.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Text to HTML Converter</h1>
+                            <p>Turn plain text into valid HTML with proper paragraph tagging.</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="text-input" class="tool-textarea" placeholder="Paste your article or notes here..."></textarea>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="conv-btn" class="btn btn-primary">Convert to HTML</button>
+                        </div>
+
+                        <div class="output-group">
+                            <label>HTML Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="html-output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>Web-Ready Content</h2>
+                        <p>Manually wrapping paragraphs in &lt;p&gt; tags and converting line breaks to &lt;br&gt; tags is tedious. Our converter automates this process, ensuring your plain text is ready for any CMS or web page. It also encodes special characters like &lt; and &gt; to prevent rendering issues.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('conv-btn').addEventListener('click', () => {
+            let text = document.getElementById('text-input').value;
+            // Escape HTML
+            text = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            // Convert double line breaks to paragraphs
+            let html = text.split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('\n');
+            document.getElementById('html-output').textContent = html;
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(document.getElementById('html-output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

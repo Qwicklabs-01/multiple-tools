@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Statistics Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate mean, median, mode, and range for any set of numbers. Free online statistics tool for students and data analysis. Fast and accurate.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .stat-val { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Statistics Calculator</h1>
+                            <p>Enter your data set to calculate essential statistical measures.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Numbers (comma or space separated)</label>
+                            <textarea id="input" class="tool-textarea" placeholder="10, 20, 30, 40, 50"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calc-btn" class="btn btn-primary" style="width: 100%;">Calculate Statistics</button>
+                        </div>
+                        <div class="stats-grid" id="results" style="display: none;">
+                            <div class="stat-card"><span class="stat-val" id="mean">-</span><span class="stat-label">Mean</span></div>
+                            <div class="stat-card"><span class="stat-val" id="median">-</span><span class="stat-label">Median</span></div>
+                            <div class="stat-card"><span class="stat-val" id="mode">-</span><span class="stat-label">Mode</span></div>
+                            <div class="stat-card"><span class="stat-val" id="range">-</span><span class="stat-label">Range</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calc-btn').onclick = () => {
+            const raw = document.getElementById('input').value;
+            const nums = raw.split(/[,\s]+/).map(n => parseFloat(n)).filter(n => !isNaN(n));
+            if (nums.length === 0) return;
+
+            // Mean
+            const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+            
+            // Median
+            const sorted = [...nums].sort((a,b) => a-b);
+            const mid = Math.floor(sorted.length / 2);
+            const median = sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+
+            // Mode
+            const counts = {};
+            nums.forEach(n => counts[n] = (counts[n] || 0) + 1);
+            let max = 0; let mode = [];
+            for (let n in counts) {
+                if (counts[n] > max) { max = counts[n]; mode = [n]; }
+                else if (counts[n] === max) { mode.push(n); }
+            }
+
+            // Range
+            const range = Math.max(...nums) - Math.min(...nums);
+
+            document.getElementById('mean').textContent = mean.toFixed(2);
+            document.getElementById('median').textContent = median.toFixed(2);
+            document.getElementById('mode').textContent = mode.join(', ');
+            document.getElementById('range').textContent = range.toFixed(2);
+            document.getElementById('results').style.display = 'grid';
+        };
+    </script>
+</body>
+</html>

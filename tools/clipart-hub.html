@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free ClipArt Hub - Vector Asset Dashboard | ToolBox Pro</title>
+    <meta name="description" content="Discover millions of high-quality free clip art and vector illustrations. Search across OpenClipart and Vecteezy instantly from a single professional dashboard. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        .channel-card {
+            background: var(--bg-main);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .channel-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .channel-card i { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Free ClipArt Hub</h1>
+                            <p>Quickly find transparent PNGs and CC0 vector illustrations. This dashboard aggregates the web's most reliable sources for free clipart and flat design assets.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Clipart Search (e.g. "Cat", "Office")</label>
+                            <input type="text" id="query" class="tool-input" placeholder="Enter keywords...">
+                        </div>
+
+                        <div class="channel-grid">
+                            <div class="channel-card">
+                                <i class="fas fa-shapes"></i>
+                                <h3>OpenClipart</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('openclipart')">Search Public Domain</button>
+                            </div>
+                            <div class="channel-card">
+                                <i class="fas fa-vector-square"></i>
+                                <h3>Vecteezy Free</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('vecteezy')">Search Vectors</button>
+                            </div>
+                            <div class="channel-card">
+                                <i class="fas fa-image"></i>
+                                <h3>PublicDomainVectors</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="search('pdv')">Search PDV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        function search(platform) {
+            const q = document.getElementById('query').value.trim();
+            if (!q) { alert("Please enter a search term."); return; }
+            
+            let url = "";
+            switch(platform) {
+                case 'openclipart': url = `https://openclipart.org/search/?query=${encodeURIComponent(q)}`; break;
+                case 'vecteezy': url = `https://www.vecteezy.com/free-vector/${encodeURIComponent(q)}`; break;
+                case 'pdv': url = `https://publicdomainvectors.org/en/search/${encodeURIComponent(q)}`; break;
+            }
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Duration Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate the total duration between two times or add/subtract time intervals. Perfect for timesheet tracking and project management. Free online time tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Time Duration Calculator</h1>
+                            <p>Calculate the difference between two times of day.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Start Time</label>
+                                <input type="time" id="t1" class="tool-input" value="09:00">
+                            </div>
+                            <div class="input-group">
+                                <label>End Time</label>
+                                <input type="time" id="t2" class="tool-input" value="17:00">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calc-btn" class="btn btn-primary" style="width: 100%;">Calculate Duration</button>
+                        </div>
+                        <div id="results" style="display: none; margin-top: 2rem; text-align: center; background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md);">
+                            <h2 id="res-val" style="font-size: 2.5rem; color: var(--primary);">8h 0m</h2>
+                            <p id="res-detail" style="color: var(--text-muted);"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calc-btn').onclick = () => {
+            const t1 = document.getElementById('t1').value;
+            const t2 = document.getElementById('t2').value;
+
+            if (t1 && t2) {
+                const [h1, m1] = t1.split(':').map(Number);
+                const [h2, m2] = t2.split(':').map(Number);
+
+                let dH = h2 - h1;
+                let dM = m2 - m1;
+
+                if (dM < 0) {
+                    dM += 60;
+                    dH--;
+                }
+                if (dH < 0) dH += 24;
+
+                document.getElementById('res-val').textContent = `${dH}h ${dM}m`;
+                document.getElementById('res-detail').textContent = `Total minutes: ${dH * 60 + dM}`;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Time Zone Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert times between major global time zones instantly. Professional tool for international meetings and scheduling. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .tz-result-card {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .tz-time { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Time Zone Converter</h1>
+                            <p>Translate local times into target time zones instantly. Critical for international coordination and remote work.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Source Time (Local)</label>
+                                <input type="datetime-local" id="sourceTime" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Target Zone</label>
+                                <select id="targetZone" class="tool-input">
+                                    <option value="UTC">UTC (GMT)</option>
+                                    <option value="America/New_York">New York (EST/EDT)</option>
+                                    <option value="Europe/London">London (GMT/BST)</option>
+                                    <option value="Asia/Tokyo">Tokyo (JST)</option>
+                                    <option value="Europe/Paris">Paris (CET/CEST)</option>
+                                    <option value="Asia/Dubai">Dubai (GST)</option>
+                                    <option value="Asia/Kolkata">Mumbai (IST)</option>
+                                    <option value="Australia/Sydney">Sydney (AEST/AEDT)</option>
+                                    <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert Time</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <div class="tz-result-card">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Target Zone Time</p>
+                                <h2 id="finalTime" class="tz-time">12:00 PM</h2>
+                                <p id="finalDate" style="margin-top: 0.5rem; font-weight: 600;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        // Set current time as default
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.getElementById('sourceTime').value = now.toISOString().slice(0, 16);
+
+        document.getElementById('convertBtn').onclick = function() {
+            const timeVal = document.getElementById('sourceTime').value;
+            const zone = document.getElementById('targetZone').value;
+
+            if (timeVal) {
+                const date = new Date(timeVal);
+                const options = {
+                    timeZone: zone,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: true
+                };
+                const dateOptions = {
+                    timeZone: zone,
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                };
+
+                const timeStr = date.toLocaleTimeString('en-US', options);
+                const dateStr = date.toLocaleDateString('en-US', dateOptions);
+
+                document.getElementById('finalTime').textContent = timeStr;
+                document.getElementById('finalDate').textContent = dateStr;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple To-Do List - Browser Persistent | ToolBox Pro</title>
+    <meta name="description" content="Manage your daily tasks with our simple, browser-persistent to-do list. Professional task management tool that stays in your browser. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .todo-item {
+            display: flex;
+            align-items: center;
+            background: var(--bg-main);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 0.8rem;
+            animation: fadeIn 0.3s ease;
+        }
+        .todo-check { margin-right: 1rem; cursor: pointer; font-size: 1.2rem; appearance: none; width: 20px; height: 20px; border: 2px solid var(--primary); border-radius: 4px; display: inline-block; position: relative; }
+        .todo-check:checked { background: var(--primary); }
+        .todo-text { flex: 1; font-size: 1rem; }
+        .todo-done { text-decoration: line-through; color: var(--text-muted); }
+        .todo-remove { color: #ef4444; cursor: pointer; margin-left: 1rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Simple To-Do List</h1>
+                            <p>Organize your tasks quickly. All data is saved automatically to your browser's local storage.</p>
+                        </div>
+                        
+                        <div class="input-group" style="display: flex; gap: 10px;">
+                            <input type="text" id="todoIn" class="tool-input" style="flex: 1;" placeholder="What needs to be done?">
+                            <button id="addBtn" class="btn btn-primary">Add Task</button>
+                        </div>
+
+                        <div id="todoList" style="margin-top: 2rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('todoIn');
+        const list = document.getElementById('todoList');
+        const addBtn = document.getElementById('addBtn');
+
+        let todos = JSON.parse(localStorage.getItem('toolbox_todos') || '[]');
+
+        function save() {
+            localStorage.setItem('toolbox_todos', JSON.stringify(todos));
+            render();
+        }
+
+        function render() {
+            list.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const div = document.createElement('div');
+                div.className = 'todo-item';
+                div.innerHTML = `
+                    <input type="checkbox" class="todo-check" ${todo.done ? 'checked' : ''}>
+                    <span class="todo-text ${todo.done ? 'todo-done' : ''}">${todo.text}</span>
+                    <div class="todo-remove"><i class="fas fa-trash"></i></div>
+                `;
+                
+                div.querySelector('.todo-check').onchange = () => {
+                    todos[index].done = !todos[index].done;
+                    save();
+                };
+                
+                div.querySelector('.todo-remove').onclick = () => {
+                    todos.splice(index, 1);
+                    save();
+                };
+                
+                list.appendChild(div);
+            });
+        }
+
+        addBtn.onclick = () => {
+            const val = input.value.trim();
+            if (val) {
+                todos.push({ text: val, done: false });
+                input.value = '';
+                save();
+            }
+        };
+
+        input.onkeypress = (e) => { if (e.key === 'Enter') addBtn.click(); };
+
+        // Init
+        render();
+    </script>
+</body>
+</html>

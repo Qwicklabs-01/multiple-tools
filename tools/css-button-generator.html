@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Button Generator | ToolBox Pro</title>
+    <meta name="description" content="Design beautiful CSS buttons online. Customize colors, gradients, borders, and shadows. Export clean CSS code instantly.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+            margin-bottom: 2rem;
+        }
+        #btn-preview {
+            padding: 1rem 2rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>CSS Button Generator</h1>
+                            <p>Create professional-grade buttons for your website.</p>
+                        </div>
+
+                        <div class="preview-pane">
+                            <button id="btn-preview">Preview Button</button>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Background Color</label>
+                                <input type="color" id="bg-color" class="tool-input" value="#6366f1" style="height: 50px; padding: 2px;">
+                            </div>
+                            <div class="input-group">
+                                <label>Text Color</label>
+                                <input type="color" id="text-color" class="tool-input" value="#ffffff" style="height: 50px; padding: 2px;">
+                            </div>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Border Radius (px)</label>
+                                <input type="number" id="radius" class="tool-input" value="8">
+                            </div>
+                            <div class="input-group">
+                                <label>Font Size (px)</label>
+                                <input type="number" id="font-size" class="tool-input" value="16">
+                            </div>
+                        </div>
+
+                        <div class="output-group">
+                            <label>CSS Code:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="css-output">.btn { ... }</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const btn = document.getElementById('btn-preview');
+        const output = document.getElementById('css-output');
+
+        const inputs = {
+            bg: document.getElementById('bg-color'),
+            text: document.getElementById('text-color'),
+            radius: document.getElementById('radius'),
+            font: document.getElementById('font-size')
+        };
+
+        function update() {
+            const styles = {
+                'background-color': inputs.bg.value,
+                'color': inputs.text.value,
+                'border-radius': inputs.radius.value + 'px',
+                'font-size': inputs.font.value + 'px'
+            };
+
+            Object.assign(btn.style, styles);
+
+            let css = `.custom-btn {\n`;
+            css += `  background-color: ${inputs.bg.value};\n`;
+            css += `  color: ${inputs.text.value};\n`;
+            css += `  border-radius: ${inputs.radius.value}px;\n`;
+            css += `  font-size: ${inputs.font.value}px;\n`;
+            css += `  padding: 1rem 2rem;\n`;
+            css += `  border: none;\n`;
+            css += `  cursor: pointer;\n`;
+            css += `}`;
+
+            output.textContent = css;
+        }
+
+        Object.values(inputs).forEach(el => el.addEventListener('input', update));
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+
+        update();
+    </script>
+</body>
+</html>

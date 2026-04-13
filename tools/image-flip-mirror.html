@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Flip & Mirror Pro - Visual Editor | ToolBox Pro</title>
+    <meta name="description" content="Flip and mirror your images horizontally or vertically instantly. Professional image editing tool with real-time preview. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 300px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+        #resCanvas { max-width: 100%; height: auto; transition: transform 0.3s ease; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Flip & Mirror Pro</h1>
+                            <p>Instantly reverse your images horizontally or vertically for design composition and creative effects.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="tool-actions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1.5rem;">
+                            <button id="flipH" class="btn btn-secondary"><i class="fas fa-arrows-left-right"></i> Flip Horizontal</button>
+                            <button id="flipV" class="btn btn-secondary"><i class="fas fa-arrows-up-down"></i> Flip Vertical</button>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Mirrored Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let currentImg = null;
+        let scaleX = 1;
+        let scaleY = 1;
+
+        function render() {
+            if (!currentImg) return;
+            canvas.width = currentImg.width;
+            canvas.height = currentImg.height;
+            
+            ctx.setTransform(scaleX, 0, 0, scaleY, scaleX === -1 ? canvas.width : 0, scaleY === -1 ? canvas.height : 0);
+            ctx.drawImage(currentImg, 0, 0);
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            
+            downloadBtn.disabled = false;
+        }
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    currentImg = new Image();
+                    currentImg.onload = render;
+                    currentImg.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        document.getElementById('flipH').onclick = () => { scaleX *= -1; render(); };
+        document.getElementById('flipV').onclick = () => { scaleY *= -1; render(); };
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'mirrored-image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

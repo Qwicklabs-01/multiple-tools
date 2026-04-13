@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed Sentence & Text Analyzer | ToolBox Pro</title>
+    <meta name="description" content="Count sentences, words, and characters in your text instantly. Detailed text analysis for writers and students. Fast, free, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .stat-val { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Sentence Counter</h1>
+                            <p>Analyze your text to get counts for sentences, words, characters, and reading time.</p>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="input" class="tool-textarea" placeholder="Paste your text here..."></textarea>
+                        </div>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <span id="s-count" class="stat-val">0</span>
+                                <span class="stat-label">Sentences</span>
+                            </div>
+                            <div class="stat-card">
+                                <span id="w-count" class="stat-val">0</span>
+                                <span class="stat-label">Words</span>
+                            </div>
+                            <div class="stat-card">
+                                <span id="c-count" class="stat-val">0</span>
+                                <span class="stat-label">Characters</span>
+                            </div>
+                            <div class="stat-card">
+                                <span id="r-time" class="stat-val">0m</span>
+                                <span class="stat-label">Read Time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        
+        input.oninput = () => {
+            const val = input.value.trim();
+            if(!val) {
+                reset();
+                return;
+            }
+
+            const sentences = val.split(/[.!?]+\s/).filter(s => s.length > 0).length;
+            const words = val.split(/\s+/).filter(w => w.length > 0).length;
+            const chars = val.length;
+            const time = Math.ceil(words / 200);
+
+            document.getElementById('s-count').textContent = sentences;
+            document.getElementById('w-count').textContent = words;
+            document.getElementById('c-count').textContent = chars;
+            document.getElementById('r-time').textContent = time + 'm';
+        };
+
+        function reset() {
+            document.getElementById('s-count').textContent = '0';
+            document.getElementById('w-count').textContent = '0';
+            document.getElementById('c-count').textContent = '0';
+            document.getElementById('r-time').textContent = '0m';
+        }
+    </script>
+</body>
+</html>

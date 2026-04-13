@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Detailed Resizer - Professional Scaling | ToolBox Pro</title>
+    <meta name="description" content="Resize images by percentage or specific pixel dimensions instantly. Professional image scaling tool with aspect ratio lock. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Detailed Resizer</h1>
+                            <p>Scale your images with precision. Choose specific pixel dimensions or scale by percentage while maintaining perfect aspect ratios.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Width (px)</label>
+                                <input type="number" id="width" class="tool-input" placeholder="Width">
+                            </div>
+                            <div class="input-group">
+                                <label>Height (px)</label>
+                                <input type="number" id="height" class="tool-input" placeholder="Height">
+                            </div>
+                        </div>
+
+                        <div class="input-group" style="margin-top: 1rem;">
+                            <label>Scale by Percentage (%)</label>
+                            <input type="range" id="scalePerc" min="1" max="200" value="100" class="tool-input">
+                            <p id="percDisplay" style="text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">100%</p>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="resizeBtn" class="btn btn-primary" style="width: 100%;" disabled>Resize & Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const wInput = document.getElementById('width');
+        const hInput = document.getElementById('height');
+        const scalePerc = document.getElementById('scalePerc');
+        const resizeBtn = document.getElementById('resizeBtn');
+        let currentImg = null;
+        let originalRatio = 1;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    currentImg = new Image();
+                    currentImg.onload = () => {
+                        wInput.value = currentImg.width;
+                        hInput.value = currentImg.height;
+                        originalRatio = currentImg.width / currentImg.height;
+                        resizeBtn.disabled = false;
+                    };
+                    currentImg.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        wInput.oninput = () => {
+            hInput.value = Math.round(wInput.value / originalRatio);
+            scalePerc.value = Math.round((wInput.value / currentImg.width) * 100);
+            document.getElementById('percDisplay').textContent = scalePerc.value + '%';
+        };
+
+        hInput.oninput = () => {
+            wInput.value = Math.round(hInput.value * originalRatio);
+            scalePerc.value = Math.round((hInput.value / currentImg.height) * 100);
+            document.getElementById('percDisplay').textContent = scalePerc.value + '%';
+        };
+
+        scalePerc.oninput = () => {
+            const p = scalePerc.value / 100;
+            wInput.value = Math.round(currentImg.width * p);
+            hInput.value = Math.round(currentImg.height * p);
+            document.getElementById('percDisplay').textContent = scalePerc.value + '%';
+        };
+
+        resizeBtn.onclick = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = parseInt(wInput.value);
+            canvas.height = parseInt(hInput.value);
+            ctx.drawImage(currentImg, 0, 0, canvas.width, canvas.height);
+            
+            const link = document.createElement('a');
+            link.download = `resized-${wInput.value}x${hInput.value}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

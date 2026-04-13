@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Metadata Editor - Documentation SEO | ToolBox Pro</title>
+    <meta name="description" content="View and modify the metadata of your PDF files instantly. Edit Title, Author, Subject, and Keywords for better organization and SEO. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Metadata Editor</h1>
+                            <p>Professional control over your document's properties. Modify internal metadata fields to ensure your PDFs are correctly labeled and optimized.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div id="metaFields" style="display: none; margin-top: 2rem;">
+                            <div class="resize-controls">
+                                <div class="input-group">
+                                    <label>Title</label>
+                                    <input type="text" id="title" class="tool-input">
+                                </div>
+                                <div class="input-group">
+                                    <label>Author</label>
+                                    <input type="text" id="author" class="tool-input">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Subject</label>
+                                <input type="text" id="subject" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Keywords (Comma separated)</label>
+                                <input type="text" id="keywords" class="tool-input">
+                            </div>
+                            <div class="tool-actions" style="margin-top: 2rem;">
+                                <button id="saveBtn" class="btn btn-primary" style="width: 100%;">Save & Download Modified PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const metaFields = document.getElementById('metaFields');
+        const saveBtn = document.getElementById('saveBtn');
+        
+        let pdfDoc = null;
+        let pdfBytes = null;
+
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+                    
+                    document.getElementById('title').value = pdfDoc.getTitle() || "";
+                    document.getElementById('author').value = pdfDoc.getAuthor() || "";
+                    document.getElementById('subject').value = pdfDoc.getSubject() || "";
+                    document.getElementById('keywords').value = pdfDoc.getKeywords() || "";
+                    
+                    metaFields.style.display = 'block';
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        saveBtn.onclick = async () => {
+            if (!pdfDoc) return;
+            
+            pdfDoc.setTitle(document.getElementById('title').value);
+            pdfDoc.setAuthor(document.getElementById('author').value);
+            pdfDoc.setSubject(document.getElementById('subject').value);
+            pdfDoc.setKeywords(document.getElementById('keywords').value.split(',').map(k => k.trim()));
+
+            const modifiedBytes = await pdfDoc.save();
+            const blob = new Blob([modifiedBytes], { type: 'application/pdf' });
+            const link = document.createElement('a');
+            link.download = "updated_document.pdf";
+            link.href = URL.createObjectURL(blob);
+            link.click();
+        };
+    </script>
+</body>
+</html>

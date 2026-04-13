@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitespace Remover - Professional Text Tool | ToolBox Pro</title>
+    <meta name="description" content="Clean up your text by removing extra spaces, tabs, and newlines instantly. Free online whitespace stripper for developers and writers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Whitespace Remover</h1>
+                            <p>Strip all unnecessary spaces, tabs, and line breaks from your text for cleaner formatting.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="Paste messy text here..."></textarea>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Action</label>
+                                <select id="action" class="tool-input">
+                                    <option value="extra">Remove Extra Spaces</option>
+                                    <option value="lTrim">Trim Leading/Trailing</option>
+                                    <option value="all">Remove ALL Whitespace</option>
+                                    <option value="lines">Remove All Newlines</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="cleanBtn" class="btn btn-primary" style="width: 100%;">Clean Text</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Cleaned Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('cleanBtn').onclick = function() {
+            let str = document.getElementById('inputText').value;
+            const action = document.getElementById('action').value;
+            
+            if (action === 'extra') {
+                str = str.replace(/\s+/g, ' ').trim();
+            } else if (action === 'lTrim') {
+                str = str.trim();
+            } else if (action === 'all') {
+                str = str.replace(/\s/g, '');
+            } else if (action === 'lines') {
+                str = str.replace(/\r?\n|\r/g, ' ');
+            }
+
+            document.getElementById('outputText').value = str;
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

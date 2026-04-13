@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Image Sharpen Tool | ToolBox Pro</title>
+    <meta name="description" content="Sharpen your images instantly with our professional-grade convolution filter. Enhances details and clarity in your photos. Fast, free, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Sharpen Tool</h1>
+                            <p>Enhance the clarity and crispness of your photos using a professional sharpening algorithm.</p>
+                        </div>
+                        <div class="input-group">
+                            <input type="file" id="fileInput" class="tool-input" accept="image/*">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="sharpenBtn" class="btn btn-primary" style="width: 100%;" disabled>Sharpen Image</button>
+                        </div>
+                        <div class="preview-area" style="text-align: center; margin-top: 2rem;">
+                            <canvas id="imageCanvas" style="max-width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md); display: none;"></canvas>
+                        </div>
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%; display: none;">Download Sharpened Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const sharpenBtn = document.getElementById('sharpenBtn');
+        const canvas = document.getElementById('imageCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let originalImg = null;
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        originalImg = img;
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        canvas.style.display = 'block';
+                        sharpenBtn.disabled = false;
+                        ctx.drawImage(img, 0, 0);
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        sharpenBtn.addEventListener('click', () => {
+            if (!originalImg) return;
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const sharpenedData = convolve(imageData, [
+                0, -1,  0,
+               -1,  5, -1,
+                0, -1,  0
+            ]);
+            ctx.putImageData(sharpenedData, 0, 0);
+            downloadBtn.style.display = 'block';
+        });
+
+        function convolve(pixels, weights) {
+            const side = Math.round(Math.sqrt(weights.length));
+            const halfSide = Math.floor(side / 2);
+            const src = pixels.data;
+            const sw = pixels.width;
+            const sh = pixels.height;
+            const output = ctx.createImageData(sw, sh);
+            const dst = output.data;
+
+            for (let y = 0; y < sh; y++) {
+                for (let x = 0; x < sw; x++) {
+                    const sy = y;
+                    const sx = x;
+                    const dstOff = (y * sw + x) * 4;
+                    let r = 0, g = 0, b = 0;
+
+                    for (let cy = 0; cy < side; cy++) {
+                        for (let cx = 0; cx < side; cx++) {
+                            const scy = sy + cy - halfSide;
+                            const scx = sx + cx - halfSide;
+                            if (scy >= 0 && scy < sh && scx >= 0 && scx < sw) {
+                                const srcOff = (scy * sw + scx) * 4;
+                                const wt = weights[cy * side + cx];
+                                r += src[srcOff] * wt;
+                                g += src[srcOff+1] * wt;
+                                b += src[srcOff+2] * wt;
+                            }
+                        }
+                    }
+                    dst[dstOff] = r;
+                    dst[dstOff+1] = g;
+                    dst[dstOff+2] = b;
+                    dst[dstOff+3] = src[dstOff+3];
+                }
+            }
+            return output;
+        }
+
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'sharpened-image.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    </script>
+</body>
+</html>

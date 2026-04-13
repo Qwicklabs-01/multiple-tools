@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Image Resizer | ToolBox Pro</title>
+    <meta name="description" content="Resize images online for free. Custom dimensions, maintain aspect ratio, and high-quality output. Works with JPG, PNG, and WebP.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .drop-zone {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 2rem;
+        }
+        .drop-zone:hover {
+            border-color: var(--primary);
+            background: hsla(var(--primary-hsl), 0.05);
+        }
+        .resize-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        #preview-canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-sm);
+            display: none;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Resizer</h1>
+                            <p>Change your image dimensions quickly without losing quality.</p>
+                        </div>
+
+                        <div class="drop-zone" id="drop-zone">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <p>Click or Drag & Drop image here</p>
+                            <input type="file" id="file-input" accept="image/*" style="display: none;">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label for="width">Width (px)</label>
+                                <input type="number" id="width" class="tool-input" placeholder="e.g. 1920">
+                            </div>
+                            <div class="input-group">
+                                <label for="height">Height (px)</label>
+                                <input type="number" id="height" class="tool-input" placeholder="e.g. 1080">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" id="aspect-ratio" checked> Maintain Aspect Ratio
+                            </label>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="download-btn" class="btn btn-primary" disabled><i class="fas fa-download"></i> Download Resized Image</button>
+                        </div>
+
+                        <canvas id="preview-canvas"></canvas>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>How to Resize Images Online?</h2>
+                        <p>Our online image resizer is the easiest way to adjust the dimensions of your photos. Simply upload your file, enter the desired width or height, and our tool handles the rest. You can choose to lock the aspect ratio to prevent your images from looking stretched or distorted.</p>
+                        
+                        <h2>Fast and Secure</h2>
+                        <p>Privacy is our priority. Unlike other online converters, your images are processed locally using your browser's hardware. This means your files are never uploaded to our servers, making the process faster and keeping your data private.</p>
+                    </div>
+                </div>
+
+                <div class="tool-sidebar">
+                    <div class="ad-placeholder">AdSense Unit</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const widthInput = document.getElementById('width');
+        const heightInput = document.getElementById('height');
+        const aspectCheckbox = document.getElementById('aspect-ratio');
+        const downloadBtn = document.getElementById('download-btn');
+        const canvas = document.getElementById('preview-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let originalImage = null;
+        let ratio = 1;
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFile);
+
+        function handleFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    originalImage = img;
+                    ratio = img.width / img.height;
+                    widthInput.value = img.width;
+                    heightInput.value = img.height;
+                    downloadBtn.disabled = false;
+                    renderPreview();
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderPreview() {
+            if (!originalImage) return;
+            const w = parseInt(widthInput.value);
+            const h = parseInt(heightInput.value);
+            canvas.width = w;
+            canvas.height = h;
+            ctx.drawImage(originalImage, 0, 0, w, h);
+            canvas.style.display = 'block';
+        }
+
+        widthInput.addEventListener('input', () => {
+            if (aspectCheckbox.checked && originalImage) {
+                heightInput.value = Math.round(widthInput.value / ratio);
+            }
+            renderPreview();
+        });
+
+        heightInput.addEventListener('input', () => {
+            if (aspectCheckbox.checked && originalImage) {
+                widthInput.value = Math.round(heightInput.value * ratio);
+            }
+            renderPreview();
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'resized-image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    </script>
+</body>
+</html>

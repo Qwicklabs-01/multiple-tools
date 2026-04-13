@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Encoder & Decoder | ToolBox Pro</title>
+    <meta name="description" content="Encode and decode URLs instantly. Convert special characters into percent-encoded format for safe transmission over the web. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>URL Encoder & Decoder</h1>
+                            <p>Safe-encode your URLs or decode them into human-readable text.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input URL / Text</label>
+                            <textarea id="input" class="tool-textarea" placeholder="Enter text to encode or URL to decode..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="encode-btn" class="btn btn-primary">Encode URL</button>
+                            <button id="decode-btn" class="btn btn-primary">Decode URL</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+
+        document.getElementById('encode-btn').addEventListener('click', () => {
+            output.textContent = encodeURIComponent(input.value);
+        });
+
+        document.getElementById('decode-btn').addEventListener('click', () => {
+            try {
+                output.textContent = decodeURIComponent(input.value);
+            } catch (e) {
+                alert('Invalid URL encoding.');
+            }
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

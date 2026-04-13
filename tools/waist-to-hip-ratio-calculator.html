@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waist-to-Hip Ratio (WHR) Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate your Waist-to-Hip Ratio (WHR) instantly to assess your health risk. Free online fitness tool for body composition tracking.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>WHR Calculator</h1>
+                            <p>Calculate your waist-to-hip ratio to assess your distribution of body fat and potential health risks.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Waist Circumference (cm)</label>
+                                <input type="number" id="waist" class="tool-input" value="80">
+                            </div>
+                            <div class="input-group">
+                                <label>Hip Circumference (cm)</label>
+                                <input type="number" id="hip" class="tool-input" value="95">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Ratio</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md); border: 2px solid var(--accent);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Your Waist-to-Hip Ratio</p>
+                                <h2 id="finalRatio" style="font-size: 3rem; color: var(--accent); font-weight: 800;">0.84</h2>
+                                <p id="status" style="margin-top: 1rem; font-weight: 600;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const w = parseFloat(document.getElementById('waist').value);
+            const h = parseFloat(document.getElementById('hip').value);
+
+            if (w > 0 && h > 0) {
+                const ratio = w / h;
+                document.getElementById('finalRatio').textContent = ratio.toFixed(2);
+                
+                let status = '';
+                if (ratio < 0.90) status = 'Low Health Risk';
+                else if (ratio < 1.0) status = 'Moderate Health Risk';
+                else status = 'High Health Risk';
+                
+                document.getElementById('status').textContent = status;
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

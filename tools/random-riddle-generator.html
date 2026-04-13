@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Riddle Generator - Interactive Fun | ToolBox Pro</title>
+    <meta name="description" content="Challenge your brain with random riddles! Interactive riddles with hidden answers. Perfect for parties, students, and brain training.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .riddle-card {
+            background: var(--bg-main);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.4s ease-out;
+        }
+        .riddle-text { font-size: 1.8rem; font-weight: 700; margin-bottom: 2rem; color: var(--text-main); line-height: 1.4; }
+        .answer-box { 
+            background: var(--primary); 
+            color: white; 
+            padding: 1.2rem; 
+            border-radius: var(--radius-md); 
+            display: none; 
+            font-size: 1.3rem; 
+            font-weight: 600;
+            margin-top: 1rem;
+            animation: fadeIn 0.3s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Riddle Generator</h1>
+                            <p>Test your logic and wit with our collection of interactive riddles. Click to reveal the answer!</p>
+                        </div>
+                        
+                        <div id="riddleContainer" class="riddle-card">
+                            <div id="rText" class="riddle-text">What has keys but can't open locks?</div>
+                            <button id="revealBtn" class="btn btn-secondary" style="margin-bottom: 1rem;">Reveal Answer</button>
+                            <div id="rAnswer" class="answer-box">A Piano</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="nextBtn" class="btn btn-primary" style="width: 100%;">Get Another Riddle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const riddles = [
+            { q: "What has to be broken before you can use it?", a: "An Egg" },
+            { q: "I’m tall when I’m young, and I’m short when I’m old. What am I?", a: "A Candle" },
+            { q: "What month of the year has 28 days?", a: "All of them" },
+            { q: "What is full of holes but still holds water?", a: "A Sponge" },
+            { q: "What question can you never answer yes to?", a: "Are you asleep yet?" },
+            { q: "What is always in front of you but can’t be seen?", a: "The future" },
+            { q: "There’s a one-story house in which everything is yellow. What color are the stairs?", a: "There are no stairs—it’s a one-story house." },
+            { q: "What can you break, even if you never pick it up or touch it?", a: "A promise" },
+            { q: "What goes up but never comes down?", a: "Your age" },
+            { q: "A man who was outside in the rain without an umbrella or hat didn’t get a single hair on his head wet. Why?", a: "He was bald." },
+            { q: "What gets wet while drying?", a: "A towel" },
+            { q: "What can you keep after giving it to someone?", a: "Your word" },
+            { q: "I shave every day, but my beard stays the same. What am I?", a: "A barber" },
+            { q: "You see a boat filled with people. It has not sunk, but when you look again you don’t see a single person on the boat. Why?", a: "All the people were married." },
+            { q: "You walk into a room that contains a match, a kerosene lamp, a candle, and a fireplace. What would you light first?", a: "The match" }
+        ];
+
+        let currentRiddle = 0;
+
+        const nextBtn = document.getElementById('nextBtn');
+        const revealBtn = document.getElementById('revealBtn');
+        const rText = document.getElementById('rText');
+        const rAnswer = document.getElementById('rAnswer');
+
+        function loadRiddle() {
+            const index = Math.floor(Math.random() * riddles.length);
+            rText.textContent = riddles[index].q;
+            rAnswer.textContent = riddles[index].a;
+            rAnswer.style.display = 'none';
+            revealBtn.style.display = 'inline-block';
+        }
+
+        revealBtn.onclick = () => {
+            rAnswer.style.display = 'block';
+            revealBtn.style.display = 'none';
+        };
+
+        nextBtn.onclick = loadRiddle;
+
+        // Init
+        loadRiddle();
+    </script>
+</body>
+</html>

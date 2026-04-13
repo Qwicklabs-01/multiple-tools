@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Saturation Adjuster - Online Tool | ToolBox Pro</title>
+    <meta name="description" content="Adjust the color saturation of your images online instantly. Enhance vibrant colors or create muted, professional photography effects. Fast, free, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Image Saturation Adjuster</h1>
+                            <p>Enhance or mute the intensity of colors in your photos with our professional saturation slider.</p>
+                        </div>
+                        <div class="input-group">
+                            <input type="file" id="fileInput" class="tool-input" accept="image/*">
+                        </div>
+                        <div class="resize-controls" style="margin-top: 1rem;">
+                            <div class="input-group">
+                                <label>Saturation Level (<span id="satVal">100</span>%)</label>
+                                <input type="range" id="satRange" min="0" max="200" value="100" class="tool-input">
+                            </div>
+                        </div>
+                        <div class="preview-area" style="text-align: center; margin-top: 2rem;">
+                            <canvas id="imageCanvas" style="max-width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md); display: none;"></canvas>
+                        </div>
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%; display: none;">Download Adjusted Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const satRange = document.getElementById('satRange');
+        const satVal = document.getElementById('satVal');
+        const canvas = document.getElementById('imageCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let originalImg = null;
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        originalImg = img;
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        canvas.style.display = 'block';
+                        downloadBtn.style.display = 'block';
+                        applyFilter();
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        satRange.addEventListener('input', () => {
+            satVal.textContent = satRange.value;
+            applyFilter();
+        });
+
+        function applyFilter() {
+            if (!originalImg) return;
+            ctx.filter = `saturate(${satRange.value}%)`;
+            ctx.drawImage(originalImg, 0, 0);
+        }
+
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'saturation-adjusted.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    </script>
+</body>
+</html>

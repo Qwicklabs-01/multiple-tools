@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Frequency Counter - Visual Text Analysis | ToolBox Pro</title>
+    <meta name="description" content="Analyze the frequency of each character, letter, or digit in your text. Visual breakdown of character usage for linguistic and coding analysis. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .freq-item {
+            margin-bottom: 1rem;
+            background: var(--bg-main);
+            padding: 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        .freq-bar-container {
+            height: 8px;
+            background: #eff3f4;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .freq-bar {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Char Frequency Counter</h1>
+                            <p>Visual breakdown of how often each character appears in your text.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="Paste text to analyze..."></textarea>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Character Statistics</label>
+                            <div id="freqList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('inputText');
+        const list = document.getElementById('freqList');
+        const results = document.getElementById('results');
+
+        input.oninput = () => {
+            const text = input.value;
+            if (!text) {
+                results.style.display = 'none';
+                return;
+            }
+            results.style.display = 'block';
+
+            const counts = {};
+            let max = 0;
+            for (let char of text) {
+                counts[char] = (counts[char] || 0) + 1;
+                if (counts[char] > max) max = counts[char];
+            }
+
+            // Sort by frequency
+            const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 20);
+
+            list.innerHTML = sorted.map(([char, count]) => {
+                const percent = (count / max) * 100;
+                const charDisp = char === ' ' ? 'Space' : char === '\n' ? 'Newline' : char;
+                return `
+                    <div class="freq-item">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                            <span style="font-weight: 700;">${charDisp}</span>
+                            <span>${count} times</span>
+                        </div>
+                        <div class="freq-bar-container">
+                            <div class="freq-bar" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schema.org JSON-LD Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate valid Schema.org JSON-LD markup for your website. Improve SEO with structured data for organizations and shops. Fast and free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Schema.org Generator</h1>
+                            <p>Generate valid JSON-LD structured data to help search engines understand your organization.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Organization Name</label>
+                                <input type="text" id="name" class="tool-input" placeholder="My Awesome Shop">
+                            </div>
+                            <div class="input-group">
+                                <label>Site URL</label>
+                                <input type="text" id="url" class="tool-input" placeholder="https://mysite.com">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Logo URL</label>
+                            <input type="text" id="logo" class="tool-input" placeholder="https://mysite.com/logo.png">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Generate JSON-LD</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Structured Data Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="json-output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('gen-btn').addEventListener('click', () => {
+            const name = document.getElementById('name').value;
+            const url = document.getElementById('url').value;
+            const logo = document.getElementById('logo').value;
+
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": name,
+                "url": url,
+                "logo": logo
+            };
+
+            document.getElementById('json-output').textContent = JSON.stringify(schema, null, 2);
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(document.getElementById('json-output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Page Reorder - Custom Document Assembly | ToolBox Pro</title>
+    <meta name="description" content="Rearrange and reorder your PDF pages instantly with our visual drag-and-drop tool. Professional document assembly for perfectly organized files. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .page-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+            min-height: 100px;
+        }
+        .page-thumb {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            text-align: center;
+            cursor: grab;
+            transition: all 0.2s;
+        }
+        .page-thumb:active { cursor: grabbing; border-color: var(--primary); }
+        .page-thumb i { font-size: 2rem; color: var(--primary); margin-bottom: 8px; }
+        .page-thumb span { font-weight: 700; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Page Reorder</h1>
+                            <p>Organize your documents exactly how you want. Upload a PDF and drag the page cards below into your preferred sequence. Professional multi-page assembly made easy.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div id="pageList" class="page-list">
+                            <!-- Draggable items -->
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="saveBtn" class="btn btn-primary" style="width: 100%;" disabled>Reorder & Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const list = document.getElementById('pageList');
+        const saveBtn = document.getElementById('saveBtn');
+        let pdfBytes = null;
+        let originalCount = 0;
+
+        new Sortable(list, { animation: 150 });
+
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    pdfBytes = new Uint8Array(ev.target.result);
+                    const pdf = await PDFLib.PDFDocument.load(pdfBytes);
+                    originalCount = pdf.getPageCount();
+                    list.innerHTML = '';
+                    for (let i = 0; i < originalCount; i++) {
+                        const item = document.createElement('div');
+                        item.className = 'page-thumb';
+                        item.dataset.idx = i;
+                        item.innerHTML = `<i class="fas fa-file-pdf"></i><br><span>Page ${i + 1}</span>`;
+                        list.appendChild(item);
+                    }
+                    saveBtn.disabled = false;
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        saveBtn.onclick = async () => {
+            saveBtn.textContent = 'Assembling...';
+            saveBtn.disabled = true;
+
+            const newIndices = Array.from(list.children).map(c => parseInt(c.dataset.idx));
+            
+            try {
+                const pdf = await PDFLib.PDFDocument.load(pdfBytes);
+                const newPdf = await PDFLib.PDFDocument.create();
+                const copiedPages = await newPdf.copyPages(pdf, newIndices);
+                copiedPages.forEach(p => newPdf.addPage(p));
+
+                const result = await newPdf.save();
+                const blob = new Blob([result], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.download = "reordered_document.pdf";
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                alert("Reorder failed: " + err.message);
+            } finally {
+                saveBtn.textContent = 'Reorder & Download PDF';
+                saveBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

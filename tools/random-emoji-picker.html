@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Emoji Picker - Creative Copy Tools | ToolBox Pro</title>
+    <meta name="description" content="Get a random emoji from various categories instantly. Fun tool for social media posts, messaging, and creative writing. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .emoji-card {
+            background: var(--bg-main);
+            padding: 4rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+        .emoji-display { font-size: 8rem; margin-bottom: 1.5rem; transition: transform 0.2s ease; cursor: pointer; }
+        .emoji-display:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Emoji Picker</h1>
+                            <p>Get a random high-resolution emoji to jumpstart your creative copy or social media engagement.</p>
+                        </div>
+                        
+                        <div id="emojiArea" class="emoji-card">
+                            <div id="eText" class="emoji-display">✨</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Pick New Emoji</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const emojis = [
+            "😀", "🚀", "🔥", "✨", "🌈", "🍕", "🐶", "🎉", "💡", "💎", 
+            "🌍", "🎸", "🥑", "👾", "🧸", "🎈", "🎨", "🌮", "🦾", "🪐"
+        ];
+
+        const genBtn = document.getElementById('genBtn');
+        const eText = document.getElementById('eText');
+
+        function pick() {
+            eText.style.opacity = '0';
+            setTimeout(() => {
+                eText.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                eText.style.opacity = '1';
+                eText.style.transition = 'opacity 0.2s ease';
+            }, 200);
+        }
+
+        genBtn.onclick = pick;
+        eText.onclick = () => {
+            navigator.clipboard.writeText(eText.textContent);
+            alert("Emoji copied to clipboard!");
+        };
+        pick(); // Init
+    </script>
+</body>
+</html>

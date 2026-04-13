@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Cleanup Utility - Professional Scrubber | ToolBox Pro</title>
+    <meta name="description" content="Clean and normalize your CSV data instantly. Professional tool for removing duplicates, trimming whitespace, and fixing formatting. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Data Cleanup Utility</h1>
+                            <p>Scrub your CSV datasets. Instantly remove empty rows, trim leading/trailing whitespace, and normalize data formatting for cleaner imports.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload CSV File</label>
+                            <input type="file" id="csvInput" class="tool-input" accept=".csv">
+                        </div>
+
+                        <div class="resize-controls" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 1rem;">
+                            <div class="input-group">
+                                <label><input type="checkbox" id="trim" checked> Trim Whitespace</label>
+                            </div>
+                            <div class="input-group">
+                                <label><input type="checkbox" id="noEmpty" checked> Remove Empty Rows</label>
+                            </div>
+                            <div class="input-group">
+                                <label><input type="checkbox" id="unique"> Remove Duplicates</label>
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="cleanBtn" class="btn btn-primary" style="width: 100%;" disabled>Scrub and Download CSV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        const input = document.getElementById('csvInput');
+        const cleanBtn = document.getElementById('cleanBtn');
+        let rawData = "";
+        let originalName = "";
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                originalName = file.name;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    rawData = ev.target.result;
+                    cleanBtn.disabled = false;
+                };
+                reader.readAsText(file);
+            }
+        };
+
+        cleanBtn.onclick = () => {
+            let lines = rawData.split('\n');
+            const doTrim = document.getElementById('trim').checked;
+            const doEmpty = document.getElementById('noEmpty').checked;
+            const doUnique = document.getElementById('unique').checked;
+
+            let cleaned = lines.map(line => {
+                let parts = line.split(',');
+                if (doTrim) parts = parts.map(p => p.trim());
+                return parts.join(',');
+            });
+
+            if (doEmpty) {
+                cleaned = cleaned.filter(line => line.replace(/,/g, '').trim().length > 0);
+            }
+
+            if (doUnique) {
+                cleaned = [...new Set(cleaned)];
+            }
+
+            const blob = new Blob([cleaned.join('\n')], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.download = `cleaned-${originalName}`;
+            link.href = URL.createObjectURL(blob);
+            link.click();
+        };
+    </script>
+</body>
+</html>

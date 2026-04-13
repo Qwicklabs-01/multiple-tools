@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Density Checker | ToolBox Pro</title>
+    <meta name="description" content="Check the keyword density of your web content. Optimize your articles for SEO by identifying the most used words and phrases. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Keyword Density Checker</h1>
+                            <p>Analyze your text to find the most frequent keywords and their density.</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Content to Analyze</label>
+                            <textarea id="kw-input" class="tool-textarea" placeholder="Paste your article text here..."></textarea>
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="check-btn" class="btn btn-primary">Check Density</button>
+                        </div>
+
+                        <div id="results" style="display: none; margin-top: 2rem;">
+                            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                                <thead style="border-bottom: 2px solid var(--border);">
+                                    <tr>
+                                        <th style="padding: 1rem;">Keyword</th>
+                                        <th style="padding: 1rem;">Count</th>
+                                        <th style="padding: 1rem;">Density (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="kw-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('check-btn').addEventListener('click', () => {
+            const text = document.getElementById('kw-input').value.toLowerCase();
+            const words = text.match(/\b\w+\b/g);
+            if (!words) return;
+
+            const counts = {};
+            const stopWords = ['the', 'is', 'at', 'which', 'and', 'on', 'a', 'an', 'to', 'for', 'with', 'in', 'of'];
+
+            words.forEach(w => {
+                if (w.length > 2 && !stopWords.includes(w)) {
+                    counts[w] = (counts[w] || 0) + 1;
+                }
+            });
+
+            const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 10);
+            const total = words.length;
+
+            const tbody = document.getElementById('kw-table-body');
+            tbody.innerHTML = '';
+            sorted.forEach(([word, count]) => {
+                const density = ((count / total) * 100).toFixed(2);
+                tbody.innerHTML += `
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 1rem;">${word}</td>
+                        <td style="padding: 1rem;">${count}</td>
+                        <td style="padding: 1rem;">${density}%</td>
+                    </tr>
+                `;
+            });
+            document.getElementById('results').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

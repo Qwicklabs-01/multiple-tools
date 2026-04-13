@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Loop Architect - Web Audio Sequencer | ToolBox Pro</title>
+    <meta name="description" content="Design custom background beats and musical loops instantly. Free online music sequencer using Web Audio API technology. No-code music creation. Fast and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .sequencer-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin-top: 2rem;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: var(--radius-md);
+        }
+        .step {
+            aspect-ratio: 1;
+            background: #334155;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+        .step.active { background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+        .step.playing { border: 2px solid white; }
+        
+        .track-labels {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Music Loop Architect</h1>
+                            <p>Build custom electronic loops for your projects. Toggle the steps below to create a rhythm and hit play to hear your masterpiece in real-time.</p>
+                        </div>
+                        
+                        <div id="sequencer" class="sequencer-grid">
+                            <!-- 8x4 Grid -->
+                        </div>
+                        <div class="track-labels">
+                            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem; display: flex; gap: 15px;">
+                            <button id="playBtn" class="btn btn-primary" style="flex: 2;"><i class="fas fa-play"></i> Start Sequence</button>
+                            <button id="clearBtn" class="btn btn-secondary" style="flex: 1;"><i class="fas fa-trash"></i> Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const grid = document.getElementById('sequencer');
+        const playBtn = document.getElementById('playBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        
+        const steps = 8;
+        const tracks = 4;
+        let isPlaying = false;
+        let currentStep = 0;
+        let timer = null;
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // Build UI
+        for (let t = 0; t < tracks; t++) {
+            for (let s = 0; s < steps; s++) {
+                const step = document.createElement('div');
+                step.className = 'step';
+                step.dataset.track = t;
+                step.dataset.step = s;
+                step.onclick = () => step.classList.toggle('active');
+                grid.appendChild(step);
+            }
+        }
+
+        function playSound(track) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            // Frequencies for Kick, Snare, Hi-hat, Beep
+            const freqs = [150, 440, 800, 1200];
+            osc.frequency.setValueAtTime(freqs[track], audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        function tick() {
+            const allSteps = document.querySelectorAll('.step');
+            allSteps.forEach(s => s.classList.remove('playing'));
+            
+            const activeSteps = document.querySelectorAll(`.step[data-step="${currentStep}"].active`);
+            activeSteps.forEach(s => {
+                s.classList.add('playing');
+                playSound(parseInt(s.dataset.track));
+            });
+            
+            const currentUI = document.querySelectorAll(`.step[data-step="${currentStep}"]`);
+            currentUI.forEach(s => s.classList.add('playing'));
+
+            currentStep = (currentStep + 1) % steps;
+        }
+
+        playBtn.onclick = () => {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            if (isPlaying) {
+                clearInterval(timer);
+                playBtn.innerHTML = '<i class="fas fa-play"></i> Start Sequence';
+            } else {
+                timer = setInterval(tick, 200);
+                playBtn.innerHTML = '<i class="fas fa-pause"></i> Stop Sequence';
+            }
+            isPlaying = !isPlaying;
+        };
+
+        clearBtn.onclick = () => {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Interest Calculator Pro | ToolBox Pro</title>
+    <meta name="description" content="Calculate compound interest with monthly contributions and annual growth forecasts. Professional financial tool for investors. Free and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Compound Interest Pro</h1>
+                            <p>Forecast your wealth growth with monthly contributions and accurate compound interest modeling.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Initial Balance ($)</label>
+                                <input type="number" id="p" class="tool-input" value="1000">
+                            </div>
+                            <div class="input-group">
+                                <label>Monthly Contribution ($)</label>
+                                <input type="number" id="pmt" class="tool-input" value="100">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Annual Interest Rate (%)</label>
+                                <input type="number" id="r" class="tool-input" value="7" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label>Years to Grow</label>
+                                <input type="number" id="t" class="tool-input" value="10">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate Forecast</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 2rem; border-radius: var(--radius-md); border: 2px solid var(--primary);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Estimated Future Value</p>
+                                <h2 id="finalTotal" style="font-size: 3rem; color: var(--primary); font-weight: 800;">$0.00</h2>
+                                <p style="color: var(--text-muted); margin-top: 0.5rem;">Total Contributions: <span id="rContrib">$0.00</span></p>
+                                <p style="color: var(--text-muted);">Total Interest: <span id="rInterest" style="color: var(--accent); font-weight: 600;">$0.00</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const P = parseFloat(document.getElementById('p').value);
+            const PMT = parseFloat(document.getElementById('pmt').value);
+            const r = parseFloat(document.getElementById('r').value) / 100;
+            const t = parseFloat(document.getElementById('t').value);
+            const n = 12; // Monthly compounding
+
+            if (P >= 0 && t > 0) {
+                // Formula: A = P(1 + r/n)^(nt) + PMT * [((1 + r/n)^(nt) - 1) / (r/n)]
+                const compoundInterestPrincipal = P * Math.pow(1 + r/n, n * t);
+                const compoundInterestSeries = PMT * (Math.pow(1 + r/n, n * t) - 1) / (r/n);
+                
+                const total = compoundInterestPrincipal + compoundInterestSeries;
+                const contrib = P + (PMT * 12 * t);
+                const interest = total - contrib;
+
+                document.getElementById('finalTotal').textContent = '$' + total.toLocaleString(undefined, {maximumFractionDigits: 2});
+                document.getElementById('rContrib').textContent = '$' + contrib.toLocaleString(undefined, {maximumFractionDigits: 2});
+                document.getElementById('rInterest').textContent = '$' + interest.toLocaleString(undefined, {maximumFractionDigits: 2});
+                
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

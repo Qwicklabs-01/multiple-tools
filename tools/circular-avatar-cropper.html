@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Avatar Cropper - Profile Picture Tool | ToolBox Pro</title>
+    <meta name="description" content="Crop any image into a perfect circle for social media avatars instantly. Professional profile picture tool with real-time preview. Free and secure online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .cropper-container-box {
+            width: 100%;
+            height: 400px;
+            background: #f1f5f9;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        #cropImg { max-width: 100%; display: block; }
+        .cropper-view-box, .cropper-face { border-radius: 50% !important; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Circular Avatar Cropper</h1>
+                            <p>Upload a photo and crop it into a perfect circle, ready for use as a professional profile picture on LinkedIn, Twitter, or Instagram.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Profile Photo</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="cropper-container-box">
+                            <img id="cropImg">
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="cropBtn" class="btn btn-primary" style="width: 100%;" disabled>Crop & Download Avatar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const img = document.getElementById('cropImg');
+        const cropBtn = document.getElementById('cropBtn');
+        let cropper = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    img.src = ev.target.result;
+                    if (cropper) cropper.destroy();
+                    cropper = new Cropper(img, {
+                        aspectRatio: 1,
+                        viewMode: 1,
+                        background: false,
+                        ready() {
+                            // Circular masking handled by CSS
+                        }
+                    });
+                    cropBtn.disabled = false;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        cropBtn.onclick = () => {
+            const canvas = cropper.getCroppedCanvas({
+                width: 500,
+                height: 500
+            });
+            const roundedCanvas = document.createElement('canvas');
+            const rCtx = roundedCanvas.getContext('2d');
+            
+            roundedCanvas.width = 500;
+            roundedCanvas.height = 500;
+            
+            rCtx.beginPath();
+            rCtx.arc(250, 250, 250, 0, Math.PI * 2);
+            rCtx.clip();
+            rCtx.drawImage(canvas, 0, 0, 500, 500);
+            
+            const link = document.createElement('a');
+            link.download = 'circle-avatar.png';
+            link.href = roundedCanvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

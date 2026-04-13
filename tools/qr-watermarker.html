@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Watermarker - Link Protection | ToolBox Pro</title>
+    <meta name="description" content="Attach a secure QR code to your images instantly. Professional tool for linking source material and protecting digital assets. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 250px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+        #resCanvas { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>QR Code Watermarker</h1>
+                            <p>Generate a QR code linked to your website or portfolio and overlay it onto your images for easy attribution and security.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Background Image</label>
+                                <input type="file" id="bgInput" class="tool-input" accept="image/*">
+                            </div>
+                            <div class="input-group">
+                                <label>QR Content (URL)</label>
+                                <input type="text" id="qrData" class="tool-input" value="https://toolboxpro.com">
+                            </div>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>QR Size (%)</label>
+                                <input type="range" id="scaling" min="5" max="40" value="15" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Position</label>
+                                <select id="pos" class="tool-input">
+                                    <option value="br">Bottom Right</option>
+                                    <option value="bl">Bottom Left</option>
+                                    <option value="tr">Top Right</option>
+                                    <option value="tl">Top Left</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Watermarked Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const bgInput = document.getElementById('bgInput');
+        const qrData = document.getElementById('qrData');
+        const scaling = document.getElementById('scaling');
+        const pos = document.getElementById('pos');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let bgImg = null;
+        const qrContainer = document.createElement('div');
+        const qrcode = new QRCode(qrContainer, { width: 400, height: 400 });
+
+        function render() {
+            if (!bgImg) return;
+            canvas.width = bgImg.width;
+            canvas.height = bgImg.height;
+            ctx.drawImage(bgImg, 0, 0);
+
+            // Get QR Image from container
+            qrcode.makeCode(qrData.value);
+            const qrCanvas = qrContainer.querySelector('canvas');
+            
+            if (qrCanvas) {
+                const s = scaling.value / 100;
+                const qw = canvas.width * s;
+                const qh = qw;
+                let qx = 0, qy = 0;
+                const margin = canvas.width * 0.05;
+
+                switch(pos.value) {
+                    case 'br': qx = canvas.width - qw - margin; qy = canvas.height - qh - margin; break;
+                    case 'bl': qx = margin; qy = canvas.height - qh - margin; break;
+                    case 'tr': qx = canvas.width - qw - margin; qy = margin; break;
+                    case 'tl': qx = margin; qy = margin; break;
+                }
+
+                ctx.drawImage(qrCanvas, qx, qy, qw, qh);
+            }
+            downloadBtn.disabled = false;
+        }
+
+        bgInput.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                bgImg = new Image();
+                bgImg.onload = render;
+                bgImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        [qrData, scaling, pos].forEach(i => i.oninput = render);
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'qr-watermarked.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

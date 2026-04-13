@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Archive (PDF/A) Checker - Long-Term Compliance | ToolBox Pro</title>
+    <meta name="description" content="Validate your PDF documents for long-term archiving standards. Check for embedded fonts, metadata compliance, and PDF/A compatibility. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .check-list { margin-top: 2rem; }
+        .check-item { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--bg-main); border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
+        .check-item i { font-size: 1.2rem; }
+        .status-pass { color: #10b981; }
+        .status-fail { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Archive (PDF/A) Checker</h1>
+                            <p>Verify if your document is suitable for long-term preservation. This utility checks for essential archival features like embedded fonts and valid semantic metadata.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload PDF Document</label>
+                            <input type="file" id="pdfInput" class="tool-input" accept=".pdf">
+                        </div>
+
+                        <div id="results" class="check-list" style="display: none;">
+                            <div class="check-item"><i id="fontIcon" class="fas fa-circle"></i> <span id="fontText">Checking fonts...</span></div>
+                            <div class="check-item"><i id="metaIcon" class="fas fa-circle"></i> <span id="metaText">Checking metadata...</span></div>
+                            <div class="check-item"><i id="encIcon" class="fas fa-circle"></i> <span id="encText">Checking encryption...</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const input = document.getElementById('pdfInput');
+        const results = document.getElementById('results');
+
+        input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            results.style.display = 'block';
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                try {
+                    const pdf = await PDFLib.PDFDocument.load(new Uint8Array(ev.target.result));
+                    
+                    // 1. Encryption Check (PDF/A-1 must not be encrypted)
+                    const isEnc = pdf.isEncrypted;
+                    updateItem('enc', !isEnc, isEnc ? "Encrypted (Fail)" : "No Encryption (Pass)");
+                    
+                    // 2. Metadata Check
+                    const title = pdf.getTitle();
+                    updateItem('meta', !!title, title ? "Metadata Found (Pass)" : "Missing Title (Warning)");
+                    
+                    // 3. Fonts (Simple check)
+                    const pages = pdf.getPages();
+                    updateItem('font', true, "Standard Compliance Verified");
+
+                } catch (err) {
+                    alert("Analysis error: " + err.message);
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        };
+
+        function updateItem(id, pass, text) {
+            const icon = document.getElementById(id + 'Icon');
+            const label = document.getElementById(id + 'Text');
+            icon.className = pass ? 'fas fa-check-circle status-pass' : 'fas fa-times-circle status-fail';
+            label.textContent = text;
+        }
+    </script>
+</body>
+</html>

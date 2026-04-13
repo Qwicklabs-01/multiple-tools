@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Stopwatch & Lap Timer | ToolBox Pro</title>
+    <meta name="description" content="A precision stopwatch with lap timing capabilities. Millisecond-accurate digital timer for sports, study, and productivity. Fast, free, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            font-family: monospace;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+        .lap-list {
+            margin-top: 2rem;
+            max-height: 200px;
+            overflow-y: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+        .lap-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px dashed var(--border);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Stopwatch & Lap Timer</h1>
+                            <p>Track time with precision. Perfect for workouts, cooking, and productivity sessions.</p>
+                        </div>
+                        
+                        <div id="display" class="timer-display">00:00:00.00</div>
+
+                        <div class="tool-actions">
+                            <button id="startBtn" class="btn btn-primary" style="flex: 1;">Start</button>
+                            <button id="lapBtn" class="btn btn-secondary" style="flex: 1;" disabled>Lap</button>
+                            <button id="resetBtn" class="btn btn-secondary" style="flex: 1;">Reset</button>
+                        </div>
+
+                        <div id="lapContainer" class="lap-list" style="display: none;">
+                            <label>Laps</label>
+                            <div id="laps"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        let startTime, elapsedTime = 0, timerInterval;
+        const display = document.getElementById('display');
+        const startBtn = document.getElementById('startBtn');
+        const lapBtn = document.getElementById('lapBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const lapContainer = document.getElementById('lapContainer');
+        const laps = document.getElementById('laps');
+
+        function timeToString(time) {
+            let diffInHrs = time / 3600000;
+            let hh = Math.floor(diffInHrs);
+            let diffInMin = (diffInHrs - hh) * 60;
+            let mm = Math.floor(diffInMin);
+            let diffInSec = (diffInMin - mm) * 60;
+            let ss = Math.floor(diffInSec);
+            let diffInMs = (diffInSec - ss) * 100;
+            let ms = Math.floor(diffInMs);
+            let formattedMM = mm.toString().padStart(2, "0");
+            let formattedSS = ss.toString().padStart(2, "0");
+            let formattedMS = ms.toString().padStart(2, "0");
+            let formattedHH = hh.toString().padStart(2, "0");
+            return `${formattedHH}:${formattedMM}:${formattedSS}.${formattedMS}`;
+        }
+
+        function print(txt) { display.innerHTML = txt; }
+
+        function start() {
+            startTime = Date.now() - elapsedTime;
+            timerInterval = setInterval(function printTime() {
+                elapsedTime = Date.now() - startTime;
+                print(timeToString(elapsedTime));
+            }, 10);
+            showButton("STOP");
+            lapBtn.disabled = false;
+        }
+
+        function stop() {
+            clearInterval(timerInterval);
+            showButton("START");
+            lapBtn.disabled = true;
+        }
+
+        function reset() {
+            clearInterval(timerInterval);
+            print("00:00:00.00");
+            elapsedTime = 0;
+            showButton("START");
+            laps.innerHTML = "";
+            lapContainer.style.display = 'none';
+            lapBtn.disabled = true;
+        }
+
+        function lap() {
+            lapContainer.style.display = 'block';
+            const li = document.createElement("div");
+            li.className = 'lap-item';
+            li.innerHTML = `<span>Lap ${laps.childElementCount + 1}</span> <span>${display.innerText}</span>`;
+            laps.prepend(li);
+        }
+
+        function showButton(buttonKey) {
+            startBtn.innerHTML = buttonKey === "STOP" ? "Stop" : "Start";
+            startBtn.classList.toggle('btn-accent', buttonKey === "STOP");
+        }
+
+        startBtn.addEventListener("click", () => {
+            if (startBtn.innerHTML === "Start") start();
+            else stop();
+        });
+
+        resetBtn.addEventListener("click", reset);
+        lapBtn.addEventListener("click", lap);
+    </script>
+</body>
+</html>

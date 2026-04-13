@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typography & Layout AI Helper - Visual Hierarchy | ToolBox Pro</title>
+    <meta name="description" content="Design professional visual hierarchies and layouts instantly. Professional typography tool for designers and front-end developers. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .layout-canvas {
+            width: 100%;
+            height: 500px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            position: relative;
+            margin-top: 2rem;
+            box-shadow: var(--shadow-xl);
+            padding: 40px;
+            overflow: hidden;
+            color: #1e293b;
+        }
+        .canvas-heading { font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+        .canvas-body { font-size: 1.1rem; line-height: 1.6; opacity: 0.8; }
+        .canvas-accent { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); margin-bottom: 10px; }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Typography & Layout AI Helper</h1>
+                            <p>Explore professional visual balance. Adjust weights, sizes, and spacing to see how information architecture impacts user attention and brand feeling.</p>
+                        </div>
+                        
+                        <div id="canvas" class="layout-canvas">
+                            <div id="accent" class="canvas-accent">New Collection 2026</div>
+                            <h1 id="heading" class="canvas-heading" contenteditable="true">The Future of Digital Interaction</h1>
+                            <p id="body" class="canvas-body" contenteditable="true">Our mission is to bridge the gap between human intuition and machine intelligence through seamless design and high-fidelity interfaces.</p>
+                        </div>
+
+                        <div class="controls-grid">
+                            <div class="input-group">
+                                <label>Heading Size</label>
+                                <input type="range" id="hSize" min="2" max="6" step="0.1" value="3.5" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Tracking (Spacing)</label>
+                                <input type="range" id="tracking" min="-5" max="10" value="0" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Accent Color</label>
+                                <input type="color" id="color" value="#3b82f6" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;">Download Layout Concept</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const hSize = document.getElementById('hSize');
+        const tracking = document.getElementById('tracking');
+        const color = document.getElementById('color');
+        
+        const h = document.getElementById('heading');
+        const a = document.getElementById('accent');
+
+        function update() {
+            h.style.fontSize = hSize.value + 'rem';
+            h.style.letterSpacing = (tracking.value / 2) + 'px';
+            a.style.color = color.value;
+        }
+
+        [hSize, tracking, color].forEach(i => i.oninput = update);
+
+        document.getElementById('downloadBtn').onclick = () => {
+            html2canvas(document.getElementById('canvas')).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'typography-concept.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        };
+        
+        update();
+    </script>
+</body>
+</html>

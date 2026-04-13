@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideal Body Weight Calculator | ToolBox Pro</title>
+    <meta name="description" content="Find your Ideal Body Weight (IBW) instantly based on height and gender. Professional health assessment tool using standard clinical formulas.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Ideal Body Weight Calc</h1>
+                            <p>Calculate your healthy weight range based on your height and gender using the Devine and Robinson formulas.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Gender</label>
+                                <select id="gender" class="tool-input">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Height (cm)</label>
+                                <input type="number" id="hCm" class="tool-input" value="175">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate IBW</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem; text-align: center;">
+                            <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Devine Formula Result</p>
+                                <h2 id="rDevine" style="font-size: 3rem; color: var(--primary); font-weight: 800;">0.0 kg</h2>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">This estimate is based on established clinical benchmarks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const hCm = parseFloat(document.getElementById('hCm').value);
+            const gender = document.getElementById('gender').value;
+            
+            if (hCm > 0) {
+                // Height in inches
+                const hIn = hCm / 2.54;
+                const inchesOver5ft = Math.max(0, hIn - 60);
+                
+                let ibw;
+                if (gender === 'male') {
+                    ibw = 50 + (2.3 * inchesOver5ft);
+                } else {
+                    ibw = 45.5 + (2.3 * inchesOver5ft);
+                }
+
+                document.getElementById('rDevine').textContent = ibw.toFixed(1) + ' kg';
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

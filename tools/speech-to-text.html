@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech-to-Text Online Transcriber | ToolBox Pro</title>
+    <meta name="description" content="Voice-to-text converter. Transcribe your speech into written text in real-time. Fast, free, and secure online transcription tool using web APIs.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Speech-to-Text</h1>
+                            <p>Speak into your microphone to transcribe your voice into written text.</p>
+                        </div>
+                        <div class="pomo-container" style="padding: 2rem; border-radius: var(--radius-md); background: hsla(var(--primary-hsl), 0.05);">
+                            <div id="output" style="min-height: 150px; text-align: left; background: white; padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); color: #000; font-size: 1.1rem; line-height: 1.6;">
+                                Click 'Start Listening' and speak...
+                            </div>
+                        </div>
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="start-btn" class="btn btn-primary" style="width: 100%;">Start Listening</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const btn = document.getElementById('start-btn');
+        const output = document.getElementById('output');
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const rec = new Recognition();
+            rec.continuous = true;
+            rec.interimResults = true;
+
+            let isListing = false;
+
+            btn.onclick = () => {
+                if (!isListing) {
+                    rec.start();
+                    btn.textContent = 'Stop Listening';
+                    btn.style.background = '#ef4444';
+                    output.textContent = 'I am listening...';
+                } else {
+                    rec.stop();
+                    btn.textContent = 'Start Listening';
+                    btn.style.background = 'var(--primary)';
+                }
+                isListing = !isListing;
+            };
+
+            rec.onresult = (event) => {
+                let final = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        final += event.results[i][0].transcript;
+                    }
+                }
+                if (final) output.textContent = final;
+            };
+        } else {
+            btn.disabled = true;
+            output.textContent = "Speech Recognition is not supported in this browser. Please try Chrome.";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON to CSV Converter - Developer Tool | ToolBox Pro</title>
+    <meta name="description" content="Convert your JSON arrays to cleaner CSV format instantly. Professional tool for data migration and analysts. Free, fast, and secure online data converter.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>JSON to CSV</h1>
+                            <p>Translate structured JSON arrays into CSV format for use in spreadsheets and database imports.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>JSON Array Input</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder='[{"name": "John", "age": 30}, {"name": "Jane", "age": 25}]'></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to CSV</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>CSV Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('convertBtn').onclick = () => {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) return;
+            try {
+                const arr = JSON.parse(input);
+                if (!Array.isArray(arr)) throw new Error("Input must be an array of objects.");
+
+                const headers = Object.keys(arr[0]);
+                const csv = [
+                    headers.join(','), // Header row
+                    ...arr.map(row => headers.map(fieldName => JSON.stringify(row[fieldName])).join(','))
+                ].join('\n');
+
+                document.getElementById('outputText').value = csv;
+            } catch (e) {
+                document.getElementById('outputText').value = "Error: " + e.message;
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Hash Matcher - Bulk Verification | ToolBox Pro</title>
+    <meta name="description" content="Compare lists of hashes instantly to identify matches and duplicates. Professional tool for security audits and file grouping. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>File Hash Matcher</h1>
+                            <p>Bulk compare multiple hashes to find duplicates or verify a set of files against a known whitelist.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Source Hash List (One per line)</label>
+                                <textarea id="list1" class="tool-textarea" placeholder="hash1&#10;hash2..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label>Target Hash List (To match against)</label>
+                                <textarea id="list2" class="tool-textarea" placeholder="hashA&#10;hashB..."></textarea>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="matchBtn" class="btn btn-primary" style="width: 100%;">Find Matches</button>
+                        </div>
+                        
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Matching Hashes Found</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                            <p id="stats" style="margin-top: 0.8rem; font-size: 0.9rem; color: var(--text-muted);"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('matchBtn').onclick = () => {
+            const l1 = document.getElementById('list1').value.toLowerCase().split(/\r?\n/).map(s => s.trim()).filter(s => s);
+            const l2 = document.getElementById('list2').value.toLowerCase().split(/\r?\n/).map(s => s.trim()).filter(s => s);
+            
+            const set2 = new Set(l2);
+            const matches = l1.filter(h => set2.has(h));
+            
+            document.getElementById('outputText').value = [...new Set(matches)].join('\n');
+            document.getElementById('stats').textContent = `Found ${matches.length} matches out of ${l1.length} source entries.`;
+            document.getElementById('results').style.display = 'block';
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Text Scanner - Image to Text | ToolBox Pro</title>
+    <meta name="description" content="Extract text from images and scanned documents instantly. Professional Optical Character Recognition (OCR) tool with high accuracy. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>OCR Text Scanner</h1>
+                            <p>Upload a photo of a document, a business card, or a screenshot to instantly extract the written text into an editable format.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Scanned Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div id="loader" style="display: none; text-align: center; margin-top: 1rem; color: var(--primary);">
+                            <i class="fas fa-spinner fa-spin"></i> Initializing OCR Engine...
+                        </div>
+
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Extracted Text Content</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy Text</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="height: 300px; background: var(--bg-main); font-family: sans-serif;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script>
+        const input = document.getElementById('imgInput');
+        const output = document.getElementById('outputText');
+        const loader = document.getElementById('loader');
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            loader.style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+
+            Tesseract.recognize(
+                file,
+                'eng',
+                { logger: m => {
+                    if (m.status === 'recognizing text') {
+                        loader.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Recognizing: ${Math.round(m.progress * 100)}%`;
+                    }
+                }}
+            ).then(({ data: { text } }) => {
+                output.value = text;
+                document.getElementById('results').style.display = 'block';
+                loader.style.display = 'none';
+            }).catch(err => {
+                alert("OCR Error: " + err.message);
+                loader.style.display = 'none';
+            });
+        };
+
+        document.getElementById('copyBtn').onclick = () => {
+            navigator.clipboard.writeText(output.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy Text', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Advice Generator - Daily Wisdom | ToolBox Pro</title>
+    <meta name="description" content="Get a random piece of practical advice or wisdom instantly. Fun tool for daily inspiration and reflection. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .advice-card {
+            background: var(--bg-main);
+            padding: 4rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+        .advice-text { font-size: 2.2rem; font-weight: 700; color: var(--primary); font-style: italic; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Advice</h1>
+                            <p>Generate a unique piece of practical or philosophical advice to brighten your day and offer a new perspective.</p>
+                        </div>
+                        
+                        <div id="adviceArea" class="advice-card">
+                            <i class="fas fa-quote-left" style="color: var(--accent); font-size: 2.5rem; margin-bottom: 1.5rem;"></i>
+                            <div id="aText" class="advice-text">Wait for the moment.</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Get New Advice</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const advice = [
+            "Your limitation—it's only your imagination.",
+            "Push yourself, because no one else is going to do it for you.",
+            "Sometimes later becomes never. Do it now.",
+            "Great things never come from comfort zones.",
+            "Dream it. Wish it. Do it.",
+            "Success doesn’t just find you. You have to go out and get it.",
+            "The harder you work for something, the greater you’ll feel when you achieve it.",
+            "Dream bigger. Do bigger.",
+            "Don’t stop when you’re tired. Stop when you’re done.",
+            "Wake up with determination. Go to bed with satisfaction.",
+            "Do something today that your future self will thank you for.",
+            "Little things make big days.",
+            "It’s going to be hard, but hard does not mean impossible.",
+            "Don’t wait for opportunity. Create it.",
+            "Sometimes we’re tested not to show our weaknesses, but to discover our strengths.",
+            "The key to success is to focus on goals, not obstacles.",
+            "Dream it. Believe it. Build it.",
+            "Hard work beats talent when talent doesn’t work hard."
+        ];
+
+        const genBtn = document.getElementById('genBtn');
+        const aText = document.getElementById('aText');
+
+        function generate() {
+            aText.style.opacity = '0';
+            setTimeout(() => {
+                aText.textContent = advice[Math.floor(Math.random() * advice.length)];
+                aText.style.opacity = '1';
+                aText.style.transition = 'opacity 0.3s ease';
+            }, 300);
+        }
+
+        genBtn.onclick = generate;
+        generate(); // Init
+    </script>
+</body>
+</html>

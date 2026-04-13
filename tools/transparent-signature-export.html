@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transparent Signature Export - Background Remover | ToolBox Pro</title>
+    <meta name="description" content="Convert your scanned signature into a clean, transparent PNG. Professional background removal tool for digital signatures. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .image-preview-container {
+            width: 100%;
+            min-height: 200px;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.5rem;
+            position: relative;
+            background: repeating-conic-gradient(#f0f0f0 0% 25%, #fff 0% 50%) 50% / 20px 20px;
+        }
+        #previewCanvas { max-width: 100%; max-height: 400px; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Transparent Signature Export</h1>
+                            <p>Upload a photo of your signature on white paper. We will instantly remove the background and provide a clean transparent PNG.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Signature Photo</label>
+                            <input type="file" id="imageInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Sensitivity (Threshold)</label>
+                                <input type="range" id="threshold" min="0" max="255" value="200" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div class="image-preview-container">
+                            <canvas id="previewCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Transparent PNG</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('imageInput');
+        const threshold = document.getElementById('threshold');
+        const canvas = document.getElementById('previewCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let originalImg = null;
+
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    originalImg = new Image();
+                    originalImg.onload = process;
+                    originalImg.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        threshold.oninput = process;
+
+        function process() {
+            if (!originalImg) return;
+
+            canvas.width = originalImg.width;
+            canvas.height = originalImg.height;
+            ctx.drawImage(originalImg, 0, 0);
+
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+            const thres = parseInt(threshold.value);
+
+            for (let i = 0; i < data.length; i += 4) {
+                const r = data[i];
+                const g = data[i + 1];
+                const b = data[i + 2];
+                
+                // If the pixel is brighter than the threshold, make it transparent
+                const brightness = (r + g + b) / 3;
+                if (brightness > thres) {
+                    data[i + 3] = 0;
+                }
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+            downloadBtn.disabled = false;
+        }
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'transparent-signature.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

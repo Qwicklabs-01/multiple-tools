@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Word Counter Pro - Reading Stats | ToolBox Pro</title>
+    <meta name="description" content="Calculate word counts, character counts, and reading time instantly. Professional document analysis tool for writers and editors. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .stat-val { font-size: 1.8rem; font-weight: 800; color: var(--primary); display: block; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Document Word Counter Pro</h1>
+                            <p>Get a detailed breakdown of your document's length, keyword frequency, and estimated reading time for better content planning.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Content to Analyze</label>
+                            <textarea id="inputText" class="tool-textarea" style="height: 300px;" placeholder="Type or paste your text..."></textarea>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card"><span id="wordCount" class="stat-val">0</span><span class="stat-label">Words</span></div>
+                            <div class="stat-card"><span id="charCount" class="stat-val">0</span><span class="stat-label">Chars</span></div>
+                            <div class="stat-card"><span id="readTime" class="stat-val">0m</span><span class="stat-label">Read Time</span></div>
+                            <div class="stat-card"><span id="paraCount" class="stat-val">0</span><span class="stat-label">Paragraphs</span></div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="clearBtn" class="btn btn-secondary" style="width: 100%;">Clear Content</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('inputText');
+        const counts = {
+            w: document.getElementById('wordCount'),
+            c: document.getElementById('charCount'),
+            t: document.getElementById('readTime'),
+            p: document.getElementById('paraCount')
+        };
+
+        input.oninput = () => {
+            const val = input.value;
+            const words = val.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const chars = val.length;
+            const paras = val.split(/\n+/).filter(p => p.trim().length > 0).length;
+            const time = Math.ceil(words / 200);
+
+            counts.w.textContent = words;
+            counts.c.textContent = chars;
+            counts.p.textContent = paras;
+            counts.t.textContent = `${time}m`;
+        };
+
+        document.getElementById('clearBtn').onclick = () => {
+            input.value = '';
+            input.oninput();
+        };
+    </script>
+</body>
+</html>

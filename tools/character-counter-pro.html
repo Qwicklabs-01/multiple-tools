@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter Pro - Text Analytics Tool | ToolBox Pro</title>
+    <meta name="description" content="Count characters with and without spaces, words, sentences, and paragraphs instantly. Professional text analysis tool for writers and developers. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Character Counter Pro</h1>
+                            <p>Get a comprehensive metric breakdown of your text including deep character counts, word density, and structural analysis.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="inputText" class="tool-textarea" style="height: 200px;" placeholder="Start typing or paste your text here..."></textarea>
+                        </div>
+                        
+                        <div id="results" class="output-group" style="margin-top: 2rem;">
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: center;">
+                                    <h3 id="charWith" style="font-size: 2.22rem; color: var(--primary);">0</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Chars (With Spaces)</p>
+                                </div>
+                                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: center;">
+                                    <h3 id="charWithout" style="font-size: 2.22rem; color: var(--accent);">0</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Chars (No Spaces)</p>
+                                </div>
+                                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: center;">
+                                    <h3 id="wordCount" style="font-size: 2.22rem; color: var(--primary);">0</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Words</p>
+                                </div>
+                                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: center;">
+                                    <h3 id="sentCount" style="font-size: 2.22rem; color: var(--accent);">0</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Sentences</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('inputText');
+
+        input.oninput = () => {
+            const val = input.value;
+            
+            document.getElementById('charWith').textContent = val.length;
+            document.getElementById('charWithout').textContent = val.replace(/\s/g, '').length;
+            document.getElementById('wordCount').textContent = val.trim() ? val.trim().split(/\s+/).length : 0;
+            document.getElementById('sentCount').textContent = val.trim() ? val.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+        };
+    </script>
+</body>
+</html>

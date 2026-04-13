@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML to YAML Converter - Developer Tool | ToolBox Pro</title>
+    <meta name="description" content="Convert XML data to clean YAML format instantly. Professional grade client-side data conversion for web developers and analysts.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>XML to YAML</h1>
+                            <p>Translate XML data structures into human-readable YAML. Perfect for configuration and data migration.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input XML</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder='<root><user id="1"><name>John</name></user></root>'></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to YAML</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>YAML Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        function xmlToObj(xml) {
+            const result = {};
+            const nodes = xml.childNodes;
+            for (let i = 0; i < nodes.length; i++) {
+                const node = nodes[i];
+                if (node.nodeType === 1) { // Element
+                    const name = node.nodeName;
+                    const value = nodes.length === 1 && node.childNodes.length === 0 ? "" : xmlToObj(node);
+                    if (result[name]) {
+                        if (!Array.isArray(result[name])) {
+                            result[name] = [result[name]];
+                        }
+                        result[name].push(value);
+                    } else {
+                        result[name] = value;
+                    }
+                } else if (node.nodeType === 3) { // Text
+                    const value = node.nodeValue.trim();
+                    if (value) return value;
+                }
+            }
+            return result;
+        }
+
+        function objToYaml(obj, indent = 0) {
+            let yaml = '';
+            const padding = '  '.repeat(indent);
+            if (typeof obj !== 'object' || obj === null) {
+                return ` ${obj}\n`;
+            }
+            for (let key in obj) {
+                const value = obj[key];
+                if (Array.isArray(value)) {
+                    yaml += `${padding}${key}:\n`;
+                    value.forEach(item => {
+                        yaml += `${padding}-`;
+                        yaml += objToYaml(item, indent + 1).replace(/^/, '');
+                    });
+                } else if (typeof value === 'object') {
+                    yaml += `${padding}${key}:\n${objToYaml(value, indent + 1)}`;
+                } else {
+                    yaml += `${padding}${key}: ${value}\n`;
+                }
+            }
+            return yaml;
+        }
+
+        document.getElementById('convertBtn').onclick = function() {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) return;
+            try {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(input, "text/xml");
+                if (xmlDoc.getElementsByTagName("parsererror").length > 0) throw new Error("Invalid XML");
+                
+                const obj = xmlToObj(xmlDoc);
+                document.getElementById('outputText').value = objToYaml(obj);
+            } catch (e) {
+                document.getElementById('outputText').value = "Error: " + e.message;
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.value) return;
+            navigator.clipboard.writeText(out.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

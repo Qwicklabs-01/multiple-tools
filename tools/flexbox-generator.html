@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Flexbox Generator - CSS Layout Tool | ToolBox Pro</title>
+    <meta name="description" content="Design modern CSS Flexbox layouts visually. Real-time preview and instant CSS code generation. Best tool for web designers and developers.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .flex-preview-area {
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            min-height: 250px;
+            display: flex;
+            border: 1px dashed var(--border);
+        }
+        .flex-item {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            margin: 5px;
+            border-radius: 4px;
+            min-width: 60px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Flexbox Generator</h1>
+                            <p>Visually design your flexbox layout and get the CSS code.</p>
+                        </div>
+
+                        <div class="flex-preview-area" id="flex-p">
+                            <div class="flex-item">1</div>
+                            <div class="flex-item">2</div>
+                            <div class="flex-item">3</div>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>flex-direction</label>
+                                <select id="flex-dir" class="tool-input">
+                                    <option value="row">row</option>
+                                    <option value="column">column</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>justify-content</label>
+                                <select id="flex-jc" class="tool-input">
+                                    <option value="flex-start">flex-start</option>
+                                    <option value="center">center</option>
+                                    <option value="flex-end">flex-end</option>
+                                    <option value="space-between">space-between</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="output-group">
+                            <label>CSS Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="css-out">display: flex;</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const p = document.getElementById('flex-p');
+        const out = document.getElementById('css-out');
+        const dir = document.getElementById('flex-dir');
+        const jc = document.getElementById('flex-jc');
+
+        function update() {
+            p.style.flexDirection = dir.value;
+            p.style.justifyContent = jc.value;
+            out.textContent = `display: flex;\nflex-direction: ${dir.value};\njustify-content: ${jc.value};`;
+        }
+
+        [dir, jc].forEach(el => el.addEventListener('change', update));
+        update();
+    </script>
+</body>
+</html>

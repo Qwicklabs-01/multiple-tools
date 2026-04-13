@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Fact Generator | ToolBox Pro</title>
+    <meta name="description" content="Discover amazing and fascinating random facts instantly. Fun educational tool for social media and trivia lovers. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .fact-card {
+            background: var(--bg-main);
+            padding: 4rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+        .fact-text { font-size: 2.2rem; font-weight: 700; color: var(--accent); margin-bottom: 1.5rem; line-height: 1.2; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Fun Fact Generator</h1>
+                            <p>Expand your knowledge with surprising and obscure facts about science, history, and the natural world.</p>
+                        </div>
+                        
+                        <div id="factArea" class="fact-card">
+                            <i class="fas fa-lightbulb" style="color: var(--primary); font-size: 2.5rem; margin-bottom: 1.5rem;"></i>
+                            <div id="fText" class="fact-text">Did you know?</div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Get New Fun Fact</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const facts = [
+            "Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still perfectly edible.",
+            "Octopuses have three hearts and blue blood.",
+            "Bananas are berries, but strawberries aren't.",
+            "There are more trees on Earth than stars in the Milky Way.",
+            "The heart of a shrimp is located in its head.",
+            "A snail can sleep for three years.",
+            "The fingerprints of a koala are so indistinguishable from humans that they have on occasion been confused at crime scenes.",
+            "The Eiffel Tower can be 15 cm taller during the summer, due to thermal expansion.",
+            "Sloths can hold their breath longer than dolphins.",
+            "It is impossible for most people to lick their own elbow.",
+            "A group of flamingos is called a 'flamboyance'.",
+            "Wombat poop is cube-shaped.",
+            "The first oranges weren't orange.",
+            "A single strand of spaghetti is called a 'spaghetto'.",
+            "Scotland has 421 words for 'snow'.",
+            "Cleopatra lived closer to the invention of the iPhone than she did to the building of the Great Pyramid.",
+            "Humans share 50% of their DNA with bananas.",
+            "The surface of Mars is lower than the surface of the Earth's oceans."
+        ];
+
+        const genBtn = document.getElementById('genBtn');
+        const fText = document.getElementById('fText');
+
+        function generate() {
+            fText.style.opacity = '0';
+            setTimeout(() => {
+                fText.textContent = facts[Math.floor(Math.random() * facts.length)];
+                fText.style.opacity = '1';
+                fText.style.transition = 'opacity 0.3s ease';
+            }, 300);
+        }
+
+        genBtn.onclick = generate;
+        generate(); // Init
+    </script>
+</body>
+</html>

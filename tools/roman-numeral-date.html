@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roman Numeral Date Converter - Aesthetic Pro | ToolBox Pro</title>
+    <meta name="description" content="Convert any date into beautiful Roman numerals instantly. Perfect for tattoos, designs, and historical contexts. Free, fast, and secure online converter.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .roman-card {
+            background: var(--bg-main);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.4s ease;
+        }
+        .roman-display { font-size: 2.8rem; font-weight: 800; color: var(--primary); letter-spacing: 5px; margin-bottom: 0.5rem; }
+        .roman-meta { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Roman Numeral Date</h1>
+                            <p>Translate standard calendar dates into aesthetic and classical Roman numeral notation (Day / Month / Year).</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Pick a Date</label>
+                            <input type="date" id="dateInput" class="tool-input">
+                        </div>
+                        <div class="tool-actions">
+                            <button id="convertBtn" class="btn btn-primary" style="width: 100%;">Convert to Roman</button>
+                        </div>
+
+                        <div id="displayArea" class="roman-card" style="display: none;">
+                            <div id="rDisp" class="roman-display">XXIV.X.MMXXIV</div>
+                            <div id="sDisp" class="roman-meta">Oct 24, 2024</div>
+                            <button class="btn btn-primary" id="copyBtn" style="margin-top: 1.5rem;">Copy Roman Date</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const dateInput = document.getElementById('dateInput');
+        dateInput.valueAsDate = new Date();
+
+        function toRoman(num) {
+            const map = { M: 1000, CM: 900, D: 500, CD: 400, C: 100, XC: 90, L: 50, XL: 40, X: 10, IX: 9, V: 5, IV: 4, I: 1 };
+            let result = '';
+            for (let i in map) {
+                while (num >= map[i]) {
+                    result += i;
+                    num -= map[i];
+                }
+            }
+            return result;
+        }
+
+        document.getElementById('convertBtn').onclick = () => {
+            const val = dateInput.value;
+            if (val) {
+                const [y, m, d] = val.split('-').map(Number);
+                const romanStr = `${toRoman(d)} . ${toRoman(m)} . ${toRoman(y)}`;
+                document.getElementById('rDisp').textContent = romanStr;
+                document.getElementById('sDisp').textContent = new Date(val).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                document.getElementById('displayArea').style.display = 'flex';
+            }
+        };
+
+        document.getElementById('copyBtn').onclick = () => {
+            navigator.clipboard.writeText(document.getElementById('rDisp').textContent).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy Roman Date', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

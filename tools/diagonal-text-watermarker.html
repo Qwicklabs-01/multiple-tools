@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagonal Text Watermarker - Pro Asset Protection | ToolBox Pro</title>
+    <meta name="description" content="Protect your photos with a professional diagonal text watermark. High-impact security for digital assets. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .preview-pane {
+            width: 100%;
+            min-height: 250px;
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+        #resCanvas { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Diagonal Text Watermarker</h1>
+                            <p>Apply a bold diagonal watermark string across your entire image to effectively prevent screenshots and unauthorized downloads.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Upload Image</label>
+                            <input type="file" id="imgInput" class="tool-input" accept="image/*">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Watermark Text</label>
+                            <input type="text" id="watermark" class="tool-input" value="CONFIDENTIAL">
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Opacity (%)</label>
+                                <input type="range" id="opacity" min="5" max="100" value="15" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Font Scaling</label>
+                                <input type="range" id="scaling" min="10" max="200" value="100" class="tool-input">
+                            </div>
+                        </div>
+
+                        <div class="preview-pane">
+                            <canvas id="resCanvas"></canvas>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="downloadBtn" class="btn btn-primary" style="width: 100%;" disabled>Download Watermarked Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const imgInput = document.getElementById('imgInput');
+        const watermark = document.getElementById('watermark');
+        const opacityInput = document.getElementById('opacity');
+        const scalingInput = document.getElementById('scaling');
+        const canvas = document.getElementById('resCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let currentImg = null;
+
+        function render() {
+            if (!currentImg) return;
+            canvas.width = currentImg.width;
+            canvas.height = currentImg.height;
+            ctx.drawImage(currentImg, 0, 0);
+
+            // Calculate diagonal angle and font size
+            const angle = Math.atan2(canvas.height, canvas.width);
+            const diagonalLength = Math.sqrt(Math.pow(canvas.width, 2) + Math.pow(canvas.height, 2));
+            const fontSize = (diagonalLength / watermark.value.length) * (scalingInput.value / 100);
+
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate(angle);
+            ctx.font = `bold ${fontSize}px sans-serif`;
+            ctx.fillStyle = `rgba(255, 255, 255, ${opacityInput.value / 100})`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Draw text multiple times vertically if it's too thin? No, just central for now.
+            ctx.fillText(watermark.value, 0, 0);
+            ctx.restore();
+
+            downloadBtn.disabled = false;
+        }
+
+        imgInput.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentImg = new Image();
+                currentImg.onload = render;
+                currentImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        [watermark, opacityInput, scalingInput].forEach(i => i.oninput = render);
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'diagonal-watermark.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+</html>

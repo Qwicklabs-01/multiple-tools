@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Formatter & Beautifier - Developer Tool | ToolBox Pro</title>
+    <meta name="description" content="Format and beautify your raw SQL queries instantly. Professional grade client-side SQL formatter for developers. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>SQL Formatter</h1>
+                            <p>Clean up messy SQL queries with standardized indentation and keyword capitalization.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Raw SQL Query</label>
+                            <textarea id="inputText" class="tool-textarea" placeholder="select * from users where id = 1"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="formatBtn" class="btn btn-primary" style="width: 100%;">Beautify SQL</button>
+                        </div>
+                        <div class="output-group" style="margin-top: 2rem;">
+                            <label>Formatted Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <code id="outputText" class="output-box" style="display: block; white-space: pre-wrap; min-height: 80px; font-family: monospace;"></code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('formatBtn').onclick = function() {
+            let sql = document.getElementById('inputText').value;
+            const keywords = ['SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'JOIN', 'LEFT', 'RIGHT', 'INNER', 'OUTER', 'ON', 'GROUP BY', 'ORDER BY', 'LIMIT', 'OFFSET', 'UPDATE', 'SET', 'INSERT INTO', 'VALUES', 'DELETE', 'CREATE TABLE', 'DROP TABLE'];
+            
+            // Basic formatting logic
+            let formatted = sql.replace(/\s+/g, ' ').trim();
+            keywords.forEach(kw => {
+                const regex = new RegExp('\\b' + kw + '\\b', 'gi');
+                formatted = formatted.replace(regex, '\n' + kw);
+            });
+            
+            document.getElementById('outputText').textContent = formatted.trim();
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            const out = document.getElementById('outputText');
+            if (!out.textContent) return;
+            navigator.clipboard.writeText(out.textContent).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Identity Playground - Mockup Studio | ToolBox Pro</title>
+    <meta name="description" content="Test your brand identity across multiple professional mockups instantly. Visualize your logo and colors on mobile, web, and social media. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .playground-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+        .mockup {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .mock-device {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-xl);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .mock-logo { width: 60px; height: 60px; border-radius: 50%; background: #3b82f6; margin-bottom: 10px; }
+        .mock-line { width: 80%; height: 8px; background: #e2e8f0; border-radius: 4px; margin: 4px 0; }
+        
+        .iphone { aspect-ratio: 9/19; width: 140px; margin: 0 auto; border-radius: 20px; border: 4px solid #334155; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Brand Identity Playground</h1>
+                            <p>See your vision in action. Upload your logo and choose your primary color to instantly preview your brand across mobile devices and web interfaces.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Brand Primary Color</label>
+                                <input type="color" id="primaryColor" value="#3b82f6" class="tool-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Brand Logo</label>
+                                <input type="file" id="logoInput" class="tool-input" accept="image/*">
+                            </div>
+                        </div>
+
+                        <div class="playground-grid">
+                            <div class="mockup">
+                                <label style="display: block; margin-bottom: 15px;">Mobile App View</label>
+                                <div class="mock-device iphone">
+                                    <div class="mock-logo" id="mLogo1"></div>
+                                    <div class="mock-line" style="width: 50%;"></div>
+                                    <div class="mock-line"></div>
+                                    <div class="mock-line"></div>
+                                </div>
+                            </div>
+                            <div class="mockup">
+                                <label style="display: block; margin-bottom: 15px;">Web Interface View</label>
+                                <div class="mock-device">
+                                    <div style="display: flex; width: 100%; justify-content: space-between; margin-bottom: 20px;">
+                                        <div class="mock-logo" id="mLogo2" style="width: 30px; height: 30px;"></div>
+                                        <div style="display: flex; gap: 5px;"><div class="mock-line" style="width: 30px;"></div><div class="mock-line" style="width: 30px;"></div></div>
+                                    </div>
+                                    <div class="mock-line" style="height: 40px; width: 90%; background: #eff6ff;"></div>
+                                    <div class="mock-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const colorInput = document.getElementById('primaryColor');
+        const logoInput = document.getElementById('logoInput');
+        
+        const logos = [document.getElementById('mLogo1'), document.getElementById('mLogo2')];
+
+        colorInput.oninput = () => {
+            logos.forEach(l => l.style.backgroundColor = colorInput.value);
+        };
+
+        logoInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    logos.forEach(l => {
+                        l.style.backgroundImage = `url(${ev.target.result})`;
+                        l.style.backgroundSize = 'cover';
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+    </script>
+</body>
+</html>

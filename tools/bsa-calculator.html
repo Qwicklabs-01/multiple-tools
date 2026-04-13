@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Surface Area (BSA) Calculator | ToolBox Pro</title>
+    <meta name="description" content="Calculate your Body Surface Area (BSA) instantly using the medical-standard DuBois formula. Free online health tool for professionals and students.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>BSA Calculator</h1>
+                            <p>Determine your Body Surface Area using the clinical Mosteller or DuBois formulas.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Height (cm)</label>
+                                <input type="number" id="hCm" class="tool-input" value="175">
+                            </div>
+                            <div class="input-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="wKg" class="tool-input" value="70">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="calcBtn" class="btn btn-primary" style="width: 100%;">Calculate BSA</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Calculated Results</label>
+                            <div style="background: var(--bg-main); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: center;">
+                                <div style="margin-bottom: 1.5rem;">
+                                    <p style="color: var(--text-muted); font-size: 0.9rem;">Mosteller Formula</p>
+                                    <h2 id="rMost" style="font-size: 2.5rem; color: var(--primary); font-weight: 800;">0.00 m²</h2>
+                                </div>
+                                <div>
+                                    <p style="color: var(--text-muted); font-size: 0.9rem;">DuBois Formula</p>
+                                    <h2 id="rDub" style="font-size: 2.5rem; color: var(--accent); font-weight: 800;">0.00 m²</h2>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">Disclaimer: These results are for informational purposes only. Consult a medical professional for clinical decisions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calcBtn').onclick = function() {
+            const h = parseFloat(document.getElementById('hCm').value);
+            const w = parseFloat(document.getElementById('wKg').value);
+
+            if (h > 0 && w > 0) {
+                // Mosteller: SQRT( (H * W) / 3600 )
+                const bsaMost = Math.sqrt((h * w) / 3600);
+                // DuBois: 0.007184 * (W^0.425) * (H^0.725)
+                const bsaDub = 0.007184 * Math.pow(w, 0.425) * Math.pow(h, 0.725);
+
+                document.getElementById('rMost').textContent = bsaMost.toFixed(2) + ' m²';
+                document.getElementById('rDub').textContent = bsaDub.toFixed(2) + ' m²';
+                document.getElementById('results').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

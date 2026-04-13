@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Density Analyzer - SEO Pro Tools | ToolBox Pro</title>
+    <meta name="description" content="Identify the most frequent words in your text instantly. Professional SEO tool for keyword optimization and content analysis. Free, fast, and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Keyword Density</h1>
+                            <p>Analyze your content to find the most used words. Professional tool for SEO optimization and text frequency analysis.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input Text</label>
+                            <textarea id="inputText" class="tool-textarea" style="height: 150px;" placeholder="Paste your article or copy here..."></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="analyzeBtn" class="btn btn-primary" style="width: 100%;">Analyze Keywords</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid var(--border);">
+                                        <th style="padding: 10px; text-align: left;">Keyword</th>
+                                        <th style="padding: 10px; text-align: right;">Frequency</th>
+                                        <th style="padding: 10px; text-align: right;">Density (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('analyzeBtn').onclick = () => {
+            const text = document.getElementById('inputText').value.toLowerCase();
+            if (!text.trim()) return;
+
+            const words = text.match(/\b\w+\b/g);
+            if (!words) return;
+
+            const total = words.length;
+            const freq = {};
+            words.forEach(w => {
+                if (w.length > 2) freq[w] = (freq[w] || 0) + 1;
+            });
+
+            const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 10);
+            const body = document.getElementById('resBody');
+            body.innerHTML = '';
+
+            sorted.forEach(([word, count]) => {
+                const density = ((count / total) * 100).toFixed(1);
+                body.innerHTML += `
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 10px; font-weight: 600;">${word}</td>
+                        <td style="padding: 10px; text-align: right;">${count}</td>
+                        <td style="padding: 10px; text-align: right;">${density}%</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('results').style.display = 'block';
+        };
+    </script>
+</body>
+</html>

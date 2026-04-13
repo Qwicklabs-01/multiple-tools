@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Animated Coin Flip | ToolBox Pro</title>
+    <meta name="description" content="Toss a virtual coin with a fun 3D animation. The fairest way to make a 50/50 decision instantly. Free, unbiased, and interactive online coin flip.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .coin-container {
+            perspective: 1000px;
+            width: 200px;
+            height: 200px;
+            margin: 4rem auto;
+        }
+        .coin {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            border: 8px solid #eab308;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.2);
+        }
+        .heads { background: linear-gradient(135deg, #fef08a, #eab308); color: #854d0e; }
+        .tails { background: linear-gradient(135deg, #fde047, #ca8a04); color: #854d0e; transform: rotateY(180deg); }
+        .flip-heads { transform: rotateY(1800deg); }
+        .flip-tails { transform: rotateY(1980deg); }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>3D Coin Flip</h1>
+                            <p>Make your decisions in style with a realistic, animated coin toss.</p>
+                        </div>
+                        <div class="coin-container">
+                            <div id="coin" class="coin">
+                                <div class="side heads">H</div>
+                                <div class="side tails">T</div>
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="flip-btn" class="btn btn-primary btn-lg" style="width: 100%;">Toss the Coin!</button>
+                        </div>
+                        <h2 id="res-val" style="text-align: center; margin-top: 2rem; color: var(--primary); opacity: 0;">HEADS</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const coin = document.getElementById('coin');
+        const btn = document.getElementById('flip-btn');
+        const res = document.getElementById('res-val');
+
+        btn.onclick = () => {
+            btn.disabled = true;
+            res.style.opacity = '0';
+            const isHeads = Math.random() < 0.5;
+            
+            coin.className = 'coin';
+            setTimeout(() => {
+                coin.classList.add(isHeads ? 'flip-heads' : 'flip-tails');
+            }, 10);
+
+            setTimeout(() => {
+                res.textContent = isHeads ? 'HEADS!' : 'TAILS!';
+                res.style.opacity = '1';
+                btn.disabled = false;
+            }, 1500);
+        };
+    </script>
+</body>
+</html>

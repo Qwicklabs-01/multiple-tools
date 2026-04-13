@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON to XML Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert your JSON objects to clean XML format instantly. Perfect for system integration and data portability. Fast, free, and secure online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>JSON to XML Converter</h1>
+                            <p>Translate your JSON data structure into valid XML tags.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>JSON Input</label>
+                            <textarea id="json-input" class="tool-textarea" placeholder='{"user": {"name": "John", "age": 30}}'></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="conv-btn" class="btn btn-primary" style="width: 100%;">Convert to XML</button>
+                        </div>
+                        <div class="output-group">
+                            <label>XML Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="xml-output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('conv-btn').addEventListener('click', () => {
+            const jsonStr = document.getElementById('json-input').value;
+            try {
+                const obj = JSON.parse(jsonStr);
+                const xml = jsonToXml(obj, 'root');
+                document.getElementById('xml-output').textContent = `<?xml version="1.0" encoding="UTF-8"?>\n${xml}`;
+            } catch (e) {
+                document.getElementById('xml-output').textContent = "Error: Invalid JSON format.";
+            }
+        });
+
+        function jsonToXml(obj, name) {
+            let xml = `<${name}>`;
+            for (let prop in obj) {
+                if (obj.hasOwnProperty(prop)) {
+                    if (typeof obj[prop] === 'object' && !Array.isArray(obj[prop])) {
+                        xml += jsonToXml(obj[prop], prop);
+                    } else if (Array.isArray(obj[prop])) {
+                        for (let item of obj[prop]) {
+                            xml += jsonToXml(item, prop);
+                        }
+                    } else {
+                        xml += `<${prop}>${obj[prop]}</${prop}>`;
+                    }
+                }
+            }
+            xml += `</${name}>`;
+            return xml;
+        }
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(document.getElementById('xml-output').textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

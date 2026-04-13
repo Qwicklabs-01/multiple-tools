@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic 8 Ball - Virtual Fortune Teller | ToolBox Pro</title>
+    <meta name="description" content="Ask the Magic 8 Ball anything. Get instant answers to your yes/no questions with our virtual fortune teller. Fun and random decisions.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .ball-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 3rem 0;
+        }
+        .eight-ball {
+            width: 200px;
+            height: 200px;
+            background: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset -10px -10px 50px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+        .eight-ball::before {
+            content: "8";
+            font-size: 4rem;
+            color: white;
+            font-weight: 800;
+        }
+        .eight-ball.shake {
+            animation: shake 0.5s;
+        }
+        .answer-window {
+            width: 100px;
+            height: 100px;
+            background: #111827;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            color: #38bdf8;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 2px solid #1e293b;
+        }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header" style="text-align: center;">
+                            <h1>Magic 8 Ball</h1>
+                            <p>Focus on your question and shake the ball for an answer.</p>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="question" class="tool-input" placeholder="Will I be rich?">
+                        </div>
+                        <div class="ball-container">
+                            <div class="eight-ball" id="ball">
+                                <div class="answer-window" id="answer">YES</div>
+                            </div>
+                        </div>
+                        <div class="tool-actions" style="justify-content: center;">
+                            <button id="shake-btn" class="btn btn-primary">Shake the Ball</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const ball = document.getElementById('ball');
+        const answer = document.getElementById('answer');
+        const btn = document.getElementById('shake-btn');
+
+        const responses = [
+            "It is certain.", "It is decidedly so.", "Without a doubt.", "Yes definitely.", "You may rely on it.",
+            "As I see it, yes.", "Most likely.", "Outlook good.", "Yes.", "Signs point to yes.",
+            "Reply hazy, try again.", "Ask again later.", "Better not tell you now.", "Cannot predict now.", "Concentrate and ask again.",
+            "Don't count on it.", "My reply is no.", "My sources say no.", "Outlook not so good.", "Very doubtful."
+        ];
+
+        btn.addEventListener('click', () => {
+            if (!document.getElementById('question').value) {
+                alert('Please ask a question first!');
+                return;
+            }
+            ball.classList.add('shake');
+            answer.style.display = 'none';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const res = responses[Math.floor(Math.random() * responses.length)];
+                answer.textContent = res;
+                answer.style.display = 'flex';
+                ball.classList.remove('shake');
+                btn.disabled = false;
+            }, 600);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary to Hexadecimal Converter | ToolBox Pro</title>
+    <meta name="description" content="Convert binary numbers to hexadecimal and vice versa instantly. Free online tool for developers and computer science students. Fast and accurate.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Binary to Hex Converter</h1>
+                            <p>Translate binary numbers into hexadecimal format and back again.</p>
+                        </div>
+                        <div class="input-group">
+                            <label>Input (Binary or Hex)</label>
+                            <textarea id="input" class="tool-textarea" placeholder="e.g. 101010 or 2A"></textarea>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="to-hex" class="btn btn-primary">To Hex</button>
+                            <button id="to-bin" class="btn btn-primary">To Binary</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output">// Result will appear here...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+
+        document.getElementById('to-hex').onclick = () => {
+            const bin = input.value.replace(/\s/g, '');
+            const hex = parseInt(bin, 2).toString(16).toUpperCase();
+            output.textContent = isNaN(parseInt(bin, 2)) ? "Invalid Binary" : hex;
+        };
+
+        document.getElementById('to-bin').onclick = () => {
+            const hex = input.value.replace(/\s/g, '');
+            const bin = parseInt(hex, 16).toString(2);
+            output.textContent = isNaN(parseInt(hex, 16)) ? "Invalid Hex" : bin;
+        };
+
+        document.getElementById('copy-btn').onclick = function() {
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placeholder Image Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate custom placeholder images for your web design and development projects. Choose dimensions, colors, and formats instantly. Free online tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .placeholder-preview {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            min-height: 250px;
+        }
+        #preview-canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Placeholder Image Generator</h1>
+                            <p>Generate dummy images with custom text and sizes for your prototypes.</p>
+                        </div>
+                        <div class="placeholder-preview">
+                            <canvas id="preview-canvas"></canvas>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Width (px)</label>
+                                <input type="number" id="w" class="tool-input" value="600">
+                            </div>
+                            <div class="input-group">
+                                <label>Height (px)</label>
+                                <input type="number" id="h" class="tool-input" value="400">
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Background Color</label>
+                                <input type="color" id="bg" class="tool-input" value="#cccccc" style="height: 50px;">
+                            </div>
+                            <div class="input-group">
+                                <label>Text Color</label>
+                                <input type="color" id="fg" class="tool-input" value="#666666" style="height: 50px;">
+                            </div>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="dl-btn" class="btn btn-primary" style="width: 100%;">Download Image</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const canvas = document.getElementById('preview-canvas');
+        const ctx = canvas.getContext('2d');
+        const w = document.getElementById('w');
+        const h = document.getElementById('h');
+        const bg = document.getElementById('bg');
+        const fg = document.getElementById('fg');
+
+        function update() {
+            const width = parseInt(w.value) || 600;
+            const height = parseInt(h.value) || 400;
+            canvas.width = width;
+            canvas.height = height;
+
+            ctx.fillStyle = bg.value;
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = fg.value;
+            ctx.font = `${Math.min(width, height) / 5}px Outfit, sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(`${width} x ${height}`, width / 2, height / 2);
+        }
+
+        [w, h, bg, fg].forEach(el => el.addEventListener('input', update));
+        document.getElementById('dl-btn').onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'placeholder.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+        update();
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Stock Search Hub - Free Media Finder | ToolBox Pro</title>
+    <meta name="description" content="Search all major free stock media sites (Unsplash, Pexels, Pixabay) from a single dashboard. Professional aggregator for designers and creators. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        .channel-card {
+            background: var(--bg-main);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .channel-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .channel-card i { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+        .channel-card h3 { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Universal Stock Search Hub</h1>
+                            <p>Tired of searching multiple tabs? Type your query once and instantly search across the world's most popular high-quality free stock media repositories.</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Keyword Search (e.g. "Space", "Startup")</label>
+                            <input type="text" id="query" class="tool-input" placeholder="Enter keywords...">
+                        </div>
+
+                        <div class="channel-grid">
+                            <div class="channel-card">
+                                <i class="fas fa-camera"></i>
+                                <h3>Unsplash</h3>
+                                <p>High-resolution professional photography.</p>
+                                <button class="btn btn-secondary btn-sm" onclick="search('unsplash')">Search Unsplash</button>
+                            </div>
+                            <div class="channel-card">
+                                <i class="fas fa-video"></i>
+                                <h3>Pexels</h3>
+                                <p>Free stock photos & cinematic videos.</p>
+                                <button class="btn btn-secondary btn-sm" onclick="search('pexels')">Search Pexels</button>
+                            </div>
+                            <div class="channel-card">
+                                <i class="fas fa-images"></i>
+                                <h3>Pixabay</h3>
+                                <p>Illustrations, vectors, and music tracks.</p>
+                                <button class="btn btn-secondary btn-sm" onclick="search('pixabay')">Search Pixabay</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        function search(platform) {
+            const q = document.getElementById('query').value.trim();
+            if (!q) { alert("Please enter a search term."); return; }
+            
+            let url = "";
+            switch(platform) {
+                case 'unsplash': url = `https://unsplash.com/s/photos/${encodeURIComponent(q)}`; break;
+                case 'pexels': url = `https://www.pexels.com/search/${encodeURIComponent(q)}/`; break;
+                case 'pixabay': url = `https://pixabay.com/images/search/${encodeURIComponent(q)}/`; break;
+            }
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

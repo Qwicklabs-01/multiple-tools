@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Complex String Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate highly secure, random complex strings and salts instantly. Custom character palettes for developers and security analysts. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Random Complex String</h1>
+                            <p>Generate cryptographic-strength random strings for use as security salts, unique identifiers, or temporary keys.</p>
+                        </div>
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>String Length</label>
+                                <input type="number" id="length" class="tool-input" value="32">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1rem;">
+                            <label><input type="checkbox" id="upper" checked> ABC</label>
+                            <label><input type="checkbox" id="lower" checked> abc</label>
+                            <label><input type="checkbox" id="nums" checked> 123</label>
+                            <label><input type="checkbox" id="syms" checked> !@#</label>
+                        </div>
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="genBtn" class="btn btn-primary" style="width: 100%;">Generate String</button>
+                        </div>
+                        <div id="results" class="output-group" style="display: none; margin-top: 2rem;">
+                            <label>Generated Result</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copyBtn">Copy</button>
+                                <textarea id="outputText" class="tool-textarea" readonly style="background: var(--bg-main); border: none; font-family: monospace; height: 100px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const genBtn = document.getElementById('genBtn');
+        const output = document.getElementById('outputText');
+
+        genBtn.onclick = () => {
+            const len = parseInt(document.getElementById('length').value);
+            let charset = '';
+            if (document.getElementById('upper').checked) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (document.getElementById('lower').checked) charset += 'abcdefghijklmnopqrstuvwxyz';
+            if (document.getElementById('nums').checked) charset += '0123456789';
+            if (document.getElementById('syms').checked) charset += '!@#$%^&*()_+~`|}{[]:;?><,./-=';
+
+            if (!charset) {
+                alert("Please select at least one character type.");
+                return;
+            }
+
+            let res = '';
+            const array = new Uint32Array(len);
+            window.crypto.getRandomValues(array);
+            for (let i = 0; i < len; i++) {
+                res += charset[array[i] % charset.length];
+            }
+
+            output.value = res;
+            document.getElementById('results').style.display = 'block';
+        };
+
+        document.getElementById('copyBtn').onclick = function() {
+            if (!output.value) return;
+            navigator.clipboard.writeText(output.value).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        };
+    </script>
+</body>
+</html>

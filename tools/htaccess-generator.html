@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.htaccess Redirect & Security Generator | ToolBox Pro</title>
+    <meta name="description" content="Generate .htaccess rules for redirects, HTTPS enforcement, and security. Copy-paste ready code for your Apache server. Free online SEO tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>.htaccess Generator</h1>
+                            <p>Generate common Apache configuration rules for your website.</p>
+                        </div>
+                        <div class="input-group">
+                            <label><input type="checkbox" id="https-rd"> Force HTTPS (SSL)</label>
+                        </div>
+                        <div class="input-group">
+                            <label><input type="checkbox" id="www-rd"> Force WWW Prefix</label>
+                        </div>
+                        <div class="input-group">
+                            <label><input type="checkbox" id="no-dir"> Disable Directory Browsing</label>
+                        </div>
+                        <div class="input-group">
+                            <label><input type="checkbox" id="cors"> Enable CORS (Allow all)</label>
+                        </div>
+                        <div class="tool-actions">
+                            <button id="gen-btn" class="btn btn-primary" style="width: 100%;">Generate .htaccess</button>
+                        </div>
+                        <div class="output-group">
+                            <label>Result:</label>
+                            <div class="output-container">
+                                <button class="copy-btn" id="copy-btn">Copy</button>
+                                <code id="output"># Click generate to begin...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        const btn = document.getElementById('gen-btn');
+        const output = document.getElementById('output');
+
+        btn.addEventListener('click', () => {
+            let ht = "RewriteEngine On\n\n";
+            if (document.getElementById('https-rd').checked) {
+                ht += "# Force HTTPS\nRewriteCond %{HTTPS} off\nRewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n\n";
+            }
+            if (document.getElementById('www-rd').checked) {
+                ht += "# Force WWW\nRewriteCond %{HTTP_HOST} !^www\\. [NC]\nRewriteRule ^(.*)$ http://www.%{HTTP_HOST}/$1 [R=301,L]\n\n";
+            }
+            if (document.getElementById('no-dir').checked) {
+                ht += "# Disable Directory Browsing\nOptions -Indexes\n\n";
+            }
+            if (document.getElementById('cors').checked) {
+                ht += "# Enable CORS\nHeader set Access-Control-Allow-Origin \"*\"\n\n";
+            }
+            output.textContent = ht || "# No options selected.";
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => this.textContent = 'Copy', 2000);
+            });
+        });
+    </script>
+</body>
+</html>

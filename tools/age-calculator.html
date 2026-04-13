@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator - Calculate Exact Age | ToolBox Pro</title>
+    <meta name="description" content="Calculate your exact age in years, months, days, hours, and minutes. Free online age calculator based on your date of birth.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+    <style>
+        .age-result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .age-item {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+        .age-item span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .age-item label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>Age Calculator</h1>
+                            <p>Determine your exact age up to the current moment.</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" class="tool-input" value="2000-01-01">
+                        </div>
+
+                        <div class="tool-actions">
+                            <button id="calc-btn" class="btn btn-primary" style="width: 100%;">Calculate Age</button>
+                        </div>
+
+                        <div id="result-box" style="display: none;">
+                            <div class="age-result-grid">
+                                <div class="age-item">
+                                    <span id="years">24</span>
+                                    <label>Years</label>
+                                </div>
+                                <div class="age-item">
+                                    <span id="months">3</span>
+                                    <label>Months</label>
+                                </div>
+                                <div class="age-item">
+                                    <span id="days">12</span>
+                                    <label>Days</label>
+                                </div>
+                            </div>
+                            <p id="summary" style="margin-top: 1.5rem; text-align: center; font-weight: 500;"></p>
+                        </div>
+                    </div>
+
+                    <div class="tool-seo-content">
+                        <h2>How to Use the Age Calculator?</h2>
+                        <p>Simply select your birth date from the date picker above and click "Calculate Age". Our tool will instantly calculate the time elapsed from your birth to the current date, providing a breakdown in years, months, and days.</p>
+                        <h2>Interesting Facts about Age</h2>
+                        <p>Did you know that assuming an average lifespan, you spend about one-third of your life sleeping? Tracking your age accurately can help you plan for milestones, health checks, and financial goals like retirement.</p>
+                    </div>
+                </div>
+                <div class="tool-sidebar">AdSense Unit</div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script>
+        document.getElementById('calc-btn').addEventListener('click', () => {
+            const dob = new Date(document.getElementById('dob').value);
+            const today = new Date();
+
+            if (isNaN(dob.getTime())) return;
+
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            document.getElementById('years').textContent = years;
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = days;
+            document.getElementById('summary').textContent = `Your exact age is ${years} years, ${months} months, and ${days} days.`;
+            document.getElementById('result-box').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

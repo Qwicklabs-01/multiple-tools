@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Page Inserter - Multi-File Assembly | ToolBox Pro</title>
+    <meta name="description" content="Insert blank pages or pages from existing PDF documents into your target file instantly. Professional document assembly for perfectly structured PDFs. Free and secure.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+    <header></header>
+    <main class="tool-container">
+        <div class="container">
+            <div class="tool-layout">
+                <div class="tool-main">
+                    <div class="tool-main-card">
+                        <div class="tool-header">
+                            <h1>PDF Page Inserter</h1>
+                            <p>Seamlessly integrate pages into your document. Upload a main file and choose to insert a clean blank page or pages from another PDF at a specific position.</p>
+                        </div>
+                        
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Main PDF File</label>
+                                <input type="file" id="mainPdf" class="tool-input" accept=".pdf">
+                            </div>
+                            <div class="input-group">
+                                <label>Source to Insert (Optional)</label>
+                                <input type="file" id="sourcePdf" class="tool-input" accept=".pdf">
+                            </div>
+                        </div>
+
+                        <div class="resize-controls">
+                            <div class="input-group">
+                                <label>Insert Position (Index)</label>
+                                <input type="number" id="pos" class="tool-input" value="1" min="1">
+                            </div>
+                        </div>
+
+                        <div class="tool-actions" style="margin-top: 2rem;">
+                            <button id="insertBtn" class="btn btn-primary" style="width: 100%;" disabled>Insert & Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../assets/js/core.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script>
+        const mInput = document.getElementById('mainPdf');
+        const sInput = document.getElementById('sourcePdf');
+        const posInput = document.getElementById('pos');
+        const insertBtn = document.getElementById('insertBtn');
+        
+        let mainBytes = null;
+        let sourceBytes = null;
+
+        mInput.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                mainBytes = new Uint8Array(ev.target.result);
+                insertBtn.disabled = false;
+            };
+            reader.readAsArrayBuffer(e.target.files[0]);
+        };
+
+        sInput.onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                sourceBytes = new Uint8Array(ev.target.result);
+            };
+            reader.readAsArrayBuffer(e.target.files[0]);
+        };
+
+        insertBtn.onclick = async () => {
+            let p = parseInt(posInput.value) - 1;
+            if (p < 0) p = 0;
+            
+            insertBtn.textContent = 'Processing...';
+            insertBtn.disabled = true;
+
+            try {
+                const mainPdf = await PDFLib.PDFDocument.load(mainBytes);
+                
+                if (sourceBytes) {
+                    const srcPdf = await PDFLib.PDFDocument.load(sourceBytes);
+                    const pages = await mainPdf.copyPages(srcPdf, srcPdf.getPageIndices());
+                    pages.forEach((page, i) => mainPdf.insertPage(p + i, page));
+                } else {
+                    mainPdf.insertPage(p, PDFLib.PageSizes.A4);
+                }
+
+                const result = await mainPdf.save();
+                const blob = new Blob([result], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.download = "updated_document.pdf";
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                alert("Insertion failed: " + err.message);
+            } finally {
+                insertBtn.textContent = 'Insert & Download PDF';
+                insertBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>
